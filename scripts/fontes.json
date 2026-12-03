@@ -1,0 +1,15 @@
+[
+  {
+    "nome": "Agência Brasil",
+    "feed": "https://agenciabrasil.ebc.com.br/feed/ultimasnoticias/feed.xml",
+    "imagens": true,
+    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)"
+  },
+  {
+    "nome": "Agência Brasil",
+    "feed": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+    "editoria": "Economia",
+    "imagens": true,
+    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)"
+  }
+]

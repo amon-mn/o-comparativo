@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O Comparativo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: capa de jornal diário, séria e limpa, com o jogo embutido nas manchetes
+   IDEA: a primeira página de um jornal em que o verbo auxiliar de cada manchete foi recortado
+   PICTURE: manchete principal com foto grande; demais notícias em colunas, todas com lacuna
+   COLOUR+TYPE: branco, tinta #121212, vermelho de jornal #c4161c; Newsreader nos títulos, Public Sans no texto
+   LAYOUT: faixa de data, logotipo, editorias, capa em grade; matéria abre por cima com jogo e análise */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111315);--ink:light-dark(#121212,#eceae6);--mute:light-dark(#5c5f66,#a3a6ad);--line:light-dark(#dcdcdc,#2b2e33);--soft:light-dark(#f3f3f1,#1b1e22);--red:light-dark(#c4161c,#ff5a5f);--ok:light-dark(#11734b,#4ad39a);--warn:light-dark(#8a5200,#f3b34c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,article:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.hl{font-family:"Newsreader",Georgia,serif;font-weight:700;letter-spacing:-.2px;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.strip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);padding:10px 0;border-bottom:1px solid var(--line)}
+.mast{text-align:center;padding:18px 0 10px}
+.mast h1{margin:0;font:800 clamp(40px,8vw,84px)/1 "Newsreader",Georgia,serif;letter-spacing:-1.5px}
+.mast p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.rule{border-top:3px double var(--ink);border-bottom:1px solid var(--ink);height:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.eds{display:flex;gap:4px;flex-wrap:wrap}
+.eds button,.seg button{border:0;background:none;padding:10px 10px;min-height:44px;font-size:14px;font-weight:600;color:var(--mute);border-radius:6px}
+.eds button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--red)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;margin-left:auto}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.esc{display:flex;align-items:center;gap:6px;font-size:14px;min-height:44px}
+.esc input{width:18px;height:18px;accent-color:var(--red)}
+</style>
+<header class="wrap">
+  <div class="strip"><span id="hoje"></span><span id="status">Carregando notícias…</span></div>
+  <div class="mast"><h1>O Comparativo</h1><p>Notícias reais com o verbo auxiliar recortado. Complete, compare e veja o que muda.</p></div>
+  <div class="rule"></div>
+  <div class="ctl">
+    <div class="eds" id="eds" role="group" aria-label="Editorias"></div>
+    <label class="esc"><input type="checkbox" id="escola" checked> Modo escola</label>
+    <div class="seg" role="group" aria-label="Nível">
+      <button id="lv0" aria-pressed="true">6º/7º ano</button><button id="lv1" aria-pressed="false">Graduação</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.front{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;padding:24px 0}
+.side{display:grid;gap:20px;align-content:start;border-left:1px solid var(--line);padding-left:24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding:24px 0}
+@media(max-width:860px){.front{grid-template-columns:minmax(0,1fr)}.side{border:0;padding:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.story{cursor:pointer;display:grid;gap:8px;align-content:start;border-radius:6px}
+.story:hover .hl{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.ph{aspect-ratio:16/9;width:100%;border-radius:4px;overflow:hidden;background:var(--soft);position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .nof{position:absolute;inset:0;display:grid;place-items:center;font:700 15px "Newsreader",serif;color:var(--mute);background:repeating-linear-gradient(135deg,var(--soft) 0 14px,light-dark(#ebebe8,#20242a) 14px 28px)}
+.kick{color:var(--red);font-weight:700;font-size:13px}
+.story .hl{margin:0;font-size:22px;line-height:1.2}
+.story.lead .hl{font-size:clamp(28px,4vw,42px);line-height:1.1}
+.story.mini .ph{display:none}.story.mini .hl{font-size:19px}
+.src{font-size:13px;color:var(--mute)}
+.gap{display:inline-block;min-width:4.2em;padding:0 .25em;margin:0 .06em;border:2px dashed var(--mute);border-radius:6px;background:var(--soft);line-height:1.05;text-align:center;font:inherit;color:inherit;vertical-align:baseline}
+.gap:empty::after{content:"\2003\2003"}
+.gap.filled{border-style:solid;border-color:var(--ink);background:transparent}
+.gap.orig{border-color:var(--ok);color:var(--ok)}
+.gap.hot{border-color:var(--red);background:light-dark(#fde8e8,#3a1d1f)}
+.empty{padding:30px 0;color:var(--mute)}
+</style>
+<main class="wrap" id="capa">
+  <section class="front"><div id="lead"></div><div class="side" id="side"></div></section>
+  <section class="grid" id="grid"></section>
+  <p class="empty" id="vazio" hidden>Nenhuma notícia com locução verbal nesta editoria.</p>
+</main>
+
+<style>
+.tool{border-top:3px double var(--ink);padding:26px 0 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}
+.tool h2{font:700 26px/1.15 "Newsreader",serif;margin:0 0 6px}
+.tool p{margin:0 0 12px;color:var(--mute);max-width:60ch}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 220px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;min-height:44px;font-size:16px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 16px;min-height:44px;font-weight:700}
+.btn.sec{background:var(--bg);color:var(--ink)}
+.msg{font-size:14px;margin-top:8px;color:var(--warn)}
+.fontes{list-style:none;padding:0;margin:10px 0 0;font-size:14px}
+.fontes li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
+.fontes button{border:0;background:none;color:var(--red);font-weight:700;min-height:32px}
+</style>
+<section class="wrap tool" aria-label="Ferramentas">
+  <div>
+    <h2>Analise uma manchete</h2>
+    <p>Cole o título de uma notícia ou o link da matéria. A ferramenta encontra a locução verbal e monta a lacuna.</p>
+    <form class="row" id="fAn"><input id="inAn" placeholder="Ex.: Inflação volta a subir em novembro" aria-label="Manchete ou link"><button class="btn">Analisar</button></form>
+    <div class="msg" id="msgAn" role="status"></div>
+  </div>
+  <div>
+    <h2>Minhas fontes</h2>
+    <p>Adicione o endereço RSS de um jornal. As manchetes dele entram na capa, já analisadas.</p>
+    <form class="row" id="fFo"><input id="inFo" placeholder="https://site.com/feed.xml" aria-label="Endereço RSS"><button class="btn sec">Adicionar</button></form>
+    <div class="msg" id="msgFo" role="status"></div>
+    <ul class="fontes" id="lsFo"></ul>
+  </div>
+</section>
+
+<style>
+.art{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:5;padding-bottom:40px}
+.art[hidden]{display:none}
+.abar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.abar .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+.abar b{font:800 22px "Newsreader",serif;margin-right:auto}
+.abar .seg{margin-left:0}
+@media(max-width:420px){.abar b{display:none}.abar .wrap{justify-content:space-between}}
+.abar button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px;min-height:44px;font-weight:600}
+.body{max-width:820px;margin:0 auto;padding:22px max(4vw,16px)}
+.body h1{font-size:clamp(30px,5.4vw,48px);line-height:1.1;margin:6px 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:16px}
+.meta a{color:var(--ink);font-weight:600}
+.tag{background:var(--ink);color:var(--bg);border-radius:4px;padding:1px 7px;font-weight:700}
+figure{margin:0 0 6px}figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.pick{margin:16px 0 0;font-size:14px}
+.pick button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 12px;min-height:40px;margin:4px 4px 0 0}
+.pick button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:700}
+.task{margin:22px 0 6px;font-weight:600}.task small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.bank{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.chip{border:1px solid var(--ink);background:var(--bg);border-radius:8px;padding:10px 16px;min-height:44px;font:600 19px "Newsreader",serif;user-select:none;-webkit-user-select:none;touch-action:none}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}.chip.used{opacity:.35}
+.ghost{position:fixed;pointer-events:none;z-index:9;transform:translate(-50%,-60%) rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools button{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:10px 14px;min-height:44px;font-size:14px;font-weight:600}
+.fb{margin:22px 0;border-left:4px solid var(--line);padding:4px 0 4px 16px}
+.fb.ok{border-color:var(--ok)}.fb.alt{border-color:var(--warn)}
+.fb h2{font:700 22px/1.2 "Newsreader",serif;margin:0 0 6px}.fb p{margin:0 0 6px;max-width:68ch}
+.cat{display:inline-block;font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 6px;color:var(--red)}
+.cmp h3{font:700 22px "Newsreader",serif;margin:26px 0 6px}
+.opt{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+.opt q{font:600 19px/1.3 "Newsreader",serif;quotes:none}.opt q b{color:var(--red)}
+.opt.on q b{background:light-dark(#fde8e8,#3a1d1f)}
+.opt span{font-size:15px;color:var(--mute)}.opt span.cat{color:var(--red);font-size:12px}
+.opt .warn{font-size:14px;color:var(--warn)}
+.orig{font:700 12px "Public Sans";color:var(--ok)}
+.meter{display:flex;gap:3px;align-items:center;font-size:12px;color:var(--mute)}
+.meter i{width:22px;height:8px;border-radius:2px;background:var(--line)}.meter i.f{background:var(--red)}
+.pager{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+.pager button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;min-height:44px;font-weight:600}
+.pager button:disabled{opacity:.4}
+.foot{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding:16px 0 30px}
+</style>
+<div class="art" id="art" hidden role="dialog" aria-modal="true" aria-label="Matéria">
+  <div class="abar"><div class="wrap"><b>O Comparativo</b><div class="seg" role="group" aria-label="Nível"><button id="lvA0" aria-pressed="true">6º/7º</button><button id="lvA1" aria-pressed="false">Graduação</button></div><button id="voltar">← Capa</button></div></div>
+  <div class="body">
+    <div class="kick" id="aKick"></div>
+    <h1 class="hl" id="aHead"></h1>
+    <div class="meta"><span class="tag" id="aTag">Manchete real</span><span id="aSrc"></span><span id="aDate"></span></div>
+    <figure id="aFig"></figure>
+    <div class="pick" id="aPick"></div>
+    <p class="task">Arraste um auxiliar para a lacuna.<small>Ou toque na palavra e depois na lacuna. Teste todas: o método é comparar.</small></p>
+    <div class="bank" id="bank"></div>
+    <div class="tools"><button id="limpar">Limpar lacuna</button><button id="verOrig">Ver original</button></div>
+    <section id="fb" class="fb" hidden></section>
+    <section id="cmp" class="cmp" hidden></section>
+    <nav class="pager"><button id="ant">‹ Anterior</button><button id="prox">Próxima ›</button></nav>
+  </div>
+</div>
+
+<footer class="wrap foot">
+  "O Comparativo" é um jornal fictício com fins didáticos. As manchetes e fotos são reais e cada uma leva o crédito e o link da fonte. A detecção é automática, por regras, e pode errar em casos ambíguos. Proposta baseada no método comparativo das locuções verbais (Bertucci, 2021).
+</footer>
+
+<script src="engine.js"></script>
+<script>
+{
+// Endereço do Worker (busca título de links e lê RSS de fontes adicionadas). Vazio = desligado.
+const WORKER = "";
+
+// Amostra usada quando cards.json não está disponível (ex.: pré-visualização).
+const AMOSTRA = [
+ {titulo:"Regras do período de defeso eleitoral começam a valer neste sábado",fonte:"Agência Brasil",url:"https://www.cartacapital.com.br/author/agenciabrasil/",data:"2026-07-04",editoria:"Política"},
+ {titulo:"Desigualdade volta a crescer no Brasil em 2025, mostra IBGE",fonte:"Revista Oeste",url:"https://revistaoeste.com/economia/desigualdade-volta-a-crescer-no-brasil-em-2025-mostra-ibge/",data:"2026",editoria:"Economia"},
+ {titulo:"Alimentos voltam a subir após três meses de queda",fonte:"Brasil 61",url:"https://brasil61.com/inss-inicia-pagamentos-de-novembro-bras2515202",data:"2026-10-14",editoria:"Economia"},
+ {titulo:"Salário mínimo de 2026 é oficializado; veja o quanto vai subir",fonte:"Canal Rural",url:"https://www.canalrural.com.br/tag/diario-oficial-da-uniao/",data:"2025",editoria:"Economia"},
+ {titulo:"13º salário: primeira parcela deve ser paga até final do mês",fonte:"SBT News",url:"https://sbtnews.sbt.com.br/",data:"2026-11",editoria:"Economia"},
+ {titulo:"Laser ecológico pode facilitar diagnósticos de doenças",fonte:"Correio Braziliense",url:"https://edicao.correiobraziliense.com.br/correiobraziliense/2025/12/01/all.pdf",data:"2025-12-01",editoria:"Ciência"}
+];
+const SENS = /(mort|assassin|homic|estupr|abus|suic|tiroteio|baleado|chacina|sequestr|tráfico|violên|agress|esfaque|massacre|cadáver|corpo de)/i;
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const okUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null } catch { return null } };
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
+
+let NEWS = [], ed = "Todas", lvl = 0, cur = -1, pickI = 0, sel = null, lista = [];
+const solved = {};
+
+function prep(raw) {
+  const r = Locucoes.analisar(raw.titulo);
+  if (!r.locucoes.length) return null;
+  return { ...raw, titulo: r.texto, locs: r.locucoes, id: raw.url || raw.titulo,
+    sens: raw.sensivel ?? SENS.test(raw.titulo), imagem: raw.imagem && okUrl(raw.imagem) };
+}
+function fmtData(d) {
+  if (!d) return ""; const t = new Date(d);
+  return /^\d{4}-\d{2}-\d{2}/.test(d) && !isNaN(t) ? t.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }) : d;
+}
+
+// ---------- Capa ----------
+function headline(n, tag) {
+  const h = el(tag, "hl"), c = n.locs[0].carta, s = solved[n.id];
+  const g = el("span", "gap" + (s ? " filled" + (s === c.resposta ? " orig" : "") : ""), s || "");
+  h.append(c.pre, g, c.post); return h;
+}
+function photo(n) {
+  const f = el("div", "ph");
+  const nof = () => { f.textContent = ""; f.append(el("div", "nof", n.fonte)) };
+  if (n.imagem) { const i = el("img"); i.alt = ""; i.loading = "lazy"; i.src = n.imagem; i.onerror = nof; f.append(i) } else nof();
+  return f;
+}
+function story(n, kind) {
+  const a = el("article", "story " + kind); a.tabIndex = 0;
+  if (kind !== "mini") a.append(photo(n));
+  a.append(el("div", "kick", n.editoria || "Geral"), headline(n, kind === "lead" ? "h2" : "h3"), el("div", "src", [n.fonte, fmtData(n.data)].filter(Boolean).join(" · ")));
+  a.onclick = () => abrir(lista.indexOf(n));
+  a.onkeydown = e => { if (e.key === "Enter") abrir(lista.indexOf(n)) };
+  return a;
+}
+function capa() {
+  const esc = $("escola").checked;
+  lista = NEWS.filter(n => (ed === "Todas" || (n.editoria || "Geral") === ed) && !(esc && n.sens));
+  const eds = ["Todas", ...new Set(NEWS.map(n => n.editoria || "Geral"))];
+  $("eds").textContent = "";
+  eds.forEach(e => { const b = el("button", null, e); b.setAttribute("aria-pressed", e === ed); b.onclick = () => { ed = e; capa() }; $("eds").append(b) });
+  const [L0, ...rest] = lista;
+  $("lead").textContent = ""; $("side").textContent = ""; $("grid").textContent = "";
+  $("vazio").hidden = !!L0; if (!L0) return;
+  $("lead").append(story(L0, "lead"));
+  rest.slice(0, 3).forEach((n, k) => $("side").append(story(n, k === 0 ? "" : "mini")));
+  rest.slice(3).forEach(n => $("grid").append(story(n, "")));
+}
+
+// ---------- Matéria + jogo ----------
+function abrir(i) { if (i < 0) return; cur = i; pickI = 0; sel = null; $("art").hidden = false; document.body.style.overflow = "hidden"; materia(); $("art").scrollTop = 0; try { history.replaceState(null, "", "#materia") } catch {} }
+function fechar() { $("art").hidden = true; document.body.style.overflow = ""; try { history.replaceState(null, "", location.pathname + location.search) } catch {} capa() }
+
+function materia() {
+  const n = lista[cur], loc = n.locs[pickI], c = loc.carta, key = n.id + "|" + pickI, f = solved[key];
+  $("aKick").textContent = n.editoria || "Geral";
+  const h = $("aHead"); h.textContent = "";
+  const g = el("button", "gap" + (f ? " filled" + (f === c.resposta ? " orig" : "") : ""), f || ""); g.id = "gap";
+  g.setAttribute("aria-label", f ? "Lacuna: " + f : "Lacuna vazia");
+  g.onclick = () => { if (sel) place(sel) };
+  h.append(c.pre, g, c.post);
+  const u = okUrl(n.url); $("aSrc").textContent = "Fonte: ";
+  if (u) { const a = el("a", null, n.fonte); a.href = u; a.target = "_blank"; a.rel = "noopener"; $("aSrc").append(a) } else $("aSrc").append(n.fonte);
+  $("aDate").textContent = fmtData(n.data);
+  $("aTag").textContent = n.fonte === "Sua manchete" ? "Sua manchete" : "Manchete real";
+  const fig = $("aFig"); fig.textContent = "";
+  if (n.imagem) { fig.append(photo(n)); fig.append(el("figcaption", null, "Foto: " + (n.credito || n.fonte))) }
+  const pk = $("aPick"); pk.textContent = "";
+  if (n.locs.length > 1) {
+    pk.append("Esta manchete tem " + n.locs.length + " locuções. Qual vira lacuna? ");
+    n.locs.forEach((l, k) => { const b = el("button", null, l.aux + " " + l.principal); b.setAttribute("aria-pressed", k === pickI); b.onclick = () => { pickI = k; sel = null; materia() }; pk.append(b) });
+  }
+  const bank = $("bank"); bank.textContent = "";
+  c.opcoes.forEach(o => {
+    const b = el("button", "chip", o.texto); b.setAttribute("aria-pressed", sel === o.texto); if (f === o.texto) b.classList.add("used");
+    b.addEventListener("pointerdown", e => drag(e, o.texto, b));
+    b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sel = sel === o.texto ? null : o.texto; materia(); $("gap").focus() } });
+    bank.append(b);
+  });
+  const fb = $("fb"), cmp = $("cmp");
+  if (!f) { fb.hidden = cmp.hidden = true }
+  else {
+    const o = c.opcoes.find(x => x.texto === f), ok = o.original;
+    fb.hidden = false; fb.className = "fb " + (ok ? "ok" : "alt"); fb.textContent = "";
+    fb.append(el("h2", null, ok ? "É a forma da manchete original." : "Possível, mas muda o sentido."), el("span", "cat", o.cat), el("p", null, lvl ? o.eg : o.e6));
+    cmp.hidden = false; cmp.textContent = "";
+    cmp.append(el("h3", null, "E se fosse…"));
+    if (lvl) cmp.append(el("p", "src", "Comparação dentro do grupo: " + c.grupo + "."));
+    c.opcoes.forEach(x => {
+      const r = el("div", "opt" + (x.texto === f ? " on" : ""));
+      if (x.original) r.append(el("div", "orig", "Original"));
+      const q = el("q"); q.append(c.pre, el("b", null, x.texto), c.post); r.append(q);
+      const cat = el("span"); cat.append(el("span", "cat", x.cat), " ", lvl ? x.eg : x.e6); r.append(cat);
+      if (lvl && x.forca) { const m = el("div", "meter"); m.append("Compromisso com o fato "); for (let k = 1; k <= 3; k++) m.append(el("i", k <= x.forca ? "f" : "")); r.append(m) }
+      x.alertas.forEach(a => r.append(el("div", "warn", "Alerta automático: " + a)));
+      cmp.append(r);
+    });
+  }
+  $("ant").disabled = cur === 0; $("prox").disabled = cur === lista.length - 1;
+}
+function place(w) { const n = lista[cur]; solved[n.id + "|" + pickI] = w; if (pickI === 0) solved[n.id] = w; sel = null; materia() }
+
+function drag(e, w, btn) {
+  if (e.button > 0) return;
+  const sx = e.clientX, sy = e.clientY; let gh = null, moved = false;
+  btn.setPointerCapture(e.pointerId);
+  const over = (x, y) => { const t = document.elementFromPoint(x, y); return t && t.closest("#gap") };
+  const mv = ev => {
+    if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+    if (!moved) { moved = true; gh = btn.cloneNode(true); gh.classList.add("ghost"); document.body.append(gh) }
+    gh.style.left = ev.clientX + "px"; gh.style.top = ev.clientY + "px";
+    $("gap").classList.toggle("hot", !!over(ev.clientX, ev.clientY));
+  };
+  const up = ev => {
+    btn.removeEventListener("pointermove", mv); btn.removeEventListener("pointerup", up); btn.removeEventListener("pointercancel", up);
+    if (gh) gh.remove(); $("gap").classList.remove("hot");
+    if (moved) { if (ev.type === "pointerup" && over(ev.clientX, ev.clientY)) place(w) }
+    else { sel = sel === w ? null : w; materia() }
+  };
+  btn.addEventListener("pointermove", mv); btn.addEventListener("pointerup", up); btn.addEventListener("pointercancel", up);
+}
+
+// ---------- Ferramentas ----------
+async function worker(path, url) {
+  if (!WORKER) throw new Error("Busca por link e RSS precisam do servidor (Worker), que não está ligado nesta versão. Cole o título da manchete.");
+  const r = await fetch(WORKER + path + "?url=" + encodeURIComponent(url));
+  if (!r.ok) throw new Error("Não consegui ler esse endereço (" + r.status + ").");
+  return r.json();
+}
+function adicionar(items, abrirPrimeira) {
+  const novos = items.map(prep).filter(Boolean).filter(n => !NEWS.some(m => m.id === n.id));
+  NEWS = [...novos, ...NEWS]; capa();
+  if (abrirPrimeira && novos[0]) abrir(lista.indexOf(novos[0]));
+  return novos.length;
+}
+$("fAn").onsubmit = async e => {
+  e.preventDefault(); const v = $("inAn").value.trim(), m = $("msgAn"); m.textContent = ""; if (!v) return;
+  try {
+    let item = { titulo: v, fonte: "Sua manchete", editoria: "Sua análise" };
+    if (okUrl(v) && /^https?:\/\//.test(v)) { const d = await worker("/titulo", v); const h = new URL(v).hostname; item = { titulo: d.titulo, fonte: d.fonte || h, url: v, imagem: /(^|\.)agenciabrasil\.ebc\.com\.br$/.test(h) ? d.imagem : null, editoria: "Sua análise" } }
+    const n = prep(item);
+    if (!n) { m.textContent = "Não encontrei locução verbal (auxiliar + infinitivo ou gerúndio) em: " + item.titulo; return }
+    NEWS = NEWS.filter(x => x.id !== n.id); NEWS.unshift(n); n.sens = false; ed = "Todas"; capa(); abrir(lista.indexOf(n)); $("inAn").value = "";
+  } catch (err) { m.textContent = err.message }
+};
+function listarFontes() {
+  const ul = $("lsFo"); ul.textContent = "";
+  store.get("fontes", []).forEach(u => { const li = el("li", null, u); const b = el("button", null, "Remover"); b.onclick = () => { store.set("fontes", store.get("fontes", []).filter(x => x !== u)); listarFontes() }; li.append(b); ul.append(li) });
+}
+async function lerFonte(u) { const d = await worker("/feed", u); return adicionar((d.itens || []).map(x => ({ ...x, imagem: null })), false) }
+$("fFo").onsubmit = async e => {
+  e.preventDefault(); const u = okUrl($("inFo").value.trim()), m = $("msgFo"); m.textContent = "";
+  if (!u) { m.textContent = "Endereço inválido."; return }
+  try { const k = await lerFonte(u); store.set("fontes", [...new Set([...store.get("fontes", []), u])]); listarFontes(); $("inFo").value = ""; m.textContent = k + " manchetes com locução entraram na capa." }
+  catch (err) { m.textContent = err.message }
+};
+
+$("voltar").onclick = fechar;
+$("ant").onclick = () => { if (cur > 0) { cur--; pickI = 0; sel = null; materia(); $("art").scrollTop = 0 } };
+$("prox").onclick = () => { if (cur < lista.length - 1) { cur++; pickI = 0; sel = null; materia(); $("art").scrollTop = 0 } };
+$("limpar").onclick = () => { const n = lista[cur]; delete solved[n.id + "|" + pickI]; if (!pickI) delete solved[n.id]; sel = null; materia() };
+$("verOrig").onclick = () => place(lista[cur].locs[pickI].carta.resposta);
+$("escola").onchange = capa;
+function setL(n) { lvl = n; ["lv0","lvA0"].forEach(i => $(i).setAttribute("aria-pressed", n === 0)); ["lv1","lvA1"].forEach(i => $(i).setAttribute("aria-pressed", n === 1)); if (!$("art").hidden) materia() }
+$("lv0").onclick = $("lvA0").onclick = () => setL(0); $("lv1").onclick = $("lvA1").onclick = () => setL(1);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("art").hidden) fechar() });
+$("hoje").textContent = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+(async () => {
+  let raw = AMOSTRA, info = "Amostra de manchetes reais (sem feed conectado)";
+  try { const r = await fetch("cards.json", { cache: "no-store" }); if (r.ok) { const d = await r.json(); if (d.itens?.length) { raw = d.itens; info = "Atualizado em " + new Date(d.atualizado).toLocaleString("pt-BR") } } } catch {}
+  NEWS = raw.map(prep).filter(Boolean); $("status").textContent = info; capa(); listarFontes();
+  for (const u of store.get("fontes", [])) { try { await lerFonte(u) } catch {} }
+})();
+}
+</script>
+</body>
+</html>

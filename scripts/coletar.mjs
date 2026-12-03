@@ -1,0 +1,52 @@
+// Coleta diária: lê os feeds de fontes.json, mantém só manchetes com locução verbal
+// e grava docs/cards.json. Roda no GitHub Actions (Node 20+, sem dependências).
+import { readFile, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { parseFeed } from "./rss.mjs";
+
+const require = createRequire(import.meta.url);
+const { analisar } = require("../docs/engine.js");
+const SAIDA = new URL("../docs/cards.json", import.meta.url);
+const MAX = 150;
+// Marca temas pesados; o "modo escola" do site esconde esses itens.
+const SENS = /(mort|assassin|homic|estupr|abus|suic|tiroteio|baleado|chacina|sequestr|tráfico|violên|agress|esfaque|massacre|cadáver|corpo de)/i;
+// Conteúdo de agências parceiras (Reuters, AFP etc.) não pode ser reproduzido: sem foto nesses casos.
+const PARCEIRA = /(reuters|afp|ap photo|associated press|efe|ansa|xinhua|direitos reservados)/i;
+
+const fontes = JSON.parse(await readFile(new URL("./fontes.json", import.meta.url), "utf8"));
+let antigos = [];
+try { antigos = JSON.parse(await readFile(SAIDA, "utf8")).itens || []; } catch {}
+
+const novos = [];
+for (const f of fontes) {
+  try {
+    const r = await fetch(f.feed, { headers: { "user-agent": "OComparativo/1.0 (projeto educacional)" }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const xml = await r.text();
+    const itens = parseFeed(xml);
+    let k = 0;
+    for (const it of itens) {
+      if (!analisar(it.titulo).locucoes.length) continue;
+      const parceira = PARCEIRA.test(xml.slice(xml.indexOf(it.titulo), xml.indexOf(it.titulo) + 4000));
+      novos.push({
+        titulo: it.titulo, url: it.url, data: toISO(it.data), fonte: f.nome,
+        editoria: f.editoria || it.editoria || "Geral",
+        imagem: f.imagens && !parceira ? it.imagem : null,
+        credito: f.nome, sensivel: SENS.test(it.titulo),
+      });
+      k++;
+    }
+    console.log(`${f.feed}: ${itens.length} itens, ${k} com locução`);
+  } catch (e) { console.error(`Falha em ${f.feed}: ${e.message}`); }
+}
+
+const vistos = new Set();
+const itens = [...novos, ...antigos]
+  .filter(x => x.url && !vistos.has(x.url) && vistos.add(x.url))
+  .sort((a, b) => String(b.data).localeCompare(String(a.data)))
+  .slice(0, MAX);
+
+await writeFile(SAIDA, JSON.stringify({ atualizado: new Date().toISOString(), itens }, null, 1));
+console.log(`cards.json: ${itens.length} manchetes (${novos.length} novas nesta coleta)`);
+
+function toISO(d) { const t = new Date(d); return isNaN(t) ? "" : t.toISOString().slice(0, 10); }
