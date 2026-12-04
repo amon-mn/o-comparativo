@@ -8,8 +8,71 @@
   {
     "nome": "Agência Brasil",
     "feed": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
-    "editoria": "Economia",
     "imagens": true,
-    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)"
+    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
+    "editoria": "Economia"
+  },
+  {
+    "nome": "Agência Brasil",
+    "feed": "https://agenciabrasil.ebc.com.br/rss/politica/feed.xml",
+    "imagens": true,
+    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
+    "editoria": "Política"
+  },
+  {
+    "nome": "Agência Brasil",
+    "feed": "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml",
+    "imagens": true,
+    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
+    "editoria": "Geral"
+  },
+  {
+    "nome": "Agência Brasil",
+    "feed": "https://agenciabrasil.ebc.com.br/rss/educacao/feed.xml",
+    "imagens": true,
+    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
+    "editoria": "Educação"
+  },
+  {
+    "nome": "Agência Brasil",
+    "feed": "https://agenciabrasil.ebc.com.br/rss/saude/feed.xml",
+    "imagens": true,
+    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
+    "editoria": "Saúde"
+  },
+  {
+    "nome": "Agência Brasil",
+    "feed": "https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml",
+    "imagens": true,
+    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
+    "editoria": "Internacional"
+  },
+  {
+    "nome": "Agência Brasil",
+    "feed": "https://agenciabrasil.ebc.com.br/rss/justica/feed.xml",
+    "imagens": true,
+    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
+    "editoria": "Justiça"
+  },
+  {
+    "nome": "Agência Brasil",
+    "feed": "https://agenciabrasil.ebc.com.br/rss/direitos-humanos/feed.xml",
+    "imagens": true,
+    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
+    "editoria": "Direitos Humanos"
+  },
+  {
+    "nome": "Agência Brasil",
+    "feed": "https://agenciabrasil.ebc.com.br/rss/esportes/feed.xml",
+    "imagens": true,
+    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
+    "editoria": "Esportes"
+  },
+  {
+    "nome": "Agência Brasil",
+    "feed": "https://agenciabrasil.ebc.com.br/rss/cultura/feed.xml",
+    "imagens": true,
+    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
+    "editoria": "Cultura"
   }
 ]

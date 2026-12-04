@@ -27,11 +27,17 @@ for (const f of fontes) {
     let k = 0;
     for (const it of itens) {
       if (!analisar(it.titulo).locucoes.length) continue;
-      const parceira = PARCEIRA.test(xml.slice(xml.indexOf(it.titulo), xml.indexOf(it.titulo) + 4000));
+      if (antigos.some(x => x.url === it.url) || novos.some(x => x.url === it.url)) { k++; continue; }
+      let imagem = it.imagem, parceira = PARCEIRA.test(xml.slice(xml.indexOf(it.titulo), xml.indexOf(it.titulo) + 4000));
+      // O RSS da Agência Brasil não traz foto: busca o og:image na página da matéria.
+      if (f.imagens && !imagem && it.url) {
+        const pg = await pagina(it.url);
+        imagem = meta(pg, "og:image"); parceira = parceira || PARCEIRA.test(pg.slice(0, 200000));
+      }
       novos.push({
         titulo: it.titulo, url: it.url, data: toISO(it.data), fonte: f.nome,
         editoria: f.editoria || it.editoria || "Geral",
-        imagem: f.imagens && !parceira ? it.imagem : null,
+        imagem: f.imagens && !parceira ? imagem || null : null,
         credito: f.nome, sensivel: SENS.test(it.titulo),
       });
       k++;
@@ -49,4 +55,13 @@ const itens = [...novos, ...antigos]
 await writeFile(SAIDA, JSON.stringify({ atualizado: new Date().toISOString(), itens }, null, 1));
 console.log(`cards.json: ${itens.length} manchetes (${novos.length} novas nesta coleta)`);
 
+async function pagina(u) {
+  try { const r = await fetch(u, { headers: { "user-agent": "OComparativo/1.0 (projeto educacional)" }, signal: AbortSignal.timeout(15000) }); return r.ok ? await r.text() : ""; }
+  catch { return ""; }
+}
+function meta(html, p) {
+  const m = html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${p}["'][^>]+content=["']([^"']+)`, "i")) ||
+            html.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${p}["']`, "i"));
+  return m ? m[1].replace(/&amp;/g, "&") : null;
+}
 function toISO(d) { const t = new Date(d); return isNaN(t) ? "" : t.toISOString().slice(0, 10); }
