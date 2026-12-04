@@ -11,6 +11,7 @@ const MAX = 150;
 // Marca temas pesados; o "modo escola" do site esconde esses itens.
 const SENS = /(mort|assassin|homic|estupr|abus|suic|tiroteio|baleado|chacina|sequestr|tráfico|violên|agress|esfaque|massacre|cadáver|corpo de)/i;
 // Conteúdo de agências parceiras (Reuters, AFP etc.) não pode ser reproduzido: sem foto nesses casos.
+const RUIM = /(logo|icon|avatar|sprite|placeholder|banner|selo|\.svg)/i;
 const PARCEIRA = /(reuters|afp|ap photo|associated press|efe|ansa|xinhua|direitos reservados)/i;
 
 const fontes = JSON.parse(await readFile(new URL("./fontes.json", import.meta.url), "utf8"));
@@ -18,6 +19,12 @@ let antigos = [];
 try { antigos = JSON.parse(await readFile(SAIDA, "utf8")).itens || []; } catch {}
 
 const novos = [];
+// Tenta de novo a foto de itens antigos que ficaram sem foto ou com logotipo (até 25 por execução).
+const permite = new Set(fontes.filter(f => f.imagens).map(f => f.nome));
+for (const x of antigos.filter(x => permite.has(x.fonte) && (!x.imagem || RUIM.test(x.imagem))).slice(0, 25)) {
+  const pg = await pagina(x.url);
+  x.imagem = PARCEIRA.test(pg.slice(0, 200000)) ? null : foto(pg);
+}
 for (const f of fontes) {
   try {
     const r = await fetch(f.feed, { headers: { "user-agent": "OComparativo/1.0 (projeto educacional)" }, signal: AbortSignal.timeout(20000) });
@@ -32,7 +39,7 @@ for (const f of fontes) {
       // O RSS da Agência Brasil não traz foto: busca o og:image na página da matéria.
       if (f.imagens && !imagem && it.url) {
         const pg = await pagina(it.url);
-        imagem = meta(pg, "og:image"); parceira = parceira || PARCEIRA.test(pg.slice(0, 200000));
+        imagem = foto(pg); parceira = parceira || PARCEIRA.test(pg.slice(0, 200000));
       }
       novos.push({
         titulo: it.titulo, url: it.url, data: toISO(it.data), fonte: f.nome,
@@ -63,5 +70,12 @@ function meta(html, p) {
   const m = html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${p}["'][^>]+content=["']([^"']+)`, "i")) ||
             html.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${p}["']`, "i"));
   return m ? m[1].replace(/&amp;/g, "&") : null;
+}
+// Escolhe a foto da matéria: og:image/twitter:image se não for logotipo; senão a primeira <img> de conteúdo.
+function foto(html) {
+  if (!html) return null;
+  const cands = [meta(html, "og:image"), meta(html, "twitter:image")];
+  for (const m of html.matchAll(/<img[^>]+?(?:data-src|src)=["']([^"']+)["']/gi)) cands.push(m[1].replace(/&amp;/g, "&"));
+  return cands.find(u => u && /^https?:\/\//.test(u) && /\.(jpe?g|png|webp)(\?|$)/i.test(u) && !RUIM.test(u)) || null;
 }
 function toISO(d) { const t = new Date(d); return isNaN(t) ? "" : t.toISOString().slice(0, 10); }
