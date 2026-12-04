@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04T02:20:38.579Z",
+ "atualizado": "2026-12-04T02:52:22.329Z",
  "temas": [
   "Educação",
   "Meio ambiente",
@@ -21,7 +21,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/VhhMz9_Nzas9mvT4XlvbLJt0WNk=/3840x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/K/B/7bRcFASpSzpZAUTLqrIA/globo-canal-4-20261203-2000-frame-151230.jpeg"
   },
   {
    "titulo": "Jensen Huang admite pela primeira vez que computadores feitos com chips da Nvidia estão sendo contrabandeados",
@@ -31,7 +32,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/BOwa2gtuGpGF1JOGLTpXDo15pI4=/3840x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/h/A/r8I4B3QCm5Vau2XUMWew/globo-canal-4-20261203-2000-frame-119702.jpeg"
   },
   {
    "titulo": "STF começa a julgar Lei da Dosimetria; entenda a possível redução de penas por golpismo",
@@ -41,7 +43,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/11/19/17951255586aff713653d00_1795125558_3x2_rt.jpg"
   },
   {
    "titulo": "'Eu, que nunca matei, não preciso ser declarada inocente de um homicídio', diz leitora",
@@ -51,7 +54,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": true
+   "sensivel": true,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/11/24/17955545196b05fcd730528_1795554519_3x2_rt.jpg"
   },
   {
    "titulo": "Resumão diário do JN: Congresso promulga PEC da Segurança; ONU afirma que El Niño deve atingir força máxima em janeiro e pode se estender até maio",
@@ -61,7 +65,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/KCVlA9gPx4JiKvAZu85NwxNw0uM=/1600x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2023/g/K/veduPgSMS9lmE0MbwC1Q/resumao-jn-capa.png"
   },
   {
    "titulo": "Rios do AM devem subir entre dezembro e janeiro, mas El Niño mantém alerta climático para 2027, diz Defesa Civil",
@@ -71,7 +76,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/kIS6bAz32sdIQVVCMEA9pn8lUQE=/1280x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/C/0/aB9l5yQOeDt37dgPLEow/rio-seca-amazonas.jpg"
   },
   {
    "titulo": "Algumas frases de Valdemar estão incomodando e atrapalhando, diz Flávio",
@@ -81,7 +87,8 @@
    "editoria": "Política",
    "imagem": null,
    "credito": "CNN Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2026/07/Captura-de-tela-2026-07-03-154755.png?w=965&h=630&crop=1"
   },
   {
    "titulo": "China revela “soldado robô” que poderá atuar em combates; veja vídeo",
@@ -91,7 +98,8 @@
    "editoria": "Internacional",
    "imagem": null,
    "credito": "CNN Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2026/12/China-revela-soldado-robo.png?w=1200&h=630&crop=1"
   },
   {
    "titulo": "Árvores de Natal decoradas por empresas vão formar jardim temático no Centro de Manaus",
@@ -137,7 +145,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2023/11/10/1699646712654e8cf81ea39_1699646712_3x2_rt.jpg"
   },
   {
    "titulo": "Teatro Brasileiro de Comédia vai passar por retrofit antes de receber novo Sesc",
@@ -147,7 +156,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/12/02/17962463226b108b3203d6a_1796246322_3x2_xl.jpg"
   },
   {
    "titulo": "STF deve validar regra para redução de penas do 8/1 e pode ao mesmo tempo restringir alcance da norma",
@@ -157,7 +167,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/11/19/17951255586aff713653d00_1795125558_3x2_rt.jpg"
   },
   {
    "titulo": "PL das big techs pode servir de modelo para outros países, dizem especialistas",
@@ -167,7 +178,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/12/03/17963340466b11e1dea33a6_1796334046_3x2_rt.jpg"
   },
   {
    "titulo": "Google passa a mostrar a sites quantos cliques vêm da IA",
@@ -177,7 +189,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/12/02/17962615276b10c69700eae_1796261527_3x2_rt.jpg"
   },
   {
    "titulo": "Locação por temporada pode ser laboratório para desenvolvimento do turismo, dizem especialistas",
@@ -187,7 +200,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/12/03/17963231756b11b7674cb0b_1796323175_3x2_rt.jpg"
   },
   {
    "titulo": "Ilha japonesa fica lotada com turistas sul-coreanos que vão comprar Mounjaro mais barato",
@@ -197,7 +211,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/11/30/17960612526b0db8442c2e2_1796061252_3x2_rt.jpg"
   },
   {
    "titulo": "Kelly Piquet e Max Verstappen anunciam que estão esperando o segundo filho",
@@ -207,7 +222,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/12/03/17963214416b11b0a178c02_1796321441_3x2_lg.jpg"
   },
   {
    "titulo": "Fachin tenta evitar interferência de Andrei e diz que relatórios devem ser feitos por equipe técnica da PF",
@@ -217,7 +233,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/12/03/17963235976b11b90df4108_1796323597_3x2_rt.jpg"
   },
   {
    "titulo": "Mega-Sena 3094 acumula e premiação pode chegar a R$ 130 milhões no domingo (6)",
@@ -227,7 +244,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/12/03/17963233086b11b7ec90333_1796323308_3x2_xl.jpg"
   },
   {
    "titulo": "Os sinais de alerta de câncer infantil que pais não devem ignorar",
@@ -237,7 +255,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/04/02/177516655569cee45bc7620_1775166555_3x2_rt.jpg"
   },
   {
    "titulo": "Quem pode avançar na vida acadêmica?",
@@ -247,7 +266,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/12/03/17963217966b11b204e3a1f_1796321796_3x2_lg.jpg"
   },
   {
    "titulo": "Botafogo deve vender ativos mais valiosos e contar com saída de jogadores após rebaixamento; saiba quais",
@@ -281,7 +301,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "BBC News Brasil",
-   "sensivel": true
+   "sensivel": true,
+   "imagemExterna": "https://ichef.bbci.co.uk/news/1200/branded_portuguese/5f0f/live/847c0e20-ef2f-11f1-be88-69bb4f9f977b.jpg"
   },
   {
    "titulo": "Por que cientistas estão mudando a forma como medimos o tempo — e querem redefinir o segundo",
@@ -291,7 +312,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "BBC News Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://ichef.bbci.co.uk/news/1200/branded_portuguese/fe96/live/74d0a900-e8c1-11f1-ac76-db9e97f93d67.jpg"
   },
   {
    "titulo": "Hackers podem tomar o controle do seu carro com um ataque cibernético?",
@@ -301,7 +323,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "BBC News Brasil",
-   "sensivel": true
+   "sensivel": true,
+   "imagemExterna": "https://ichef.bbci.co.uk/news/1200/branded_portuguese/2953/live/f714a640-e3fe-11f1-99a1-253766e7ad8b.jpg"
   },
   {
    "titulo": "7 lições de Warren Buffett, que começou a investir aos 11 e se aposentou com US$ 144 bi",
@@ -311,7 +334,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "BBC News Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://ichef.bbci.co.uk/news/1200/branded_portuguese/d5ea/live/2d107de0-ee3c-11f1-83a2-e1dbe21ba024.jpg"
   },
   {
    "titulo": "Jovens músicos de Campos do Jordão (SP) vão participar de campeonato internacional de orquestras na Tailândia",
@@ -321,7 +345,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/RoeU6THDIO9rOHde8XWZJpSBI7s=/1600x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/V/x/sg5BBSQrAj7ujTTwCvqg/whatsapp-image-2026-12-01-at-16.57.52.jpeg"
   },
   {
    "titulo": "Fiscalização no agro: imagens de satélite vão rastrear lavouras e cruzar informações com dados fiscais, diz governo",
@@ -331,7 +356,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/jrVQMqeAw0TjCBgU8T8igj_1rh0=/1700x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/Q/V/wua3hGQlyk3D4vaQKZ9w/g1-2026-12-03t195116.311.jpg"
   },
   {
    "titulo": "Pessoas com mais de 45 anos que vivem com HIV ou usam PrEP podem se vacinar contra HPV em Manaus",
@@ -341,7 +367,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/XFq_YFjL7j_G1pAAYmeT4cAZ850=/1200x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/5/J/ZcBakFRQumAvIPedwXrg/semsa-manaus-vacinacao-hpv-2.jpg"
   },
   {
    "titulo": "Mulher suspeita se passava por diarista para furtar joias em Manaus; prejuízo pode chegar a R$ 200 mil",
@@ -351,7 +378,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/QBJI2H1_tim1-gvtEt_UCCELcNs=/1280x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/X/O/Ah3JthQbGgXlJxFHnEww/joias-manaus.jpg"
   },
   {
    "titulo": "CEO da Nvidia admite no Senado dos EUA que chips da empresa podem ser contrabandeados para a China",
@@ -361,7 +389,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "Folha de S.Paulo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/12/03/17963262456b11c36573570_1796326245_3x2_rt.jpg"
   },
   {
    "titulo": "Após rebaixamento do Botafogo, Textor critica Abel: “Deveria calar a boca”",
@@ -371,7 +400,8 @@
    "editoria": "Futebol",
    "imagem": null,
    "credito": "CNN Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2025/10/John-Textor-e-o-proprietario-da-SAF-do-Botafogo-e1761574322623.webp?w=1000&h=563&crop=1"
   },
   {
    "titulo": "O tombo da Rússia e o salto da Indonésia: como o mapa das maiores economias do mundo vai se redesenhar até 2040",
@@ -381,7 +411,8 @@
    "editoria": "Curiosidades",
    "imagem": null,
    "credito": "CNN Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2022/03/pexels-monstera-7412098-1.jpg?w=1200&h=630&crop=1"
   },
   {
    "titulo": "Setor de ração animal deve crescer até 4% em 2027, aponta Sindirações",
@@ -391,7 +422,8 @@
    "editoria": "Agro",
    "imagem": null,
    "credito": "CNN Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2026/08/IMG_0203_DDG_TODOS-OS-TIPOS-scaled-e1648164754488.jpg?w=1200&h=630&crop=1"
   },
   {
    "titulo": "Inteligência artificial na educação: O que precisa ser revisto para 2027?",
@@ -783,7 +815,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/hk-qt8CGm_gRrb5HhNLMPadRmZA=/1200x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/7/h/szoAbCQruryw3T2yCjEQ/em-sessao-na-cmm-raulzinho-defende-festival-sou-manaus-passo-a-paco-e-rebate-criticas-da-oposicao.jpg.webp"
   },
   {
    "titulo": "Mulheres poderão consultar antecedentes policiais de parceiros no Amazonas, prevê nova lei",
@@ -793,7 +826,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": true
+   "sensivel": true,
+   "imagemExterna": "https://s2-g1.glbimg.com/wAuVW_2UJa1LBnPsPrAO9rcaPM0=/1920x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2024/i/P/jAxt00QyqSRpy4kKaOPA/vlcsnap-2024-08-16-17h42m43s700.png"
   },
   {
    "titulo": "Vereadores de Manaus aprovam 1ª votação aumento de 33,7% na verba de gabinete; impacto pode chegar a R$ 16,3 milhões por ano",
@@ -803,7 +837,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/_zREZ9ZgbrWVha7bf3tbFcCMUlo=/1280x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2023/C/9/JOLnUPQsyuMtOm5s3IAw/camara-municipal-manaus.jpeg"
   },
   {
    "titulo": "Adolescente flagrado pichando Teatro Amazonas terá que prestar serviços comunitários por três meses, diz polícia",
@@ -813,7 +848,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": true
+   "sensivel": true,
+   "imagemExterna": "https://s2-g1.glbimg.com/-tgrAI5oopE4AzUCIpPW5-ImhpA=/1280x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/t/j/Kp2kcrSlGV8PIDmQQ4gQ/adolescentes-sao-flagrados-pichando-mureta-do-teatro-amazonas-foto-reproducao-redes-sociais.jpg"
   },
   {
    "titulo": "Novo acesso entre avenidas Djalma Batista e Constantino Nery começa a funcionar nesta quarta-feira (2); entenda o que muda",
@@ -823,7 +859,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/J39zyxSzdLpQUzdOqf9uBr8_hWQ=/1200x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/m/r/J8W7XUQtevIiyoYxG6lg/immu.png"
   },
   {
    "titulo": "Produtor rural pessoa física já pode emitir CNPJ – Secretaria da Economia",
@@ -898,6 +935,30 @@
    "via": "Google Notícias"
   },
   {
+   "titulo": "Focos de incêndio voltam a deixar cidades cobertas de fumaça no Pará",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUy02VVdONWpYcFNpdUdRS2drTndFcl94emFkM1ZqRVFfZC10cmV5WVEtQy1DT2kxUFB5TVFRM2NJUXRVODNTbzBzZ0RVUjZEd2ltdlFuajRWUDhjREpDSlB6XzlxZk1JN09ORjJhNzRRZlI5SjZEb1lQMkE0SHBnMjZYWWJrd0IwUHRnMkdYUVA5NzdXaV9kUWF3OS1HNk9haG8zZzVNc2luczZnZjdoYXRZSzVvb1J3emdKWVFzd09xRGxyRFJtMw?oc=5",
+   "data": "2026-12-01",
+   "fonte": "Agência Brasil",
+   "editoria": "Meio ambiente",
+   "tema": "Meio ambiente",
+   "imagem": null,
+   "credito": null,
+   "sensivel": false,
+   "via": "Google Notícias"
+  },
+  {
+   "titulo": "Adotar os Dez Mandamentos poderia 'fazer economia crescer', diz Milei em lançamento de livro",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOU2dCRHVJRU1PZHhXeVZiTzRFdlZNWUFzZjhuZUhFN0tMWGl6a0NPSExKbHU5c2k3Z2M3bFVnZ1ZORklWTVlVVzdPa0hGZnl4YUxjd2VaNjhnVWtjSGtlMzhpcjVFWFhNeWtsaENiMjBuY2dKOE5FMWNsNkctRFVyeG5mYUtFenJDWmlyZ3RCZTZYTFBQRENkdEgzZUhPOFBqNjAyZVF0bDNHdERubDdweC0xVGpLMlgyTkh5ZHFyVDhaVGt6N2M1WXZZVlVyUlZzblpNX1FrOVJPaVFHQ1HSAewBQVVfeXFMTmpHb2g3OTJSYndSQnExUVpHV3pzajhITXJBd3pQOHlWa2VaYnA0RVd5NFE5SVJBZjZpWHAxQzY1TnJZTUJBdDFUTVBDV3pDZUpLUGhWX1NfdldsQjhXRlFxUEgxRVhpVUswZTRiWHhMdWJfb1AzSHhJSmUxWVpTaXNEdVBFU2g4Nm1qZDd4b25UcG5UekFGZHdGSUc1RUdTVTlvYUJUOGE3Y1lraGl2QVNvdkxjWVM0bXV3SEVxbHNNR19nWHlRMGgyY1VLY2o1TGRzVEJfdG1BZXFreXBPWHhhM0FuVWtkLVNGZmw?oc=5",
+   "data": "2026-12-01",
+   "fonte": "O GLOBO",
+   "editoria": "Economia",
+   "tema": "Economia",
+   "imagem": null,
+   "credito": null,
+   "sensivel": false,
+   "via": "Google Notícias"
+  },
+  {
    "titulo": "Mais de um ano após vídeo de Felca sobre adultização, canais com milhões de inscritos estão voltando ao YouTube",
    "url": "https://www.bbc.com/portuguese/articles/c6vg28rpzkd2o?at_medium=RSS&at_campaign=rss",
    "data": "2026-12-01",
@@ -905,7 +966,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "BBC News Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://ichef.bbci.co.uk/news/1200/branded_portuguese/7a39/live/ae86ec80-ef0c-11f1-bd44-5519a705eaf5.png"
   },
   {
    "titulo": "Aeroporto de Humaitá é interditado; suspensão deve durar três meses por determinação da Anac",
@@ -915,7 +977,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/uT4qw0sC7IXziniTLrrWFU9otAg=/1280x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/j/x/wmvAZuRha77LDEbz7UHA/aeroporto-humaita2.jpg"
   },
   {
    "titulo": "Manaus tem novembro menos chuvoso em 10 anos; dezembro deve continuar com chuva abaixo da média e calor de até 38°C",
@@ -925,7 +988,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/ci6o2uSafzuLf8u4QxzfDA9CZwQ=/1348x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2023/h/b/akFXL8TZ6ALqmupoiJbg/vista-aerea-de-manaus-chuva-em-manaus-foto-william-duarte-rede-amazonica.jpg"
   },
   {
    "titulo": "Ação na Justiça Eleitoral questiona cota de gênero do Republicanos e pode tirar vaga de Rodrigo Guedes na Aleam",
@@ -935,7 +999,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/9Xi5TBZu8fn4-RHQZRNAHFjRazY=/1280x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/7/8/5vhZwjQAKpeF6pCqnBng/3c2530e3-42fd-4c38-ace9-0acbcebfc0a1.webp"
   },
   {
    "titulo": "Estiagem e queimadas devem reduzir produção de guaraná em pelo menos 30% em Maués, no interior do AM",
@@ -945,7 +1010,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/cFBM5bEgnf2oWzy0Q0JC7qOwcZM=/1280x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/T/x/8J24JOR26sRhWGnEv0yQ/estiagem-e-queimadas-devem-reduzir-producao-de-guarana-em-pelo-menos-30-em-maues-no-interior-do-am-foto-liam-cavalcante-rede-amazonica.jpeg"
   },
   {
    "titulo": "Educação e ciência precisam sair do arcabouço fiscal",
@@ -1014,7 +1080,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "BBC News Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://ichef.bbci.co.uk/news/1200/branded_portuguese/b67c/live/0cc12890-e910-11f1-8383-53f283141713.jpg"
   },
   {
    "titulo": "'Espécies estão sendo dizimadas', diz especialista sobre incêndios que atingem a Amazônia",
@@ -1048,7 +1115,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/0uavc0lnw8fZOWQLcVamLvVfv-o=/1280x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/9/g/QEKq95Rde5iNZd1BYtrQ/cosama.jpg"
   },
   {
    "titulo": "Após previsão de corte de 90% na verba para 2027, governador do AM diz que vai rever orçamento para combate às queimadas",
@@ -1058,7 +1126,8 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://s2-g1.glbimg.com/kUNM62nU_LMIaOHPM1rj6T8iVNY=/1200x0/filters:format(jpeg)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/y/I/RzIoBHSEKfzkAfNBt9Pw/coletiva.png"
   },
   {
    "titulo": "Lula diz que continuará a investir em educação no quarto mandato",
@@ -1079,7 +1148,8 @@
    "editoria": "Internacional",
    "imagem": null,
    "credito": "Agência Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://imagens.ebc.com.br/6Z9UJxFoKz4l8DlLI0lN5v56tLM=/1600x800/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/11/29/2026-11-29t212645z_1399694094_rc2xxoaaa4sk_rtrmadp_3_spain-election.jpg?itok=wQz5huYV"
   },
   {
    "titulo": "Por que os europeus estão comprando cada vez mais minicarros",
@@ -1089,7 +1159,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "BBC News Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://ichef.bbci.co.uk/news/1200/branded_portuguese/2edb/live/5d054030-ddcf-11f1-b441-2b33b063138f.jpg"
   },
   {
    "titulo": "Por que clínica dedicada a reavaliar diagnósticos de TDAH e autismo está gerando controvérsias",
@@ -1099,7 +1170,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "BBC News Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://ichef.bbci.co.uk/news/1200/branded_portuguese/6add/live/9161e4a0-e9aa-11f1-859a-37130cd3a1d7.jpg"
   },
   {
    "titulo": "Em áudio | Como novos vírus criados por IA podem mudar a ciência (apesar de causarem preocupação)",
@@ -1109,7 +1181,8 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "BBC News Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemExterna": "https://ichef.bbci.co.uk/news/1200/branded_portuguese/0011/live/b93b35d0-e9af-11f1-a094-5fdc692f3e33.jpg"
   }
  ]
 }
