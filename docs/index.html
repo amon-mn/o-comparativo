@@ -196,6 +196,7 @@ const SENS = /(mort|assassin|homic|estupr|abus|suic|tiroteio|baleado|chacina|seq
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const imgUrl = u => !u ? null : /^img\/[\w.-]+$/.test(u) ? u : okUrl(u);
 const okUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null } catch { return null } };
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
 
@@ -206,7 +207,7 @@ function prep(raw) {
   const r = Locucoes.analisar(raw.titulo);
   if (!r.locucoes.length) return null;
   return { ...raw, titulo: r.texto, locs: r.locucoes, id: raw.url || raw.titulo,
-    sens: raw.sensivel ?? SENS.test(raw.titulo), imagem: raw.imagem && okUrl(raw.imagem) };
+    sens: raw.sensivel ?? SENS.test(raw.titulo), imagem: imgUrl(raw.imagem) };
 }
 function fmtData(d) {
   if (!d) return ""; const t = new Date(d);
@@ -219,15 +220,15 @@ function headline(n, tag) {
   const g = el("span", "gap" + (s ? " filled" + (s === c.resposta ? " orig" : "") : ""), s || "");
   h.append(c.pre, g, c.post); return h;
 }
+// Foto só aparece se carregar; se falhar, o bloco some e a notícia vira só texto.
 function photo(n) {
-  const f = el("div", "ph");
-  const nof = () => { f.textContent = ""; f.append(el("div", "nof", n.fonte)) };
-  if (n.imagem) { const i = el("img"); i.alt = ""; i.loading = "lazy"; i.src = n.imagem; i.onerror = nof; f.append(i) } else nof();
-  return f;
+  const f = el("div", "ph"), i = el("img"); i.alt = ""; i.loading = "lazy"; i.decoding = "async"; i.src = n.imagem;
+  i.onerror = () => { n.imagem = null; f.remove(); if ($("art").hidden) { clearTimeout(photo.t); photo.t = setTimeout(capa, 50) } };
+  f.append(i); return f;
 }
 function story(n, kind) {
   const a = el("article", "story " + kind); a.tabIndex = 0;
-  if (kind !== "mini") a.append(photo(n));
+  if (kind !== "mini" && n.imagem) a.append(photo(n));
   a.append(el("div", "kick", n.editoria || "Geral"), headline(n, kind === "lead" ? "h2" : "h3"), el("div", "src", [n.fonte, fmtData(n.data)].filter(Boolean).join(" · ")));
   a.onclick = () => abrir(lista.indexOf(n));
   a.onkeydown = e => { if (e.key === "Enter") abrir(lista.indexOf(n)) };
@@ -239,11 +240,16 @@ function capa() {
   const eds = ["Todas", ...new Set(NEWS.map(n => n.editoria || "Geral"))];
   $("eds").textContent = "";
   eds.forEach(e => { const b = el("button", null, e); b.setAttribute("aria-pressed", e === ed); b.onclick = () => { ed = e; capa() }; $("eds").append(b) });
-  const [L0, ...rest] = lista;
+  // A manchete principal é sempre uma com foto (se houver alguma).
+  const iF = lista.findIndex(n => n.imagem);
+  const ord = iF > 0 ? [lista[iF], ...lista.filter((_, k) => k !== iF)] : lista;
+  let [L0, ...rest] = ord;
+  const j = rest.findIndex(n => n.imagem); // destaque lateral também com foto
+  if (j > 0) rest = [rest[j], ...rest.filter((_, k) => k !== j)];
   $("lead").textContent = ""; $("side").textContent = ""; $("grid").textContent = "";
   $("vazio").hidden = !!L0; if (!L0) return;
   $("lead").append(story(L0, "lead"));
-  rest.slice(0, 3).forEach((n, k) => $("side").append(story(n, k === 0 ? "" : "mini")));
+  rest.slice(0, 3).forEach((n, k) => $("side").append(story(n, k === 0 && n.imagem ? "" : "mini")));
   rest.slice(3).forEach(n => $("grid").append(story(n, "")));
 }
 

@@ -1,6 +1,7 @@
 // Coleta diária: lê os feeds de fontes.json, mantém só manchetes com locução verbal
 // e grava docs/cards.json. Roda no GitHub Actions (Node 20+, sem dependências).
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { parseFeed } from "./rss.mjs";
 
@@ -21,7 +22,7 @@ try { antigos = JSON.parse(await readFile(SAIDA, "utf8")).itens || []; } catch {
 const novos = [];
 // Tenta de novo a foto de itens antigos que ficaram sem foto ou com logotipo (até 25 por execução).
 const permite = new Set(fontes.filter(f => f.imagens).map(f => f.nome));
-for (const x of antigos.filter(x => permite.has(x.fonte) && (!x.imagem || RUIM.test(x.imagem) || !creditoOk(x.credito, x.imagem))).slice(0, 25)) {
+for (const x of antigos.filter(x => permite.has(x.fonte) && (!x.imagem || (!x.imagem.startsWith("img/") && (RUIM.test(x.imagem) || !creditoOk(x.credito, x.imagem))))).slice(0, 25)) {
   const pg = await pagina(x.url);
   x.credito = creditoDe(pg) || x.fonte;
   const img = foto(pg);
@@ -56,11 +57,35 @@ for (const f of fontes) {
   } catch (e) { console.error(`Falha em ${f.feed}: ${e.message}`); }
 }
 
+// Baixa as fotos para docs/img/ e serve pelo próprio site: não depende do servidor de origem
+// (hotlink, expiração de link, lentidão). Licença da Agência Brasil permite reprodução com crédito.
+const PASTA = new URL("../docs/img/", import.meta.url);
+await mkdir(PASTA, { recursive: true });
+async function guardar(x) {
+  if (!x.imagem || x.imagem.startsWith("img/")) return;
+  const nome = createHash("sha1").update(x.imagem).digest("hex").slice(0, 16);
+  try {
+    const r = await fetch(x.imagem, { headers: { "user-agent": "OComparativo/1.0 (projeto educacional)", accept: "image/jpeg,image/png,image/webp" }, signal: AbortSignal.timeout(20000) });
+    const tipo = r.headers.get("content-type") || "";
+    const buf = Buffer.from(await r.arrayBuffer());
+    const ext = /png/.test(tipo) ? "png" : /webp/.test(tipo) ? "webp" : /jpe?g/.test(tipo) ? "jpg" : null;
+    if (!r.ok || !ext || buf.length < 5000 || buf.length > 3_000_000) throw new Error(`HTTP ${r.status} ${tipo} ${buf.length}B`);
+    await writeFile(new URL(`${nome}.${ext}`, PASTA), buf);
+    x.imagemOrigem = x.imagem; x.imagem = `img/${nome}.${ext}`;
+  } catch (e) { console.error(`Foto não baixada (${x.titulo.slice(0, 40)}): ${e.message}`); x.imagem = null; }
+}
+
 const vistos = new Set();
 const itens = [...novos, ...antigos]
   .filter(x => x.url && !vistos.has(x.url) && vistos.add(x.url))
   .sort((a, b) => String(b.data).localeCompare(String(a.data)))
   .slice(0, MAX);
+
+for (const x of itens) await guardar(x);
+// Remove fotos que nenhuma manchete usa mais.
+const usadas = new Set(itens.map(x => x.imagem).filter(Boolean).map(i => i.replace("img/", "")));
+for (const f of await readdir(PASTA)) if (!usadas.has(f)) await unlink(new URL(f, PASTA));
+console.log(`fotos: ${usadas.size} de ${itens.length} manchetes`);
 
 await writeFile(SAIDA, JSON.stringify({ atualizado: new Date().toISOString(), itens }, null, 1));
 console.log(`cards.json: ${itens.length} manchetes (${novos.length} novas nesta coleta)`);
