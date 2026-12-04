@@ -11,8 +11,8 @@ const MAX = 150;
 // Marca temas pesados; o "modo escola" do site esconde esses itens.
 const SENS = /(mort|assassin|homic|estupr|abus|suic|tiroteio|baleado|chacina|sequestr|tráfico|violên|agress|esfaque|massacre|cadáver|corpo de)/i;
 // Conteúdo de agências parceiras (Reuters, AFP etc.) não pode ser reproduzido: sem foto nesses casos.
-const RUIM = /(logo|icon|avatar|sprite|placeholder|banner|selo|\.svg)/i;
-const PARCEIRA = /(reuters|afp|ap photo|associated press|efe|ansa|xinhua|direitos reservados)/i;
+const RUIM = /(logo|icon|avatar|sprite|placeholder|banner|selo|loading|\.svg|\.gif)/i;
+const PARCEIRA = /(reuters|afp|\bap\b|associated press|\befe\b|ansa|xinhua|direitos reservados)/i;
 
 const fontes = JSON.parse(await readFile(new URL("./fontes.json", import.meta.url), "utf8"));
 let antigos = [];
@@ -23,7 +23,8 @@ const novos = [];
 const permite = new Set(fontes.filter(f => f.imagens).map(f => f.nome));
 for (const x of antigos.filter(x => permite.has(x.fonte) && (!x.imagem || RUIM.test(x.imagem))).slice(0, 25)) {
   const pg = await pagina(x.url);
-  x.imagem = PARCEIRA.test(pg.slice(0, 200000)) ? null : foto(pg);
+  x.credito = creditoDe(pg) || x.fonte;
+  x.imagem = PARCEIRA.test(x.credito) ? null : foto(pg);
 }
 for (const f of fontes) {
   try {
@@ -35,17 +36,18 @@ for (const f of fontes) {
     for (const it of itens) {
       if (!analisar(it.titulo).locucoes.length) continue;
       if (antigos.some(x => x.url === it.url) || novos.some(x => x.url === it.url)) { k++; continue; }
-      let imagem = it.imagem, parceira = PARCEIRA.test(xml.slice(xml.indexOf(it.titulo), xml.indexOf(it.titulo) + 4000));
-      // O RSS da Agência Brasil não traz foto: busca o og:image na página da matéria.
-      if (f.imagens && !imagem && it.url) {
+      // O RSS da Agência Brasil não traz foto: busca a foto e o crédito na página da matéria.
+      let imagem = it.imagem, credito = f.nome;
+      if (f.imagens && it.url) {
         const pg = await pagina(it.url);
-        imagem = foto(pg); parceira = parceira || PARCEIRA.test(pg.slice(0, 200000));
+        imagem = imagem || foto(pg); credito = creditoDe(pg) || f.nome;
       }
+      const parceira = PARCEIRA.test(credito);
       novos.push({
         titulo: it.titulo, url: it.url, data: toISO(it.data), fonte: f.nome,
         editoria: f.editoria || it.editoria || "Geral",
         imagem: f.imagens && !parceira ? imagem || null : null,
-        credito: f.nome, sensivel: SENS.test(it.titulo),
+        credito, sensivel: SENS.test(it.titulo),
       });
       k++;
     }
@@ -77,5 +79,11 @@ function foto(html) {
   const cands = [meta(html, "og:image"), meta(html, "twitter:image")];
   for (const m of html.matchAll(/<img[^>]+?(?:data-src|src)=["']([^"']+)["']/gi)) cands.push(m[1].replace(/&amp;/g, "&"));
   return cands.find(u => u && /^https?:\/\//.test(u) && /\.(jpe?g|png|webp)(\?|$)/i.test(u) && !RUIM.test(u)) || null;
+}
+// Crédito da foto principal: "Foto: Fulano/Agência Brasil" no alt do twitter:image ou na legenda.
+function creditoDe(html) {
+  const alt = meta(html, "twitter:image:alt") || "";
+  const m = alt.match(/Foto:\s*([^"<]+)/i) || html.match(/Foto:\s*([^"<\n]{3,120})/i);
+  return m ? m[1].trim() : null;
 }
 function toISO(d) { const t = new Date(d); return isNaN(t) ? "" : t.toISOString().slice(0, 10); }
