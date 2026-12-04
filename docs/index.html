@@ -19,16 +19,53 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans"
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,article:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+html{scroll-padding-top:16px}
 .hl{font-family:"Newsreader",Georgia,serif;font-weight:700;letter-spacing:-.2px;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<style>
+/* Estrutura: barra de navegação | feed | painel. Abaixo de 1240px o painel vira folha; abaixo de 900px a barra vai para baixo. */
+.app{display:grid;grid-template-columns:232px minmax(0,1fr) 320px;min-height:100vh}
+.col{container-type:inline-size;min-width:0}
+.col .wrap{max-width:1000px}
+.rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;padding:22px 14px;border-right:1px solid var(--line);background:var(--bg);z-index:4}
+.brand{font:800 24px/1 "Newsreader",serif;color:var(--ink);text-decoration:none;padding:6px 12px 22px;letter-spacing:-.5px}
+.brand b{color:var(--red)}.brand .mono{display:none}
+.nv{display:flex;align-items:center;gap:14px;border:0;background:none;padding:12px;min-height:48px;border-radius:10px;font-weight:600;font-size:15px;text-align:left}
+.nv svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nv:hover{background:var(--soft)}
+.nv[aria-current=page]{font-weight:800}.nv[aria-current=page] svg{stroke-width:2.6;color:var(--red)}
+.rset{margin-top:auto;display:grid;gap:10px;padding:12px;border-top:1px solid var(--line)}
+.rset .seg{margin:0}.rset .seg button{flex:1}
+.cnt{margin-left:auto;font-size:12px;font-weight:700;background:var(--red);color:#fff;border-radius:999px;padding:0 7px}
+@media(min-width:1240px){.col .ctl{display:none}#nv-progresso{display:none}}
+@media(max-width:1239px){.app{grid-template-columns:84px minmax(0,1fr)}.rail .nv span,.rail .rset,.brand .full{display:none}.brand .mono{display:inline}.brand{padding:6px 0 22px;text-align:center}.nv{justify-content:center}.cnt{position:absolute;margin:0 0 22px 22px}}
+@media(max-width:899px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .rail{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:4px 6px calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line)}
+  .brand{display:none}
+  .rail .nv{flex-direction:column;gap:2px;padding:6px 4px;min-height:52px;font-size:11px;flex:1}
+  .rail .nv span{display:block}
+  body{padding-bottom:72px}
+}
+</style>
+<div class="app">
+<nav class="rail" aria-label="Navegação">
+  <a class="brand" href="#" id="nvLogo"><span class="full">O <b>C</b>omparativo</span><span class="mono">O<b>C</b></span></a>
+  <button class="nv" data-go="capa" id="nv-capa" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Capa</span></button><button class="nv" data-go="temas" id="nv-temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/></svg><span>Temas</span></button><button class="nv" data-go="analisar" id="nv-analisar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span>Analisar</span></button><button class="nv" data-go="fontes" id="nv-fontes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19a1 1 0 1 0 0 .01M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg><span>Fontes</span></button><button class="nv" data-go="progresso" id="nv-progresso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progresso</span></button>
+  <div class="rset">
+    <div class="seg" role="group" aria-label="Nível"><button id="lvR0" aria-pressed="true">6º/7º ano</button><button id="lvR1" aria-pressed="false">Graduação</button></div>
+    <label class="esc"><input type="checkbox" id="escolaR" checked> Modo escola</label>
+  </div>
+</nav>
+<div class="col">
 
 <style>
 .strip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);padding:10px 0;border-bottom:1px solid var(--line)}
 .mast{text-align:center;padding:18px 0 10px}
-.mast h1{margin:0;font:800 clamp(40px,8vw,84px)/1 "Newsreader",Georgia,serif;letter-spacing:-1.5px}
+.mast h1{margin:0;font:800 clamp(40px,9cqi,84px)/1 "Newsreader",Georgia,serif;letter-spacing:-1.5px}
 .mast p{margin:6px 0 0;color:var(--mute);font-size:14px}
 .rule{border-top:3px double var(--ink);border-bottom:1px solid var(--ink);height:6px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -57,8 +94,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,article:focus-visible{o
 .front{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;padding:24px 0}
 .side{display:grid;gap:20px;align-content:start;border-left:1px solid var(--line);padding-left:24px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding:24px 0}
-@media(max-width:860px){.front{grid-template-columns:minmax(0,1fr)}.side{border:0;padding:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:760px){.front{grid-template-columns:minmax(0,1fr)}.side{border:0;padding:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
 .story{cursor:pointer;display:grid;gap:8px;align-content:start;border-radius:6px}
 .story:hover .hl{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .ph{aspect-ratio:16/9;width:100%;border-radius:4px;overflow:hidden;background:var(--soft);position:relative}
@@ -68,7 +105,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,article:focus-visible{o
 .ph .nof{position:absolute;inset:0;display:grid;place-items:center;font:700 15px "Newsreader",serif;color:var(--mute);background:repeating-linear-gradient(135deg,var(--soft) 0 14px,light-dark(#ebebe8,#20242a) 14px 28px)}
 .kick{color:var(--red);font-weight:700;font-size:13px}
 .story .hl{margin:0;font-size:22px;line-height:1.2}
-.story.lead .hl{font-size:clamp(28px,4vw,42px);line-height:1.1}
+.story.lead .hl{font-size:clamp(28px,4.6cqi,44px);line-height:1.1}
 .story.mini .ph{display:none}.story.mini .hl{font-size:19px}
 .src{font-size:13px;color:var(--mute)}
 .gap{display:inline-block;min-width:4.2em;padding:0 .25em;margin:0 .06em;border:2px dashed var(--mute);border-radius:6px;background:var(--soft);line-height:1.05;text-align:center;font:inherit;color:inherit;vertical-align:baseline}
@@ -78,9 +115,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,article:focus-visible{o
 .gap.hot{border-color:var(--red);background:light-dark(#fde8e8,#3a1d1f)}
 .empty{padding:30px 0;color:var(--mute)}
 .mais{display:grid;justify-items:center;gap:14px;padding:6px 0 30px}
-.fim{color:var(--mute);font-size:14px;margin:0}
+.fim{display:grid;justify-items:center;gap:4px;text-align:center;padding:26px 0 10px;color:var(--mute);font-size:14px}
+.fim svg{width:56px;height:56px;fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fim b{font:700 24px "Newsreader",serif;color:var(--ink)}
+.dia{grid-column:1/-1;display:flex;align-items:center;gap:14px;font:700 13px "Public Sans";color:var(--mute);text-transform:none;margin-top:6px}
+.dia::before,.dia::after{content:"";flex:1;border-top:1px solid var(--line)}
+.dica{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:start;background:var(--soft);border-radius:10px;padding:20px 22px;border-left:4px solid var(--red)}
+.dica .rot{grid-row:span 2;font:800 13px "Public Sans";color:var(--red);padding-top:4px}
+.dica h4{margin:0;font:700 21px/1.25 "Newsreader",serif}.dica h4 em{font-style:normal;color:var(--red)}
+.dica p{margin:0;color:var(--mute);font-size:15px;max-width:70ch}
+@container (max-width:520px){.dica{grid-template-columns:minmax(0,1fr)}.dica .rot{grid-row:auto}}
 .skels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:100%}
-@media(max-width:560px){.skels{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:520px){.skels{grid-template-columns:minmax(0,1fr)}}
 .skel{height:220px;border-radius:6px;background:linear-gradient(90deg,var(--soft) 0%,light-dark(#e6e6e3,#252a30) 50%,var(--soft) 100%);background-size:200% 100%;animation:sk 1.1s linear infinite}
 @keyframes sk{to{background-position:-200% 0}}
 </style>
@@ -98,7 +144,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,article:focus-visible{o
 .filtro b{font-family:"Newsreader",serif;font-size:17px}
 .filtro button{margin-left:auto;border:0;background:none;color:var(--red);font-weight:700;min-height:36px}
 </style>
-<section class="wrap busca" aria-label="Buscar">
+<section class="wrap busca" id="busca" aria-label="Buscar">
   <div class="tabs" role="tablist">
     <button role="tab" id="tbTema" aria-selected="true" aria-controls="pTema">Tema</button>
     <button role="tab" id="tbFrase" aria-selected="false" aria-controls="pFrase">Frase</button>
@@ -126,7 +172,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,article:focus-visible{o
   <div class="mais" id="mais">
     <div class="skels" id="skels" hidden><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
     <button class="btn sec" id="btMais">Carregar mais notícias</button>
-    <p class="fim" id="fim" hidden>Você chegou ao fim. Novas manchetes chegam três vezes ao dia.</p>
+    <div class="fim" id="fim" hidden>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 13-15"/></svg>
+      <b>Você está em dia</b>
+      <span id="fimInfo"></span>
+    </div>
   </div>
 </main>
 
@@ -144,7 +194,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,article:focus-visible{o
 .fontes li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
 .fontes button{border:0;background:none;color:var(--red);font-weight:700;min-height:32px}
 </style>
-<section class="wrap tool" aria-label="Ferramentas">
+<section class="wrap tool" id="ferramentas" aria-label="Ferramentas">
   <div>
     <h2>Minhas fontes</h2>
     <p>Adicione o endereço RSS de um jornal. As manchetes dele entram na capa, já analisadas.</p>
@@ -153,6 +203,62 @@ button:focus-visible,a:focus-visible,input:focus-visible,article:focus-visible{o
     <ul class="fontes" id="lsFo"></ul>
   </div>
 </section>
+
+<style>
+.rodape{border-top:3px double var(--ink);padding-top:26px;padding-bottom:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;font-size:14px;color:var(--mute)}
+.rodape h3{margin:0 0 8px;font:700 18px "Newsreader",serif;color:var(--ink)}
+.rodape p,.rodape ol,.rodape ul{margin:0;padding-left:0}.rodape ol{padding-left:18px}.rodape ul{list-style:none}
+.rodape li{margin-bottom:4px}
+.rodape .base{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+@container (max-width:700px){.rodape{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="wrap rodape" id="rodape">
+  <section><h3>Sobre</h3><p>O Comparativo é um jornal fictício e didático. As manchetes são reais; o verbo auxiliar de cada uma é recortado para você completar e comparar como o sentido muda. Baseado no método comparativo das locuções verbais (Bertucci, 2021).</p></section>
+  <section><h3>Como funciona</h3><ol><li>Manchetes chegam de jornais e agências três vezes ao dia.</li><li>O motor encontra a locução verbal (auxiliar + infinitivo ou gerúndio) e recorta o auxiliar.</li><li>Você completa, compara as alternativas e vê o efeito de sentido de cada uma.</li></ol></section>
+  <section><h3>Fontes e imagens</h3><ul><li>Fotos da Agência Brasil e da Agência Senado: licença de reprodução com crédito.</li><li>Fotos de outros veículos: carregadas do site de origem, com crédito.</li><li>Ilustrações: desenhadas pelo O Comparativo quando não há foto.</li><li>A detecção é automática e pode errar em casos ambíguos.</li></ul></section>
+  <div class="base"><span>O Comparativo · projeto educacional</span><span id="rodAtual"></span><span>Bertucci (2021)</span></div>
+</footer>
+</div><!-- /col -->
+
+<style>
+.painel{position:sticky;top:0;height:100vh;overflow-y:auto;border-left:1px solid var(--line);padding:26px 22px 30px;display:grid;align-content:start;gap:26px;background:var(--bg);scrollbar-width:thin}
+.pbox h3{margin:0 0 10px;font:700 19px "Newsreader",serif;display:flex;align-items:baseline;gap:8px}
+.pbox h3 small{font:600 12px "Public Sans";color:var(--mute);margin-left:auto}
+.big{display:flex;gap:18px;margin-bottom:12px}
+.big div{display:grid}.big b{font:800 34px/1 "Newsreader",serif}.big span{font-size:12px;color:var(--mute)}
+.bars{display:grid;gap:7px;font-size:13px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:2px 8px;align-items:center}
+.bar i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.bar i u{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:3px}
+.bar.zero{color:var(--mute)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.lnk{border:0;background:none;color:var(--red);font-weight:700;padding:6px 0;min-height:36px;font-size:13px}
+.wrapchips{flex-wrap:wrap;overflow:visible}
+.glos{margin:0;display:grid;gap:10px;font-size:13px}
+.glos dt{font-weight:700}.glos dt span{color:var(--red);font-family:"Newsreader",serif;font-size:15px}
+.glos dd{margin:2px 0 0;color:var(--mute)}
+.mini{font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px;border-top:1px solid var(--line);padding-top:14px}
+.mini button{border:0;background:none;color:var(--mute);padding:0;font-size:12px;min-height:28px}
+.shead{display:none}
+.veu{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:6}
+@media(max-width:1239px){
+  .painel{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;max-height:82vh;border:0;border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.25);z-index:7;transform:translateY(105%);transition:transform .25s ease;padding-top:10px}
+  .painel.aberto{transform:none}
+  .shead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-10px;background:var(--bg);padding:8px 0;z-index:1}
+  .shead b{font:800 20px "Newsreader",serif}
+  .shead button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px;min-height:40px;font-weight:600}
+}
+@media(min-width:1240px){.veu{display:none}}
+</style>
+<div class="veu" id="veu" hidden></div>
+<aside class="painel" id="painel" aria-label="Seu painel">
+  <div class="shead"><b>Seu painel</b><button id="fechaPainel">Fechar</button></div>
+  <section class="pbox"><h3>Seu progresso <small>salvo neste navegador</small></h3><div id="prog"></div></section>
+  <section class="pbox"><h3>Temas em alta</h3><div class="chips wrapchips" id="alta"></div></section>
+  <section class="pbox"><h3>Glossário dos auxiliares</h3><dl class="glos" id="glos"></dl></section>
+  <footer class="mini"><button data-ir="rodape">Sobre</button><button data-ir="rodape">Como funciona</button><button data-ir="rodape">Fontes e imagens</button><span>Bertucci (2021)</span><span id="miniAtual"></span></footer>
+</aside>
+</div><!-- /app -->
 
 <style>
 .art{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:5;padding-bottom:40px}
@@ -215,9 +321,7 @@ figure{margin:0 0 6px}figcaption{font-size:12px;color:var(--mute);margin-top:4px
   </div>
 </div>
 
-<footer class="wrap foot">
-  "O Comparativo" é um jornal fictício com fins didáticos. As manchetes e fotos são reais e cada uma leva o crédito e o link da fonte. A detecção é automática, por regras, e pode errar em casos ambíguos. Proposta baseada no método comparativo das locuções verbais (Bertucci, 2021).
-</footer>
+
 
 <script src="engine.js"></script>
 <script>
@@ -346,16 +450,46 @@ function capa() {
   $("vazio").hidden = !!L0; if (!L0) return;
   $("lead").append(story(L0, "lead"));
   rest.slice(0, 3).forEach((n, k) => $("side").append(story(n, k === 0 ? "" : "mini")));
-  resto = rest.slice(3); mostrados = 0; lote();
+  resto = rest.slice(3); mostrados = 0; ultimoDia = null; contados = 0; lote();
   requestAnimationFrame(() => { if ($("mais").getBoundingClientRect().top < innerHeight + 600) maisNoticias() });
 }
 let resto = [];
 // Scroll infinito: mostra a grade em lotes; ao chegar perto do fim, carrega o próximo.
+let ultimoDia = null, contados = 0;
+const DICAS = [
+  ["<em>vai</em> × <em>pode</em>", "\"Preço vai subir\" afirma; \"preço pode subir\" só aponta possibilidade. Em ciência, o jornal responsável prefere \"pode\"."],
+  ["<em>começa a</em> × <em>volta a</em>", "\"Começa a chover\" diz que antes não chovia. \"Volta a chover\" pressupõe que já choveu, parou e recomeçou."],
+  ["<em>deve</em> tem dois sentidos", "\"O salário deve ser pago\" pode ser obrigação (tem que) ou previsão (provavelmente será). O contexto decide."],
+  ["<em>continua</em> × <em>passa a</em>", "\"Continua valendo\" diz que nada mudou. \"Passa a valer\" anuncia uma mudança, por isso aparece tanto em notícias sobre leis."],
+  ["<em>está</em> × <em>vem</em> + gerúndio", "\"Está crescendo\" mostra a ação agora. \"Vem crescendo\" mostra um processo que começou antes e segue até hoje."],
+  ["<em>acaba de</em> não é fim", "\"Acaba de chegar\" não fala de término: indica que algo aconteceu agora há pouco."],
+  ["<em>deixa de</em> × <em>para de</em>", "Os dois marcam fim, mas \"para de\" sugere interrupção pontual; \"deixa de\" soa mais definitivo."],
+  ["O auxiliar carrega o sentido", "Na locução, o verbo principal diz a ação; o auxiliar diz quando, como e com que certeza ela acontece."],
+];
+function diaLabel(d) {
+  if (!/^\d{4}-\d{2}-\d{2}/.test(d || "")) return "Sem data";
+  const hoje = new Date(), iso = t => t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+  const ontem = new Date(hoje); ontem.setDate(hoje.getDate() - 1);
+  if (d.slice(0, 10) === iso(hoje)) return "Hoje";
+  if (d.slice(0, 10) === iso(ontem)) return "Ontem";
+  const [a, m, dd] = d.slice(0, 10).split("-").map(Number);
+  return new Date(a, m - 1, dd).toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
+}
 function lote() {
-  resto.slice(mostrados, mostrados + LOTE).forEach(n => $("grid").append(story(n, "")));
+  resto.slice(mostrados, mostrados + LOTE).forEach(n => {
+    const dl = diaLabel(n.data);
+    if (dl !== ultimoDia) { ultimoDia = dl; $("grid").append(el("div", "dia", dl)) }
+    $("grid").append(story(n, ""));
+    if (++contados % 12 === 0) {
+      const [t, x] = DICAS[(contados / 12 - 1) % DICAS.length], c = el("aside", "dica");
+      const h = el("h4"); h.innerHTML = t; // texto fixo do próprio site
+      c.append(el("span", "rot", "Você sabia?"), h, el("p", null, x)); $("grid").append(c);
+    }
+  });
   mostrados = Math.min(mostrados + LOTE, resto.length);
   const acabou = mostrados >= resto.length;
   $("btMais").hidden = acabou; $("fim").hidden = !acabou || !lista.length;
+  if (acabou) $("fimInfo").textContent = lista.length + " manchetes analisadas · próxima coleta às " + proximaColeta();
 }
 let carregando = false;
 function maisNoticias() {
@@ -427,7 +561,12 @@ function materia() {
   }
   $("ant").disabled = cur === 0; $("prox").disabled = cur === lista.length - 1;
 }
-function place(w) { const n = lista[cur]; solved[n.id + "|" + pickI] = w; if (pickI === 0) solved[n.id] = w; sel = null; materia() }
+function place(w, revelou) {
+  const n = lista[cur], loc = n.locs[pickI], key = n.id + "|" + pickI;
+  const p = store.get("prog", {});
+  if (!p[key]) { p[key] = { c: loc.cat, ok: !revelou && w === loc.carta.resposta, r: !!revelou, t: Date.now() }; store.set("prog", p); progresso() }
+  solved[key] = w; if (pickI === 0) solved[n.id] = w; sel = null; materia();
+}
 
 function drag(e, w, btn) {
   if (e.button > 0) return;
@@ -511,11 +650,71 @@ $("voltar").onclick = fechar;
 $("ant").onclick = () => { if (cur > 0) { cur--; pickI = 0; sel = null; materia(); $("art").scrollTop = 0 } };
 $("prox").onclick = () => { if (cur < lista.length - 1) { cur++; pickI = 0; sel = null; materia(); $("art").scrollTop = 0 } };
 $("limpar").onclick = () => { const n = lista[cur]; delete solved[n.id + "|" + pickI]; if (!pickI) delete solved[n.id]; sel = null; materia() };
-$("verOrig").onclick = () => place(lista[cur].locs[pickI].carta.resposta);
-$("escola").onchange = capa;
-function setL(n) { lvl = n; ["lv0","lvA0"].forEach(i => $(i).setAttribute("aria-pressed", n === 0)); ["lv1","lvA1"].forEach(i => $(i).setAttribute("aria-pressed", n === 1)); if (!$("art").hidden) materia() }
-$("lv0").onclick = $("lvA0").onclick = () => setL(0); $("lv1").onclick = $("lvA1").onclick = () => setL(1);
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("art").hidden) fechar() });
+$("verOrig").onclick = () => place(lista[cur].locs[pickI].carta.resposta, true);
+$("escola").onchange = $("escolaR").onchange = e => { $("escola").checked = $("escolaR").checked = e.target.checked; capa() };
+function setL(n) { lvl = n; ["lv0","lvA0","lvR0"].forEach(i => $(i).setAttribute("aria-pressed", n === 0)); ["lv1","lvA1","lvR1"].forEach(i => $(i).setAttribute("aria-pressed", n === 1)); glossario(); if (!$("art").hidden) materia() }
+$("lv0").onclick = $("lvA0").onclick = $("lvR0").onclick = () => setL(0); $("lv1").onclick = $("lvA1").onclick = $("lvR1").onclick = () => setL(1);
+
+// ---------- Painel: progresso, temas em alta, glossário ----------
+function progresso() {
+  const p = Object.values(store.get("prog", {})), box = $("prog"); box.textContent = "";
+  const ok = p.filter(x => x.ok).length;
+  const big = el("div", "big");
+  [[p.length, p.length === 1 ? "manchete resolvida" : "manchetes resolvidas"], [p.length ? Math.round(ok / p.length * 100) + "%" : "–", "acerto de primeira"]]
+    .forEach(([v, l]) => { const d = el("div"); d.append(el("b", null, String(v)), el("span", null, l)); big.append(d) });
+  box.append(big);
+  // Famílias de sentido (agrupa os tipos do motor para o painel não ficar comprido).
+  const FAM = [
+    ["Início e mudança", /início|mudança/], ["Retomada", /retomada/], ["Continuação e andamento", /continuação|andamento|progressão|frequência|duração/],
+    ["Fim e passado recente", /término|interrupção|passado recente/], ["Certeza (futuro)", /futuro/],
+    ["Probabilidade e possibilidade", /probabilidade|possibilidade/], ["Obrigação e necessidade", /necessidade|obrigação forte/]];
+  const cats = FAM.map(f => f[0]), cont = Object.fromEntries(cats.map(c => [c, 0]));
+  p.forEach(x => { const f = FAM.find(f => f[1].test(x.c || "")); if (f) cont[f[0]]++ });
+  const max = Math.max(1, ...Object.values(cont)), bars = el("div", "bars");
+  cats.sort((a, b) => cont[b] - cont[a]).forEach(c => {
+    const r = el("div", "bar" + (cont[c] ? "" : " zero")), i = el("i"), u = el("u"); u.style.width = (cont[c] / max * 100) + "%"; i.append(u);
+    r.append(el("span", null, c), el("em", null, String(cont[c])), i); bars.append(r);
+  });
+  box.append(bars);
+  if (!p.length) box.append(el("p", "src", "Resolva uma manchete para começar. Os tipos em cinza são os que você ainda não praticou."));
+  else { const z = el("button", "lnk", "Zerar progresso"); z.onclick = () => { store.set("prog", {}); progresso() }; box.append(z) }
+}
+function emAlta() {
+  const c = {}; NEWS.forEach(n => { const t = n.tema || n.editoria; if (t && !/^(geral|sua análise)$/i.test(t) && norm(t) !== norm(n.fonte)) c[t] = (c[t] || 0) + 1 });
+  const box = $("alta"); box.textContent = "";
+  Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 8).forEach(([t, k]) => { const b = el("button", null, t + " · " + k); b.onclick = () => { fecharPainel(); filtrarTema(t); irPara("busca") }; box.append(b) });
+}
+function glossario() {
+  const g = {}; Object.values(Locucoes.L).forEach(l => { (g[l.cat] ||= { aux: [], e6: l.e6, eg: l.eg }).aux.push(l.v + (l.prep ? " " + l.prep[0] : "") + (l.comp === "ger" ? " + -ndo" : "")) });
+  const dl = $("glos"); dl.textContent = "";
+  Object.entries(g).forEach(([c, v]) => { const dt = el("dt"); dt.append(c.replace(/^\w+ · /, ""), " ", el("span", null, [...new Set(v.aux)].join(", "))); dl.append(dt, el("dd", null, lvl ? v.eg : v.e6)) });
+}
+function proximaColeta() {
+  const agora = new Date(), hs = [10, 16, 22];
+  for (let d = 0; d < 2; d++) for (const h of hs) { const t = new Date(Date.UTC(agora.getUTCFullYear(), agora.getUTCMonth(), agora.getUTCDate() + d, h, 17)); if (t > agora) return t.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) }
+  return "breve";
+}
+
+// ---------- Navegação (barra lateral / abas) ----------
+function irPara(id) { const e = $(id); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }) }
+function abrirPainel() { $("painel").classList.add("aberto"); $("veu").hidden = false }
+function fecharPainel() { $("painel").classList.remove("aberto"); $("veu").hidden = true }
+function aba(tb) { $(tb).click() }
+const largo = () => matchMedia("(min-width:1240px)").matches;
+document.querySelectorAll(".nv").forEach(b => b.onclick = () => {
+  const go = b.dataset.go;
+  document.querySelectorAll(".nv").forEach(x => x.toggleAttribute("aria-current", x === b && go !== "progresso"));
+  if (go !== "progresso") fecharPainel();
+  if (go === "capa") { if (tema) filtrarTema(null); scrollTo({ top: 0, behavior: "smooth" }) }
+  if (go === "temas") { aba("tbTema"); irPara("busca") }
+  if (go === "analisar") { aba("tbFrase"); irPara("busca"); setTimeout(() => $("inFrase").focus({ preventScroll: true }), 350) }
+  if (go === "fontes") { irPara("ferramentas"); setTimeout(() => $("inFo").focus({ preventScroll: true }), 350) }
+  if (go === "progresso") { if (largo()) $("painel").scrollTo({ top: 0, behavior: "smooth" }); else abrirPainel() }
+});
+$("nvLogo").onclick = e => { e.preventDefault(); $("nv-capa").click() };
+$("fechaPainel").onclick = $("veu").onclick = fecharPainel;
+document.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => { fecharPainel(); irPara(b.dataset.ir) });
+document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (!$("art").hidden) fechar(); else fecharPainel() });
 $("hoje").textContent = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
 (async () => {
@@ -523,6 +722,8 @@ $("hoje").textContent = new Date().toLocaleDateString("pt-BR", { weekday: "long"
   try { const r = await fetch("cards.json", { cache: "no-store" }); if (r.ok) { const d = await r.json(); if (d.temas) TEMAS = d.temas; if (d.itens?.length) { raw = d.itens; info = "Atualizado em " + new Date(d.atualizado).toLocaleString("pt-BR") } } } catch {}
   if (!TEMAS.length) TEMAS = ["Educação", "Economia", "Saúde", "Ciência", "Política"];
   NEWS = raw.map(prep).filter(Boolean); $("status").textContent = info; capa(); listarFontes();
+  $("rodAtual").textContent = $("miniAtual").textContent = info;
+  progresso(); emAlta(); glossario();
   for (const u of store.get("fontes", [])) { try { await lerFonte(u) } catch {} }
 })();
 }
