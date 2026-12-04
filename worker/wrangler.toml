@@ -3,4 +3,4 @@ main = "index.mjs"
 compatibility_date = "2026-11-01"
 
 [vars]
-ALLOWED_ORIGIN = "https://SEU-USUARIO.github.io"
+ALLOWED_ORIGIN = "https://amon-mn.github.io"
