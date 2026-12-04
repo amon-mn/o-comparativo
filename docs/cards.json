@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04T01:03:49.075Z",
+ "atualizado": "2026-12-04T01:07:17.994Z",
  "temas": [
   "Educação",
   "Meio ambiente",
@@ -13,6 +13,16 @@
   "Cultura"
  ],
  "itens": [
+  {
+   "titulo": "'Eu, que nunca matei, não preciso ser declarada inocente de um homicídio', diz leitora",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/paineldoleitor/2026/12/eu-que-nunca-matei-nao-preciso-ser-declarada-inocente-de-um-homicidio-diz-leitora.shtml",
+   "data": "2026-12-04",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "credito": "Folha de S.Paulo",
+   "sensivel": true
+  },
   {
    "titulo": "Resumão diário do JN: Congresso promulga PEC da Segurança; ONU afirma que El Niño deve atingir força máxima em janeiro e pode se estender até maio",
    "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/03/resumao-diario-do-jn-congresso-promulga-pec-da-seguranca-onu-afirma-que-el-nino-deve-atingir-forca-maxima-em-janeiro-e-pode-se-estender-ate-maio.ghtml",
@@ -32,16 +42,6 @@
    "imagem": null,
    "credito": "g1",
    "sensivel": false
-  },
-  {
-   "titulo": "'Eu, que nunca matei, n�o preciso ser declarada inocente de um homic�dio', diz leitora",
-   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/paineldoleitor/2026/12/eu-que-nunca-matei-nao-preciso-ser-declarada-inocente-de-um-homicidio-diz-leitora.shtml",
-   "data": "2026-12-04",
-   "fonte": "Folha de S.Paulo",
-   "editoria": "Geral",
-   "imagem": null,
-   "credito": "Folha de S.Paulo",
-   "sensivel": true
   },
   {
    "titulo": "Algumas frases de Valdemar estão incomodando e atrapalhando, diz Flávio",
@@ -64,12 +64,144 @@
    "sensivel": false
   },
   {
-   "titulo": "O Lago Grande, um dos maiores lagos da amazônia central, no oeste do Pará, encolheu 70% em razão de mais um ano de crise climática na região amazônica e pode secar ainda mais, reduzindo-se a apenas 16% de lâmina d’água até o próximo dia 21, se",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5ibE9NWmlJY1MtTXNiM1hyU29SVWFOekMxbThYUWRYcV9wdlFBZUt4cmplZDNtbS13S2FfY29TYkhwVjIxS0VLdXNZM2ZuSjA3ZU5JLWp3?oc=5",
-   "data": "2026-12-04",
-   "fonte": "Instagram",
-   "editoria": "Amazônia",
-   "tema": "Amazônia",
+   "titulo": "Benefícios do vinho para o coração podem não estar ligados ao álcool, sugere estudo",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/equilibrioesaude/2026/12/beneficios-do-vinho-para-o-coracao-podem-nao-estar-ligados-ao-alcool-sugere-estudo.shtml",
+   "data": "2026-12-03",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "Teatro Brasileiro de Comédia vai passar por retrofit antes de receber novo Sesc",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/blogs/andancas-na-metropole/2026/12/teatro-brasileiro-de-comedia-vai-passar-por-retrofit-antes-de-receber-novo-sesc.shtml",
+   "data": "2026-12-03",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "STF deve validar regra para redução de penas do 8/1 e pode ao mesmo tempo restringir alcance da norma",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/poder/2026/12/stf-deve-validar-regra-para-reducao-de-penas-do-81-e-pode-ao-mesmo-tempo-restringir-alcance-da-norma.shtml",
+   "data": "2026-12-03",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "PL das big techs pode servir de modelo para outros países, dizem especialistas",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/pl-das-big-techs-pode-servir-de-modelo-para-outros-paises-dizem-especialistas.shtml",
+   "data": "2026-12-03",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "Google passa a mostrar a sites quantos cliques vêm da IA",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/google-passa-a-mostrar-a-sites-quantos-cliques-vem-da-ia.shtml",
+   "data": "2026-12-03",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "Locação por temporada pode ser laboratório para desenvolvimento do turismo, dizem especialistas",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/seminariosfolha/2026/12/locacao-por-temporada-pode-ser-laboratorio-para-desenvolvimento-do-turismo-dizem-especialistas.shtml",
+   "data": "2026-12-03",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "Ilha japonesa fica lotada com turistas sul-coreanos que vão comprar Mounjaro mais barato",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/equilibrioesaude/2026/12/ilha-japonesa-fica-lotada-com-turistas-sul-coreanos-que-vao-comprar-mounjaro-mais-barato.shtml",
+   "data": "2026-12-03",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "Kelly Piquet e Max Verstappen anunciam que estão esperando o segundo filho",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://f5.folha.uol.com.br/celebridades/2026/12/kelly-piquet-e-max-verstappen-anunciam-que-estao-esperando-o-segundo-filho.shtml",
+   "data": "2026-12-03",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "Fachin tenta evitar interferência de Andrei e diz que relatórios devem ser feitos por equipe técnica da PF",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/poder/2026/12/fachin-diz-que-novos-relatorios-devem-ser-feitos-por-equipe-tecnica-da-pf.shtml",
+   "data": "2026-12-03",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "Mega-Sena 3094 acumula e premiação pode chegar a R$ 130 milhões no domingo (6)",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/confira-a-partir-das-21h-desta-quinta-3-o-resultado-do-concurso-3094-da-mega-sena.shtml",
+   "data": "2026-12-03",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "Os sinais de alerta de câncer infantil que pais não devem ignorar",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/equilibrioesaude/2026/12/os-sinais-de-alerta-de-cancer-infantil-que-pais-nao-devem-ignorar.shtml",
+   "data": "2026-12-03",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "Quem pode avançar na vida acadêmica?",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/colunas/priscilla-bacalhau/2026/12/quem-pode-avancar-na-vida-academica.shtml",
+   "data": "2026-12-03",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "Botafogo deve vender ativos mais valiosos e contar com saída de jogadores após rebaixamento; saiba quais",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPUTRhMlQ0U0o4YTJVSWhvbTM1QjNEQnc2MkJ0QkpLVUkxRFVnOE9CbFFZQVl0UjZuclN4YWZwVXpfYlNsWmVFa1JDS3BKdnJVU2ZRdHI1ZVc4SlZPR0QxYzdZS2s0c3VlcGxlLVhrQzZ1RjNma2dhcmR2aDNjQTcwTTlOWVRrTTV1Qk5YRlNOOWJyZHdjQjJSdGFCTjNNZE5OSzd2RWhSdm9zV0p6NUlJUTNjY1JDdTJmNHlZYXZ5cTZQSFozSE8xRmIzZldzZmxTVTFtZGlrWlphRjI2?oc=5",
+   "data": "2026-12-03",
+   "fonte": "CartaCapital",
+   "editoria": "Esporte",
+   "tema": "Esporte",
+   "imagem": null,
+   "credito": null,
+   "sensivel": false,
+   "via": "Google Notícias"
+  },
+  {
+   "titulo": "Futsal avança e pode se tornar modalidade olímpica",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZ0xVRHhXRHIyWVF2aTg1MC1pYktWUlZqSVN3TllROGRpYW9ISlpOWDNpUXlvVHM5eU4wQ011MEVuTWlaNG42cWJ0eVhNR3RYbkcxdDZSRWtNQ2ZKWkM0MjR5a1FoVWg1RFQ2YTY2bHVxSkNYYjI3SWpCZGNBaWNKekZDUGlWZ3N5NlBhTi05cVlIQldzbko2NGJwZ3owSFQ0SmNXVFpDM3hLTVQwNnfSAbwBQVVfeXFMTmRQTDFpeXNCLUdxQkN1bVVXQlpoVWlfRzhUTjBOZExDZWp6SFBLNGt4QjhfZFdjWExDaXNtY3FsQUZnREFLdkZDWHdiOWNmMTNtYWlocUhiUzRNNmU2a18xVzlxdC14YjRxLWNtaVVVaU9OUlNwZ0MzLWZMU29xR3Z6eGtycFh4R2JDZmFNcXZ2bDgzWE9zMl9ram1VNHdVa0duWlYwNHBFSTFRa3o2dTlleHZaY2laZVQ5RHg?oc=5",
+   "data": "2026-12-03",
+   "fonte": "O GLOBO",
+   "editoria": "Esporte",
+   "tema": "Esporte",
    "imagem": null,
    "credito": null,
    "sensivel": false,
@@ -83,7 +215,7 @@
    "editoria": "Geral",
    "imagem": null,
    "credito": "BBC News Brasil",
-   "sensivel": false
+   "sensivel": true
   },
   {
    "titulo": "Por que cientistas estão mudando a forma como medimos o tempo — e querem redefinir o segundo",
@@ -156,88 +288,8 @@
    "sensivel": false
   },
   {
-   "titulo": "Teatro Brasileiro de Com�dia vai passar por retrofit antes de receber novo Sesc",
-   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/blogs/andancas-na-metropole/2026/12/teatro-brasileiro-de-comedia-vai-passar-por-retrofit-antes-de-receber-novo-sesc.shtml",
-   "data": "2026-12-03",
-   "fonte": "Folha de S.Paulo",
-   "editoria": "Geral",
-   "imagem": null,
-   "credito": "Folha de S.Paulo",
-   "sensivel": false
-  },
-  {
-   "titulo": "STF deve validar regra para redu��o de penas do 8/1 e pode ao mesmo tempo restringir alcance da norma",
-   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/poder/2026/12/stf-deve-validar-regra-para-reducao-de-penas-do-81-e-pode-ao-mesmo-tempo-restringir-alcance-da-norma.shtml",
-   "data": "2026-12-03",
-   "fonte": "Folha de S.Paulo",
-   "editoria": "Geral",
-   "imagem": null,
-   "credito": "Folha de S.Paulo",
-   "sensivel": false
-  },
-  {
-   "titulo": "PL das big techs pode servir de modelo para outros pa�ses, dizem especialistas",
-   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/pl-das-big-techs-pode-servir-de-modelo-para-outros-paises-dizem-especialistas.shtml",
-   "data": "2026-12-03",
-   "fonte": "Folha de S.Paulo",
-   "editoria": "Geral",
-   "imagem": null,
-   "credito": "Folha de S.Paulo",
-   "sensivel": false
-  },
-  {
-   "titulo": "Google passa a mostrar a sites quantos cliques v�m da IA",
-   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/colunas/painelsa/2026/12/google-passa-a-mostrar-a-sites-quantos-cliques-vem-da-ia.shtml",
-   "data": "2026-12-03",
-   "fonte": "Folha de S.Paulo",
-   "editoria": "Geral",
-   "imagem": null,
-   "credito": "Folha de S.Paulo",
-   "sensivel": false
-  },
-  {
-   "titulo": "Loca��o por temporada pode ser laborat�rio para desenvolvimento do turismo, dizem especialistas",
-   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/seminariosfolha/2026/12/locacao-por-temporada-pode-ser-laboratorio-para-desenvolvimento-do-turismo-dizem-especialistas.shtml",
-   "data": "2026-12-03",
-   "fonte": "Folha de S.Paulo",
-   "editoria": "Geral",
-   "imagem": null,
-   "credito": "Folha de S.Paulo",
-   "sensivel": false
-  },
-  {
    "titulo": "CEO da Nvidia admite no Senado dos EUA que chips da empresa podem ser contrabandeados para a China",
    "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/ceo-da-nvidia-admite-no-senado-dos-eua-que-chips-da-empresa-podem-ser-contrabandeados-para-a-china.shtml",
-   "data": "2026-12-03",
-   "fonte": "Folha de S.Paulo",
-   "editoria": "Geral",
-   "imagem": null,
-   "credito": "Folha de S.Paulo",
-   "sensivel": false
-  },
-  {
-   "titulo": "Fachin tenta evitar interfer�ncia de Andrei e diz que relat�rios devem ser feitos por equipe t�cnica da PF",
-   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/poder/2026/12/fachin-diz-que-novos-relatorios-devem-ser-feitos-por-equipe-tecnica-da-pf.shtml",
-   "data": "2026-12-03",
-   "fonte": "Folha de S.Paulo",
-   "editoria": "Geral",
-   "imagem": null,
-   "credito": "Folha de S.Paulo",
-   "sensivel": false
-  },
-  {
-   "titulo": "Mega-Sena 3094 acumula e premia��o pode chegar a R$ 130 milh�es no domingo (6)",
-   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/cotidiano/2026/12/confira-a-partir-das-21h-desta-quinta-3-o-resultado-do-concurso-3094-da-mega-sena.shtml",
-   "data": "2026-12-03",
-   "fonte": "Folha de S.Paulo",
-   "editoria": "Geral",
-   "imagem": null,
-   "credito": "Folha de S.Paulo",
-   "sensivel": false
-  },
-  {
-   "titulo": "Os sinais de alerta de c�ncer infantil que pais n�o devem ignorar",
-   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/equilibrioesaude/2026/12/os-sinais-de-alerta-de-cancer-infantil-que-pais-nao-devem-ignorar.shtml",
    "data": "2026-12-03",
    "fonte": "Folha de S.Paulo",
    "editoria": "Geral",
@@ -436,18 +488,6 @@
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNUWZfRWZ6c1V5Q2hCWF9mWDlGUF9lLVJvYk44bmV5RkZmcTNTdjZCNWhRT09GakxzU2VJcGROV1g5VE96YUdVbUFPeXdwNEhSTVNFRjk4M1l6YWhSSTN4MUhkTDFzZE5aYWpaajBqR1lzbmJfcHg5T0ZEQ1lUMVhXQUFYcEsyTGJ0MW9FZnFqMEVtcTZHS3UxcHpveUJfTUs0R2Y5R0RQM2dBSDY2TTFmU091SV9jaGhnWHRtdg?oc=5",
    "data": "2026-12-03",
    "fonte": "Vrum",
-   "editoria": "Tecnologia",
-   "tema": "Tecnologia",
-   "imagem": null,
-   "credito": null,
-   "sensivel": false,
-   "via": "Google Notícias"
-  },
-  {
-   "titulo": "Enquanto a capacidade da tecnologia de inteligência artificial avança, as companhias têm dificuldades de convertê-la em resultados financeiros. Para 82% dos CEOs, as iniciativas de IA estão entregando, na melhor das hipóteses, apenas parte dos resultad",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5uUThQT0V5RG9YRXFWbUlrSXFLcC1nV1ZMdUZJU3NzQjV4YUlwOVhhMm52eVItaXhWWHM1dWpiY2FsNVF0NU5ucy13TWQwUzZyZ2c?oc=5",
-   "data": "2026-12-03",
-   "fonte": "Instagram",
    "editoria": "Tecnologia",
    "tema": "Tecnologia",
    "imagem": null,
@@ -658,6 +698,18 @@
    "imagemOrigem": "https://imagens.ebc.com.br/AY6VNxlJoFQLu1xrer_ZJLps-_E=/1600x800/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/10/16/img_1865.jpg?itok=-wAbispJ"
   },
   {
+   "titulo": "Governo vai declarar crise hídrica em quatro rios da amazônia devido ao El Niño",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNeFJLNXVTNXZPNmlRWkE3aVlLLVJsRzNjcC1zalNveGxOMUtLUk1udzNrNmx5aUR6OS15ZzE2ZUdiaFVna2lubUFuMUk4ZHl4SmxPZmFmSEZUcnJUWThGZS1palhoOU9NMW9hcTlzUEVKSnNXTHRSMG9Ba1pMSXk3ekRpZnFJTDIzT2tmSy11ZDNsUVlsWW5YS2t1ZWxaN0R3VFp3eWt3ZnJVYXF2NWNoM1RaX0d0RlNEcVVsYTNURGltQmY1akdwaFhOUG92TFZDOFpVOWNtcGd5LVVITUtF?oc=5",
+   "data": "2026-12-02",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Amazônia",
+   "tema": "Amazônia",
+   "imagem": null,
+   "credito": null,
+   "sensivel": false,
+   "via": "Google Notícias"
+  },
+  {
    "titulo": "Presidente eleito da Câmara Municipal de Manaus diz que não vai julgar vereadores suspeitos de rachadinha antes da Justiça",
    "url": "https://g1.globo.com/am/amazonas/noticia/2026/12/02/presidente-eleito-da-camara-municipal-de-manaus-diz-que-nao-vai-julgar-vereadores-suspeitos-de-rachadinha-antes-da-justica.ghtml",
    "data": "2026-12-02",
@@ -675,7 +727,7 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": true
   },
   {
    "titulo": "Vereadores de Manaus aprovam 1ª votação aumento de 33,7% na verba de gabinete; impacto pode chegar a R$ 16,3 milhões por ano",
@@ -695,7 +747,7 @@
    "editoria": "G1",
    "imagem": null,
    "credito": "g1",
-   "sensivel": false
+   "sensivel": true
   },
   {
    "titulo": "Novo acesso entre avenidas Djalma Batista e Constantino Nery começa a funcionar nesta quarta-feira (2); entenda o que muda",
