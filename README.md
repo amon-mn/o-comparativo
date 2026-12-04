@@ -29,7 +29,8 @@ link/RSS do usuário ──> Worker (Cloudflare) ──> site
 1. Crie o repositório e envie estes arquivos.
 2. **Settings → Pages**: branch `main`, pasta `/docs`.
 3. **Actions**: rode "Coletar manchetes" manualmente uma vez (`workflow_dispatch`) para gerar o primeiro `cards.json`.
-4. (Opcional, para links e fontes do usuário) Worker:
+4. Worker (busca livre por tema, links e fontes do usuário): publicado em `https://o-comparativo.amonmenezes2.workers.dev`.
+   Para atualizar, cole o conteúdo de `worker/index.mjs` no editor do Worker no painel da Cloudflare e clique em Deploy, ou use:
    ```
    cd worker
    npx wrangler deploy

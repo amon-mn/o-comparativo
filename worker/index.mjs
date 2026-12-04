@@ -1,6 +1,6 @@
 // Cloudflare Worker: busca o título de um link (/titulo) ou os itens de um RSS (/feed)
 // para o site, que não pode fazer isso direto do navegador por causa de CORS.
-// Variável de ambiente: ALLOWED_ORIGIN = https://SEU-USUARIO.github.io
+// Publicado em https://o-comparativo.amonmenezes2.workers.dev (origem permitida: https://amon-mn.github.io)
 // Leitor de RSS embutido (cópia de scripts/rss.mjs) para o Worker ser um arquivo único,
 // que pode ser colado direto no editor da Cloudflare.
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
