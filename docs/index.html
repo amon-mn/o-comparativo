@@ -653,8 +653,12 @@ $("fTema").onsubmit = async e => {
   filtrarTema(t);
   if (!WORKER) { msg(lista.length ? "Mostrando o que já está na base. Buscar em toda a web precisa do servidor (Worker)." : "Nada sobre esse tema na base ainda. Buscar em toda a web precisa do servidor (Worker)."); return }
   $("grid").textContent = ""; $("lead").textContent = ""; $("side").textContent = ""; $("skels").hidden = false; $("btMais").hidden = true; msg("Buscando notícias sobre \"" + t + "\"…");
-  try { const d = await worker("/busca", t, "q"); const k = adicionar((d.itens || []).map(x => ({ ...x, tema: t, editoria: t })), false); msg(k ? "" : "A busca não trouxe manchetes novas com locução verbal.") }
-  catch (err) { msg(err.message) }
+  try {
+    const d = await worker("/busca", t, "q");
+    const k = adicionar((d.itens || []).map(x => ({ ...x, tema: t, editoria: t })), false);
+    if (d.aviso) msg(lista.length ? "" : "A busca na web não respondeu agora. Tente de novo em instantes.");
+    else msg(k ? "" : "Nenhuma manchete nova com locução verbal sobre esse tema.");
+  } catch (err) { msg(lista.length ? "" : "A busca na web não respondeu agora. Tente de novo em instantes.") }
   finally { $("skels").hidden = true; capa() }
 };
 for (const [tb, pn] of [["tbTema", "pTema"], ["tbFrase", "pFrase"], ["tbLink", "pLink"]])

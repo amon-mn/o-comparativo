@@ -15,7 +15,7 @@ export function parseFeed(xml) {
     const desc = tag(b, "content:encoded") || tag(b, "description") || tag(b, "summary") || tag(b, "content");
     const img = attr(b, "media:content", "url") || attr(b, "media:thumbnail", "url") ||
       (/type=["']image/i.test(b) ? attr(b, "enclosure", "url") : "") || attr(decode(desc), "img", "src");
-    const fonte = strip(tag(b, "source"));
+    const fonte = strip(tag(b, "source")) || strip(tag(b, "News:Source"));
     let titulo = strip(tag(b, "title"));
     if (fonte && titulo.endsWith(" - " + fonte)) titulo = titulo.slice(0, -(fonte.length + 3));
     return {
