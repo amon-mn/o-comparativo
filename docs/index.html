@@ -222,6 +222,10 @@ figure{margin:0 0 6px}figcaption{font-size:12px;color:var(--mute);margin-top:4px
 <script src="engine.js"></script>
 <script>
 {
+// Fotos de jornais sem licença aberta: carregadas direto do site do jornal (nada é copiado para cá).
+// Uso pessoal. Se o projeto for aberto ao público, mude para false: essas notícias voltam a usar ilustração.
+const FOTOS_EXTERNAS = true;
+
 // Endereço do Worker (busca título de links e lê RSS de fontes adicionadas). Vazio = desligado.
 const WORKER = "";
 
@@ -251,7 +255,7 @@ function prep(raw) {
   const r = Locucoes.analisar(raw.titulo);
   if (!r.locucoes.length) return null;
   return { ...raw, titulo: r.texto, locs: r.locucoes, id: raw.url || raw.titulo,
-    sens: !!raw.sensivel || SENS.test(raw.titulo), imagem: imgUrl(raw.imagem) };
+    sens: !!raw.sensivel || SENS.test(raw.titulo), imagem: imgUrl(raw.imagem) || (FOTOS_EXTERNAS ? okUrl(raw.imagemExterna) : null), externa: !raw.imagem && FOTOS_EXTERNAS && !!okUrl(raw.imagemExterna) };
 }
 function fmtData(d) {
   if (!d) return ""; const t = new Date(d);
@@ -313,7 +317,7 @@ function headline(n, tag) {
 }
 // Foto só aparece se carregar; se falhar, o bloco some e a notícia vira só texto.
 function photo(n) {
-  const f = el("div", "ph"), i = el("img"); i.alt = ""; i.loading = "lazy"; i.decoding = "async"; i.src = n.imagem;
+  const f = el("div", "ph"), i = el("img"); i.alt = ""; i.loading = "lazy"; i.decoding = "async"; i.referrerPolicy = "no-referrer"; i.src = n.imagem;
   i.onerror = () => { n.imagem = null; f.replaceWith(capaIlustrada(n)) };
   f.append(i); return f;
 }
@@ -388,7 +392,7 @@ function materia() {
   $("aDate").textContent = fmtData(n.data);
   $("aTag").textContent = n.fonte === "Sua manchete" ? "Sua manchete" : "Manchete real";
   const fig = $("aFig"); fig.textContent = "";
-  if (n.imagem) { fig.append(photo(n)); fig.append(el("figcaption", null, "Foto: " + (n.credito || n.fonte))) }
+  if (n.imagem) { fig.append(photo(n)); fig.append(el("figcaption", null, n.externa ? "Foto: reprodução/" + n.fonte + " (carregada do site do veículo)" : "Foto: " + (n.credito || n.fonte))) }
   else { fig.append(capaIlustrada(n)); fig.append(el("figcaption", null, "Ilustração do O Comparativo: esta fonte não libera o uso das fotos. Veja a foto original na matéria.")) }
   const pk = $("aPick"); pk.textContent = "";
   if (n.locs.length > 1) {

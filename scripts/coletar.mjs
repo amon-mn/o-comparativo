@@ -11,7 +11,7 @@ const { analisar } = require("../docs/engine.js");
 const SAIDA = new URL("../docs/cards.json", import.meta.url);
 const PASTA = new URL("../docs/img/", import.meta.url);
 const MAX = 400;          // manchetes guardadas
-const MAX_PAGINAS = 40;   // páginas de matéria abertas por execução (busca de foto)
+const MAX_PAGINAS = 150;  // páginas de matéria abertas por execução (busca de foto)
 const UA = { "user-agent": "OComparativo/1.0 (projeto educacional; +https://github.com/amon-mn/o-comparativo)" };
 // Marca temas pesados; o "modo escola" do site esconde esses itens.
 const SENS = /(mort|assassin|homic|estupr|abus|suic|tiroteio|baleado|chacina|sequestr|tráfico|violên|agress|esfaque|massacre|cadáver|corpo de|ataque|guerra|bomba|crime|criminos|facç|presos?\b|prisão|polícia|policia|droga|\barmas?\b|\btiros?\b|\bmat(a|ou|ei|aram|ar)\b|feminic|vítima)/i;
@@ -43,7 +43,7 @@ for (const f of fontes) {
     for (const it of itens) {
       if (!analisar(it.titulo).locucoes.length || conhecidos.has(it.url) || conhecidos.has(norm(it.titulo))) continue;
       conhecidos.add(it.url); conhecidos.add(norm(it.titulo));
-      let imagem = null, credito = f.nome;
+      let imagem = null, credito = f.nome, imagemExterna = null;
       // Foto só de fontes com licença que permite reprodução; buscada na página da matéria.
       if (f.imagens && it.url && paginas < MAX_PAGINAS) {
         paginas++;
@@ -52,13 +52,22 @@ for (const f of fontes) {
         // Algumas agências (ex.: Senado) não creditam a foto; a autorização fica no rodapé da matéria.
         const cred = creditoDe(pg) || (f.creditoPagina && plano(pg).includes(plano(f.creditoPagina)) ? f.nome : null);
         if (creditoOk(cred, cand, f.credito)) { imagem = cand; credito = cred; }
+      } else if (it.url && (it.imagem || paginas < MAX_PAGINAS)) {
+        // Uso pessoal: guarda só o endereço da foto (não baixa); o navegador carrega do site do jornal.
+        imagemExterna = it.imagem || (paginas++, foto(await pagina(it.url)));
       }
       novos.push({ titulo: it.titulo, url: it.url, data: toISO(it.data), fonte: f.nome,
-        editoria: f.editoria || it.editoria || "Geral", imagem, credito, sensivel: SENS.test(it.titulo) });
+        editoria: f.editoria || it.editoria || "Geral", imagem, imagemExterna, credito, sensivel: SENS.test(it.titulo) });
       k++;
     }
     resumo.push(`${f.nome} (${f.feed || f.lista}): ${itens.length} itens, ${k} novas com locução`);
   } catch (e) { resumo.push(`FALHA ${f.nome} (${f.feed || f.lista}): ${e.message}`); }
+}
+
+// Itens antigos de jornais (não do Google Notícias) que ainda não têm endereço de foto.
+for (const x of antigos.filter(x => !x.imagem && !x.imagemExterna && !x.via && x.url)) {
+  if (paginas >= MAX_PAGINAS) break;
+  paginas++; x.imagemExterna = foto(await pagina(x.url));
 }
 
 // ---------- 2) Temas via Google Notícias (só manchete + link; sem foto) ----------
@@ -90,7 +99,7 @@ for (const f of await readdir(PASTA)) if (!usadas.has(f)) await unlink(new URL(f
 
 await writeFile(SAIDA, JSON.stringify({ atualizado: new Date().toISOString(), temas, itens }, null, 1));
 console.log(resumo.join("\n"));
-console.log(`fotos: ${usadas.size} de ${itens.length} manchetes`);
+console.log(`fotos: ${usadas.size} baixadas (licença aberta) + ${itens.filter(x => !x.imagem && x.imagemExterna).length} externas, de ${itens.length} manchetes`);
 console.log(`cards.json: ${itens.length} manchetes (${novos.length} novas nesta coleta)`);
 
 // ---------- auxiliares ----------
