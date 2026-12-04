@@ -1,6 +1,16 @@
 {
- "atualizado": "2026-12-04T00:28:27.036Z",
+ "atualizado": "2026-12-04T00:30:02.037Z",
  "itens": [
+  {
+   "titulo": "Mutirão gratuito vai identificar sinais de câncer de pele neste sábado",
+   "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/mutirao-gratuito-para-identificar-cancer-de-pele-ocorre-neste-sabado",
+   "data": "2026-12-03",
+   "fonte": "Agência Brasil",
+   "editoria": "Saúde",
+   "imagem": "https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg",
+   "credito": "Agência Brasil",
+   "sensivel": false
+  },
   {
    "titulo": "População pode opinar sobre plano de aeroportos para próximos 30 anos",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/populacao-pode-opinar-sobre-plano-de-aeroportos-para-proximos-30-anos",
@@ -8,6 +18,36 @@
    "fonte": "Agência Brasil",
    "editoria": "Economia",
    "imagem": null,
+   "credito": "Agência Brasil",
+   "sensivel": false
+  },
+  {
+   "titulo": "Sistema passa a monitorar fumaça e poluição em terras indígenas",
+   "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/sistema-passa-a-monitorar-fumaca-e-poluicao-em-terras-indigenas",
+   "data": "2026-12-01",
+   "fonte": "Agência Brasil",
+   "editoria": "Saúde",
+   "imagem": "https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg",
+   "credito": "Agência Brasil",
+   "sensivel": false
+  },
+  {
+   "titulo": "Lula diz que continuará a investir em educação no quarto mandato",
+   "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-11/lula-diz-que-continuara-investir-em-educacao-no-quarto-mandato",
+   "data": "2026-11-29",
+   "fonte": "Agência Brasil",
+   "editoria": "Educação",
+   "imagem": null,
+   "credito": "Agência Brasil",
+   "sensivel": false
+  },
+  {
+   "titulo": "Direita espanhola vence eleições e pode governar com extrema-direita",
+   "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-11/direita-espanhola-vence-eleicoes-e-pode-governar-com-extrema-direita",
+   "data": "2026-11-29",
+   "fonte": "Agência Brasil",
+   "editoria": "Internacional",
+   "imagem": "https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg",
    "credito": "Agência Brasil",
    "sensivel": false
   }
