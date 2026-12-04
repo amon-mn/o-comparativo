@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04T00:39:40.266Z",
+ "atualizado": "2026-12-04T00:56:20.729Z",
  "itens": [
   {
    "titulo": "Mutirão gratuito vai identificar sinais de câncer de pele neste sábado",
@@ -7,9 +7,10 @@
    "data": "2026-12-03",
    "fonte": "Agência Brasil",
    "editoria": "Saúde",
-   "imagem": "https://imagens.ebc.com.br/Vhy0sRA9PfBd6hoZMHaRFb_4kK0=/1600x800/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/cancer_de_pele_melanoma20220520_0621.jpg?itok=JnkunaxZ",
+   "imagem": "img/f8e30fa4073d8113.jpg",
    "credito": "Marcello Casal Jr/Agência Brasil/Arquivo",
-   "sensivel": false
+   "sensivel": false,
+   "imagemOrigem": "https://imagens.ebc.com.br/Vhy0sRA9PfBd6hoZMHaRFb_4kK0=/1600x800/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/cancer_de_pele_melanoma20220520_0621.jpg?itok=JnkunaxZ"
   },
   {
    "titulo": "População pode opinar sobre plano de aeroportos para próximos 30 anos",
@@ -17,9 +18,10 @@
    "data": "2026-12-03",
    "fonte": "Agência Brasil",
    "editoria": "Economia",
-   "imagem": "https://imagens.ebc.com.br/AY6VNxlJoFQLu1xrer_ZJLps-_E=/1600x800/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/10/16/img_1865.jpg?itok=-wAbispJ",
+   "imagem": "img/621db6f2636088a6.webp",
    "credito": "Rafa Neddermeyer/Agência Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemOrigem": "https://imagens.ebc.com.br/AY6VNxlJoFQLu1xrer_ZJLps-_E=/1600x800/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/10/16/img_1865.jpg?itok=-wAbispJ"
   },
   {
    "titulo": "Sistema passa a monitorar fumaça e poluição em terras indígenas",
@@ -27,9 +29,10 @@
    "data": "2026-12-01",
    "fonte": "Agência Brasil",
    "editoria": "Saúde",
-   "imagem": "https://imagens.ebc.com.br/ejnhbsQ7YO9XMfJguMq9R_rpEAk=/1600x800/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/_ja_2839.jpg?itok=mtUDAX07",
+   "imagem": "img/e3619b1fbf86913f.jpg",
    "credito": "Joédson Alves/Agência Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemOrigem": "https://imagens.ebc.com.br/ejnhbsQ7YO9XMfJguMq9R_rpEAk=/1600x800/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/_ja_2839.jpg?itok=mtUDAX07"
   },
   {
    "titulo": "Lula diz que continuará a investir em educação no quarto mandato",
@@ -37,9 +40,10 @@
    "data": "2026-11-29",
    "fonte": "Agência Brasil",
    "editoria": "Educação",
-   "imagem": "https://imagens.ebc.com.br/lQLiKnpGyZng2C-NSSxvRdxhWHU=/1600x800/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/11/29/pzzb1795.jpg?itok=92jrRONO",
+   "imagem": "img/48be2d8a3403c422.webp",
    "credito": "Fabio Rodrigues-Pozzebom/ Agência Brasil",
-   "sensivel": false
+   "sensivel": false,
+   "imagemOrigem": "https://imagens.ebc.com.br/lQLiKnpGyZng2C-NSSxvRdxhWHU=/1600x800/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/11/29/pzzb1795.jpg?itok=92jrRONO"
   },
   {
    "titulo": "Direita espanhola vence eleições e pode governar com extrema-direita",
