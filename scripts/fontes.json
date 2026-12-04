@@ -3,76 +3,174 @@
     "nome": "Agência Brasil",
     "feed": "https://agenciabrasil.ebc.com.br/feed/ultimasnoticias/feed.xml",
     "imagens": true,
-    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)"
+    "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
+    "credito": "ag[eê]ncia brasil"
   },
   {
     "nome": "Agência Brasil",
     "feed": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
     "imagens": true,
     "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
-    "editoria": "Economia"
+    "editoria": "Economia",
+    "credito": "ag[eê]ncia brasil"
   },
   {
     "nome": "Agência Brasil",
     "feed": "https://agenciabrasil.ebc.com.br/rss/politica/feed.xml",
     "imagens": true,
     "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
-    "editoria": "Política"
+    "editoria": "Política",
+    "credito": "ag[eê]ncia brasil"
   },
   {
     "nome": "Agência Brasil",
     "feed": "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml",
     "imagens": true,
     "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
-    "editoria": "Geral"
+    "editoria": "Geral",
+    "credito": "ag[eê]ncia brasil"
   },
   {
     "nome": "Agência Brasil",
     "feed": "https://agenciabrasil.ebc.com.br/rss/educacao/feed.xml",
     "imagens": true,
     "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
-    "editoria": "Educação"
+    "editoria": "Educação",
+    "credito": "ag[eê]ncia brasil"
   },
   {
     "nome": "Agência Brasil",
     "feed": "https://agenciabrasil.ebc.com.br/rss/saude/feed.xml",
     "imagens": true,
     "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
-    "editoria": "Saúde"
+    "editoria": "Saúde",
+    "credito": "ag[eê]ncia brasil"
   },
   {
     "nome": "Agência Brasil",
     "feed": "https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml",
     "imagens": true,
     "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
-    "editoria": "Internacional"
+    "editoria": "Internacional",
+    "credito": "ag[eê]ncia brasil"
   },
   {
     "nome": "Agência Brasil",
     "feed": "https://agenciabrasil.ebc.com.br/rss/justica/feed.xml",
     "imagens": true,
     "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
-    "editoria": "Justiça"
+    "editoria": "Justiça",
+    "credito": "ag[eê]ncia brasil"
   },
   {
     "nome": "Agência Brasil",
     "feed": "https://agenciabrasil.ebc.com.br/rss/direitos-humanos/feed.xml",
     "imagens": true,
     "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
-    "editoria": "Direitos Humanos"
+    "editoria": "Direitos Humanos",
+    "credito": "ag[eê]ncia brasil"
   },
   {
     "nome": "Agência Brasil",
     "feed": "https://agenciabrasil.ebc.com.br/rss/esportes/feed.xml",
     "imagens": true,
     "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
-    "editoria": "Esportes"
+    "editoria": "Esportes",
+    "credito": "ag[eê]ncia brasil"
   },
   {
     "nome": "Agência Brasil",
     "feed": "https://agenciabrasil.ebc.com.br/rss/cultura/feed.xml",
     "imagens": true,
     "licenca": "Reprodução livre com crédito (exceto conteúdo de agências parceiras)",
-    "editoria": "Cultura"
+    "editoria": "Cultura",
+    "credito": "ag[eê]ncia brasil"
+  },
+  {
+    "nome": "Agência Senado",
+    "feed": "https://www12.senado.leg.br/noticias/feed/todasnoticias/RSS",
+    "imagens": true,
+    "editoria": "Política",
+    "credito": "ag[eê]ncia senado",
+    "licenca": "Reprodução livre de matérias e fotos, citando Agência Senado e autor"
+  },
+  {
+    "nome": "Agência Senado",
+    "feed": "https://www12.senado.leg.br/noticias/ultimas/feed",
+    "imagens": true,
+    "editoria": "Política",
+    "credito": "ag[eê]ncia senado",
+    "licenca": "Reprodução livre de matérias e fotos, citando Agência Senado e autor"
+  },
+  {
+    "nome": "Agência Senado",
+    "feed": "https://www12.senado.leg.br/noticias/rss",
+    "imagens": true,
+    "editoria": "Política",
+    "credito": "ag[eê]ncia senado",
+    "licenca": "Reprodução livre de matérias e fotos, citando Agência Senado e autor"
+  },
+  {
+    "nome": "Agência Câmara",
+    "feed": "https://www.camara.leg.br/noticias/rss/ultimas-noticias",
+    "imagens": false,
+    "editoria": "Política",
+    "licenca": "Notícias reproduzíveis citando a fonte; fotos sem regra clara (não usadas)"
+  },
+  {
+    "nome": "Agência Câmara",
+    "feed": "https://www.camara.leg.br/noticias/rss/dinamico/ultimas-noticias",
+    "imagens": false,
+    "editoria": "Política",
+    "licenca": "Notícias reproduzíveis citando a fonte; fotos sem regra clara (não usadas)"
+  },
+  {
+    "nome": "Agência Câmara",
+    "feed": "https://www2.camara.leg.br/agencia/rss/ultimas-noticias",
+    "imagens": false,
+    "editoria": "Política",
+    "licenca": "Notícias reproduzíveis citando a fonte; fotos sem regra clara (não usadas)"
+  },
+  {
+    "nome": "BBC News Brasil",
+    "feed": "https://feeds.bbci.co.uk/portuguese/rss.xml",
+    "imagens": false,
+    "licenca": "Só manchete e link"
+  },
+  {
+    "nome": "g1",
+    "feed": "https://g1.globo.com/rss/g1/",
+    "imagens": false,
+    "licenca": "Só manchete e link"
+  },
+  {
+    "nome": "g1",
+    "feed": "https://g1.globo.com/rss/g1/am/amazonas/",
+    "imagens": false,
+    "licenca": "Só manchete e link"
+  },
+  {
+    "nome": "Folha de S.Paulo",
+    "feed": "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml",
+    "imagens": false,
+    "licenca": "Só manchete e link"
+  },
+  {
+    "nome": "CNN Brasil",
+    "feed": "https://www.cnnbrasil.com.br/feed/",
+    "imagens": false,
+    "licenca": "Só manchete e link"
+  },
+  {
+    "nome": "A Crítica",
+    "feed": "https://www.acritica.com/feed",
+    "imagens": false,
+    "licenca": "Só manchete e link"
+  },
+  {
+    "nome": "A Crítica",
+    "feed": "https://www.acritica.com/rss",
+    "imagens": false,
+    "licenca": "Só manchete e link"
   }
 ]
