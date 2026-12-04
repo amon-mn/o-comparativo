@@ -63,6 +63,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,article:focus-visible{o
 .story:hover .hl{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .ph{aspect-ratio:16/9;width:100%;border-radius:4px;overflow:hidden;background:var(--soft);position:relative}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph svg{width:100%;height:100%;display:block}
+.ph .ilu{position:absolute;left:8px;bottom:8px;font:700 11px "Public Sans",sans-serif;background:rgba(0,0,0,.55);color:#fff;border-radius:4px;padding:2px 7px}
 .ph .nof{position:absolute;inset:0;display:grid;place-items:center;font:700 15px "Newsreader",serif;color:var(--mute);background:repeating-linear-gradient(135deg,var(--soft) 0 14px,light-dark(#ebebe8,#20242a) 14px 28px)}
 .kick{color:var(--red);font-weight:700;font-size:13px}
 .story .hl{margin:0;font-size:22px;line-height:1.2}
@@ -256,6 +258,53 @@ function fmtData(d) {
   return /^\d{4}-\d{2}-\d{2}/.test(d) && !isNaN(t) ? t.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }) : d;
 }
 
+// ---------- Capas ilustradas (quando não há foto com licença) ----------
+// Cada tema tem cores e um desenho; a notícia varia posição e textura, para as capas não se repetirem.
+const ILU = {
+  educacao:  { bg:"#1f4e79", fg:"#f2c14e", ac:"#ffffff", re:/educa|escola|aluno|professor|ensino|enem|universid|estudant|aula/ },
+  saude:     { bg:"#0f6e62", fg:"#ffffff", ac:"#ff6b6b", re:/saúde|saude|hospital|médic|vacina|doença|sus\b|câncer|cancer|remédio/ },
+  economia:  { bg:"#14213d", fg:"#fca311", ac:"#e5e5e5", re:/econom|inflação|juros|salário|preço|dólar|pib|imposto|mercado|empresa|crédito|banco/ },
+  ambiente:  { bg:"#2d6a4f", fg:"#b7e4c7", ac:"#95d5ff", re:/ambiente|amazôn|amazon|floresta|clima|chuva|rio|el niño|desmat|seca|indígena|fumaça|enchente/ },
+  ciencia:   { bg:"#3a0ca3", fg:"#4cc9f0", ac:"#f72585", re:/ciênci|cientist|pesquisa|estudo|espaço|nasa|físic|químic/ },
+  tecnologia:{ bg:"#212529", fg:"#00f5d4", ac:"#9b5de5", re:/tecnolog|internet|celular|app|inteligência artificial|\bia\b|hacker|digital|robô|computa/ },
+  esporte:   { bg:"#1b4332", fg:"#ffffff", ac:"#ffd60a", re:/esport|futebol|copa|jogo|campeonato|seleção|atleta|olímp|time\b/ },
+  cultura:   { bg:"#7b2cbf", fg:"#ffd166", ac:"#ff9e00", re:/cultur|música|cinema|teatro|filme|show|livro|arte|festival|museu/ },
+  politica:  { bg:"#3d405b", fg:"#f4f1de", ac:"#e07a5f", re:/polític|senado|câmara|congresso|governo|eleiç|deputad|senador|ministr|presidente|lula|stf/ },
+  mundo:     { bg:"#023e8a", fg:"#caf0f8", ac:"#ffb703", re:/internacional|mundo|eua|china|europa|guerra|onu|espanh|argentin/ },
+  geral:     { bg:"#495057", fg:"#f8f9fa", ac:"#c4161c", re:/./ },
+};
+const NOME_ILU = { educacao:"Educação", saude:"Saúde", economia:"Economia", ambiente:"Meio ambiente", ciencia:"Ciência", tecnologia:"Tecnologia", esporte:"Esporte", cultura:"Cultura", politica:"Política", mundo:"Mundo", geral:"Notícia" };
+function temaIlu(n) {
+  // Compara com e sem acento, para casar "Política" e "politica".
+  const dup = t => { const l = String(t || "").toLowerCase(); return l + " " + norm(l) };
+  const base = dup([n.tema, n.editoria].filter(Boolean).join(" ")), tit = dup(n.titulo);
+  for (const [k, v] of Object.entries(ILU)) if (k !== "geral" && v.re.test(base)) return k;
+  for (const [k, v] of Object.entries(ILU)) if (k !== "geral" && v.re.test(tit)) return k;
+  return "geral";
+}
+function hash(t) { let h = 2166136261; for (const c of String(t)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0 }
+const MOTIVO = {
+  educacao: c => `<path d="M50 40 L80 32 L80 64 L50 72 Z" fill="${c.ac}"/><path d="M110 40 L80 32 L80 64 L110 72 Z" fill="${c.ac}" opacity=".85"/><path d="M56 46 L74 41 M56 52 L74 47 M56 58 L74 53 M86 41 L104 46 M86 47 L104 52 M86 53 L104 58" stroke="${c.bg}" stroke-width="1.6"/><rect x="113" y="22" width="5" height="34" rx="1" transform="rotate(25 115 39)" fill="${c.fg}"/>`,
+  saude: c => `<circle cx="80" cy="45" r="22" fill="${c.fg}"/><path d="M76 33h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="${c.ac}"/><path d="M14 72 H50 L56 62 L62 80 L68 70 H146" stroke="${c.fg}" stroke-width="2.2" fill="none"/>`,
+  economia: c => `<rect x="44" y="52" width="12" height="22" fill="${c.ac}"/><rect x="62" y="42" width="12" height="32" fill="${c.ac}"/><rect x="80" y="34" width="12" height="40" fill="${c.fg}"/><rect x="98" y="24" width="12" height="50" fill="${c.fg}"/><path d="M40 46 L66 34 L84 38 L116 16" stroke="${c.fg}" stroke-width="2.4" fill="none"/><path d="M108 14 L118 15 L116 25" stroke="${c.fg}" stroke-width="2.4" fill="none"/>`,
+  ambiente: c => `<path d="M0 70 Q40 60 80 70 T160 68 V90 H0Z" fill="${c.ac}" opacity=".8"/><ellipse cx="66" cy="40" rx="10" ry="22" transform="rotate(-30 66 40)" fill="${c.fg}"/><ellipse cx="90" cy="36" rx="11" ry="25" transform="rotate(25 90 36)" fill="${c.fg}" opacity=".85"/><path d="M78 66 V30" stroke="${c.bg}" stroke-width="2"/>`,
+  ciencia: c => `<g fill="none" stroke="${c.fg}" stroke-width="2.2"><ellipse cx="80" cy="45" rx="30" ry="11"/><ellipse cx="80" cy="45" rx="30" ry="11" transform="rotate(60 80 45)"/><ellipse cx="80" cy="45" rx="30" ry="11" transform="rotate(-60 80 45)"/></g><circle cx="80" cy="45" r="5" fill="${c.ac}"/>`,
+  tecnologia: c => `<rect x="60" y="25" width="40" height="40" rx="4" fill="none" stroke="${c.fg}" stroke-width="2.4"/><rect x="70" y="35" width="20" height="20" fill="${c.ac}"/>` + [0,1,2,3].map(i => `<path d="M${66+i*9} 25 V15 M${66+i*9} 65 V75 M60 ${31+i*9} H50 M100 ${31+i*9} H110" stroke="${c.fg}" stroke-width="2"/>`).join(""),
+  esporte: c => `<path d="M0 74 H160" stroke="${c.fg}" stroke-width="1.5" opacity=".6"/><circle cx="80" cy="44" r="22" fill="${c.fg}"/><path d="M80 31 L91 39 L87 52 L73 52 L69 39 Z" fill="${c.bg}"/><path d="M80 31 V22 M91 39 L101 35 M87 52 L93 61 M73 52 L67 61 M69 39 L59 35" stroke="${c.bg}" stroke-width="2"/>`,
+  cultura: c => `<path d="M62 64 V26 L104 18 V56" stroke="${c.fg}" stroke-width="3" fill="none"/><ellipse cx="56" cy="64" rx="9" ry="7" fill="${c.ac}"/><ellipse cx="98" cy="56" rx="9" ry="7" fill="${c.ac}"/><path d="M62 34 L104 26" stroke="${c.fg}" stroke-width="3"/>`,
+  politica: c => `<path d="M48 36 L80 18 L112 36 Z" fill="${c.fg}"/><rect x="48" y="66" width="64" height="7" fill="${c.fg}"/>` + [0,1,2,3,4].map(i => `<rect x="${52+i*12}" y="40" width="6" height="24" fill="${c.ac}"/>`).join(""),
+  mundo: c => `<circle cx="80" cy="45" r="26" fill="none" stroke="${c.fg}" stroke-width="2.4"/><ellipse cx="80" cy="45" rx="11" ry="26" fill="none" stroke="${c.fg}" stroke-width="2"/><path d="M54 45 H106 M58 32 H102 M58 58 H102" stroke="${c.fg}" stroke-width="1.6"/><circle cx="96" cy="30" r="4" fill="${c.ac}"/>`,
+  geral: c => `<rect x="48" y="20" width="64" height="52" rx="2" fill="${c.fg}"/><rect x="54" y="26" width="52" height="8" fill="${c.ac}"/>` + [0,1,2,3].map(i => `<path d="M54 ${41+i*7} H76 M84 ${41+i*7} H106" stroke="${c.bg}" stroke-width="2"/>`).join(""),
+};
+function capaIlustrada(n) {
+  const k = temaIlu(n), c = ILU[k], h = hash(n.id || n.titulo);
+  const dx = (h % 40) - 20, dy = ((h >> 8) % 12) - 6, gira = ((h >> 4) % 2) ? -1 : 1;
+  const pontos = Array.from({ length: 14 }, (_, i) => { const x = (h >> (i % 24)) % 160, y = (h * (i + 3) >> 5) % 90; return `<circle cx="${x}" cy="${y}" r="${1 + (i % 3)}" fill="${c.fg}" opacity=".18"/>` }).join("");
+  const f = el("div", "ph");
+  f.innerHTML = `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="${c.bg}"/>${pontos}<circle cx="${130 + dx}" cy="${18 + dy}" r="34" fill="${c.ac}" opacity=".12"/><g transform="translate(${dx * 0.6} ${dy}) scale(${gira} 1) translate(${gira < 0 ? -160 : 0} 0)">${MOTIVO[k](c)}</g></svg>`;
+  f.append(el("span", "ilu", "Ilustração · " + NOME_ILU[k]));
+  return f;
+}
 // ---------- Capa ----------
 function headline(n, tag) {
   const h = el(tag, "hl"), c = n.locs[0].carta, s = solved[n.id];
@@ -265,13 +314,13 @@ function headline(n, tag) {
 // Foto só aparece se carregar; se falhar, o bloco some e a notícia vira só texto.
 function photo(n) {
   const f = el("div", "ph"), i = el("img"); i.alt = ""; i.loading = "lazy"; i.decoding = "async"; i.src = n.imagem;
-  i.onerror = () => { n.imagem = null; f.remove(); if ($("art").hidden) { clearTimeout(photo.t); photo.t = setTimeout(capa, 50) } };
+  i.onerror = () => { n.imagem = null; f.replaceWith(capaIlustrada(n)) };
   f.append(i); return f;
 }
 const kick = n => !n.editoria || norm(n.editoria) === norm(n.fonte) ? "Geral" : n.editoria;
 function story(n, kind) {
   const a = el("article", "story " + kind); a.tabIndex = 0;
-  if (kind !== "mini" && n.imagem) a.append(photo(n));
+  if (kind !== "mini") a.append(n.imagem ? photo(n) : capaIlustrada(n));
   a.append(el("div", "kick", kick(n)), headline(n, kind === "lead" ? "h2" : "h3"), el("div", "src", [n.fonte, fmtData(n.data)].filter(Boolean).join(" · ")));
   a.onclick = () => abrir(lista.indexOf(n));
   a.onkeydown = e => { if (e.key === "Enter") abrir(lista.indexOf(n)) };
@@ -292,7 +341,7 @@ function capa() {
   $("lead").textContent = ""; $("side").textContent = ""; $("grid").textContent = "";
   $("vazio").hidden = !!L0; if (!L0) return;
   $("lead").append(story(L0, "lead"));
-  rest.slice(0, 3).forEach((n, k) => $("side").append(story(n, k === 0 && n.imagem ? "" : "mini")));
+  rest.slice(0, 3).forEach((n, k) => $("side").append(story(n, k === 0 ? "" : "mini")));
   resto = rest.slice(3); mostrados = 0; lote();
   requestAnimationFrame(() => { if ($("mais").getBoundingClientRect().top < innerHeight + 600) maisNoticias() });
 }
@@ -340,6 +389,7 @@ function materia() {
   $("aTag").textContent = n.fonte === "Sua manchete" ? "Sua manchete" : "Manchete real";
   const fig = $("aFig"); fig.textContent = "";
   if (n.imagem) { fig.append(photo(n)); fig.append(el("figcaption", null, "Foto: " + (n.credito || n.fonte))) }
+  else { fig.append(capaIlustrada(n)); fig.append(el("figcaption", null, "Ilustração do O Comparativo: esta fonte não libera o uso das fotos. Veja a foto original na matéria.")) }
   const pk = $("aPick"); pk.textContent = "";
   if (n.locs.length > 1) {
     pk.append("Esta manchete tem " + n.locs.length + " locuções. Qual vira lacuna? ");

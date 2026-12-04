@@ -38,7 +38,7 @@ const resumo = [];
 // ---------- 1) Feeds RSS dos jornais ----------
 for (const f of fontes) {
   try {
-    const itens = await lerFeed(f.feed);
+    const itens = f.lista ? await lerLista(f) : await lerFeed(f.feed);
     let k = 0;
     for (const it of itens) {
       if (!analisar(it.titulo).locucoes.length || conhecidos.has(it.url) || conhecidos.has(norm(it.titulo))) continue;
@@ -48,15 +48,17 @@ for (const f of fontes) {
       if (f.imagens && it.url && paginas < MAX_PAGINAS) {
         paginas++;
         const pg = await pagina(it.url);
-        const cand = it.imagem || foto(pg), cred = creditoDe(pg);
+        const cand = it.imagem || foto(pg);
+        // Algumas agências (ex.: Senado) não creditam a foto; a autorização fica no rodapé da matéria.
+        const cred = creditoDe(pg) || (f.creditoPagina && pg.includes(f.creditoPagina) ? f.nome : null);
         if (creditoOk(cred, cand, f.credito)) { imagem = cand; credito = cred; }
       }
       novos.push({ titulo: it.titulo, url: it.url, data: toISO(it.data), fonte: f.nome,
         editoria: f.editoria || it.editoria || "Geral", imagem, credito, sensivel: SENS.test(it.titulo) });
       k++;
     }
-    resumo.push(`${f.nome} (${f.feed}): ${itens.length} itens, ${k} novas com locução`);
-  } catch (e) { resumo.push(`FALHA ${f.nome} (${f.feed}): ${e.message}`); }
+    resumo.push(`${f.nome} (${f.feed || f.lista}): ${itens.length} itens, ${k} novas com locução`);
+  } catch (e) { resumo.push(`FALHA ${f.nome} (${f.feed || f.lista}): ${e.message}`); }
 }
 
 // ---------- 2) Temas via Google Notícias (só manchete + link; sem foto) ----------
@@ -102,6 +104,20 @@ async function lerFeed(u) {
   const xml = new TextDecoder(/8859-1|latin1|windows-1252/.test(cs) ? "windows-1252" : "utf-8").decode(buf);
   if (!/<(rss|feed|rdf)/i.test(xml.slice(0, 2000))) throw new Error("não é RSS");
   return parseFeed(xml);
+}
+// Fonte sem RSS útil: lê os links de matérias de uma página de "últimas notícias".
+async function lerLista(f) {
+  const html = await pagina(f.lista);
+  if (!html) throw new Error("página indisponível");
+  const vistos = new Set(), out = [];
+  for (const m of html.matchAll(/<a[^>]+href=["']([^"']*?)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    const href = new URL(m[1].replace(/&amp;/g, "&"), f.lista).href.split("#")[0];
+    const titulo = m[2].replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+    if (!href.includes(f.padrao) || /\.(jpe?g|png|webp)/i.test(href) || titulo.length < 25 || vistos.has(href)) continue;
+    const d = href.match(/(\d{4})\/(\d{2})\/(\d{2})/);
+    vistos.add(href); out.push({ titulo, url: href, data: d ? `${d[1]}-${d[2]}-${d[3]}` : "", imagem: null });
+  }
+  return out.slice(0, 40);
 }
 async function pagina(u) {
   try { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(15000) }); return r.ok ? await r.text() : ""; }

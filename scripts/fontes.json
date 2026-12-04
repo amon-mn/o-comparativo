@@ -88,11 +88,13 @@
   },
   {
     "nome": "Agência Senado",
-    "feed": "https://www12.senado.leg.br/noticias/feed/todasnoticias/RSS",
-    "imagens": true,
+    "lista": "https://www12.senado.leg.br/noticias/ultimas",
+    "padrao": "/noticias/materias/",
     "editoria": "Política",
+    "imagens": true,
     "credito": "ag[eê]ncia senado",
-    "licenca": "Reprodução livre de matérias e fotos, citando Agência Senado e autor"
+    "creditoPagina": "Reprodução autorizada mediante citação da Agência Senado",
+    "licenca": "Reprodução livre de matérias e fotos, citando Agência Senado"
   },
   {
     "nome": "Agência Câmara",
