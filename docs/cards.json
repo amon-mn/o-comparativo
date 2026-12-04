@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04T00:30:02.037Z",
+ "atualizado": "2026-12-04T00:33:24.737Z",
  "itens": [
   {
    "titulo": "Mutirão gratuito vai identificar sinais de câncer de pele neste sábado",
@@ -7,7 +7,7 @@
    "data": "2026-12-03",
    "fonte": "Agência Brasil",
    "editoria": "Saúde",
-   "imagem": "https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg",
+   "imagem": null,
    "credito": "Agência Brasil",
    "sensivel": false
   },
@@ -27,7 +27,7 @@
    "data": "2026-12-01",
    "fonte": "Agência Brasil",
    "editoria": "Saúde",
-   "imagem": "https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg",
+   "imagem": null,
    "credito": "Agência Brasil",
    "sensivel": false
   },
@@ -47,7 +47,7 @@
    "data": "2026-11-29",
    "fonte": "Agência Brasil",
    "editoria": "Internacional",
-   "imagem": "https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg",
+   "imagem": null,
    "credito": "Agência Brasil",
    "sensivel": false
   }
