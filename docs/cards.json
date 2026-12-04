@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04T01:07:17.994Z",
+ "atualizado": "2026-12-04T02:20:38.579Z",
  "temas": [
   "Educação",
   "Meio ambiente",
@@ -13,6 +13,36 @@
   "Cultura"
  ],
  "itens": [
+  {
+   "titulo": "Rebaixados, Internacional e Botafogo vão jogar Série B em 2027",
+   "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/03/rebaixados-internacional-e-botafogo-vao-jogar-serie-b-em-2027.ghtml",
+   "data": "2026-12-04",
+   "fonte": "g1",
+   "editoria": "G1",
+   "imagem": null,
+   "credito": "g1",
+   "sensivel": false
+  },
+  {
+   "titulo": "Jensen Huang admite pela primeira vez que computadores feitos com chips da Nvidia estão sendo contrabandeados",
+   "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/03/jensen-huang-admite-pela-primeira-vez-que-computadores-feitos-com-chips-da-nvidia-estao-sendo-contrabandeados.ghtml",
+   "data": "2026-12-04",
+   "fonte": "g1",
+   "editoria": "G1",
+   "imagem": null,
+   "credito": "g1",
+   "sensivel": false
+  },
+  {
+   "titulo": "STF começa a julgar Lei da Dosimetria; entenda a possível redução de penas por golpismo",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/poder/2026/12/stf-comeca-a-julgar-lei-da-dosimetria-entenda-a-possivel-reducao-de-penas-por-golpismo.shtml",
+   "data": "2026-12-04",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
   {
    "titulo": "'Eu, que nunca matei, não preciso ser declarada inocente de um homicídio', diz leitora",
    "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://www1.folha.uol.com.br/paineldoleitor/2026/12/eu-que-nunca-matei-nao-preciso-ser-declarada-inocente-de-um-homicidio-diz-leitora.shtml",
@@ -62,6 +92,42 @@
    "imagem": null,
    "credito": "CNN Brasil",
    "sensivel": false
+  },
+  {
+   "titulo": "Árvores de Natal decoradas por empresas vão formar jardim temático no Centro de Manaus",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdWhhY1J4dkUxMjFGS2dxMWxFcVRfQmZZSlRkOEVKdXBDVlFBMTVnUVo2Y3hnNlpPQl9vV1RxeDg2bHNoWGdDM2Naa3htdzNMYi1vWWNtdmRUNl9kWHozV3lKSVlJS3Y0elMxamZnMy1ZeFMzTDM2dklSZG9CTW5EbGdxREFoQTlMekJmdUdPRk1WTzlscFBIcnltVjFSb0lxYXdwV3dYeEZMUkpReVpOV3VxdlIyMVhubzlZ?oc=5",
+   "data": "2026-12-03",
+   "fonte": "Portal Amazônia",
+   "editoria": "Manaus",
+   "tema": "Manaus",
+   "imagem": null,
+   "credito": null,
+   "sensivel": false,
+   "via": "Google Notícias"
+  },
+  {
+   "titulo": "Douglas Ruas escolhe seu secretário de Saúde; cirurgião-geral Ricardo Cantarino, ex-gerente do Azevedo Lima, vai assumir cadeira",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE80OEIwbGhMMTU4aFRfSHpqVThacjBVNWpwVzFjNnl4clIyY0Y5MFhFWlU5Y2tNM2gzUGRIUER0R3J3VEdSSTFSOWFlUWdtU0tyUFRmY1dPUXd6aU4tYjltU05nZ0NPcGhPQ3J3eHE3LXFZamhvcTRVT0dVVTE?oc=5",
+   "data": "2026-12-03",
+   "fonte": "Tempo Real",
+   "editoria": "Saúde",
+   "tema": "Saúde",
+   "imagem": null,
+   "credito": null,
+   "sensivel": false,
+   "via": "Google Notícias"
+  },
+  {
+   "titulo": "'Não vou perder dinheiro por ideologia', diz CEO da AZ Quest sobre Lula",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOLUFhbzVOcHhTYjNXd3JWbHhFUEhTUWFTVU1WWF9rZnlCWTZNbFIzZEdpdWJGa21rOFgzc0hLQ1V0OVZxdlJrWldRczBnMTM3Ny0zakNxSTh1RDlPM01ORkUybTNtbzBienhKLXpBbGVTNlNIVEticzdVbmd4c1NSWEUycDhVREVLZEFJbUlIQk1Ea0pkV0RyZ241djVQUUFSVkp1OTdGXzBVRGNaMmcycHBDTDlNWUZtY0ZoUV9uMm9iQlhwLVZfeQ?oc=5",
+   "data": "2026-12-03",
+   "fonte": "UOL Economia",
+   "editoria": "Economia",
+   "tema": "Economia",
+   "imagem": null,
+   "credito": null,
+   "sensivel": false,
+   "via": "Google Notícias"
   },
   {
    "titulo": "Benefícios do vinho para o coração podem não estar ligados ao álcool, sugere estudo",
