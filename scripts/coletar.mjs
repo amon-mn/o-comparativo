@@ -21,10 +21,11 @@ try { antigos = JSON.parse(await readFile(SAIDA, "utf8")).itens || []; } catch {
 const novos = [];
 // Tenta de novo a foto de itens antigos que ficaram sem foto ou com logotipo (até 25 por execução).
 const permite = new Set(fontes.filter(f => f.imagens).map(f => f.nome));
-for (const x of antigos.filter(x => permite.has(x.fonte) && (!x.imagem || RUIM.test(x.imagem))).slice(0, 25)) {
+for (const x of antigos.filter(x => permite.has(x.fonte) && (!x.imagem || RUIM.test(x.imagem) || !creditoOk(x.credito, x.imagem))).slice(0, 25)) {
   const pg = await pagina(x.url);
   x.credito = creditoDe(pg) || x.fonte;
-  x.imagem = PARCEIRA.test(x.credito) ? null : foto(pg);
+  const img = foto(pg);
+  x.imagem = creditoOk(creditoDe(pg), img) ? img : null;
 }
 for (const f of fontes) {
   try {
@@ -42,7 +43,7 @@ for (const f of fontes) {
         const pg = await pagina(it.url);
         imagem = imagem || foto(pg); credito = creditoDe(pg) || f.nome;
       }
-      const parceira = PARCEIRA.test(credito);
+      const parceira = !creditoOk(credito, imagem);
       novos.push({
         titulo: it.titulo, url: it.url, data: toISO(it.data), fonte: f.nome,
         editoria: f.editoria || it.editoria || "Geral",
@@ -83,7 +84,11 @@ function foto(html) {
 // Crédito da foto principal: "Foto: Fulano/Agência Brasil" no alt do twitter:image ou na legenda.
 function creditoDe(html) {
   const alt = meta(html, "twitter:image:alt") || "";
-  const m = alt.match(/Foto:\s*([^"<]+)/i) || html.match(/Foto:\s*([^"<\n]{3,120})/i);
+  const m = alt.match(/Foto:\s*([^"<]+)/i); // só o crédito da foto principal; sem ele, sem foto
   return m ? m[1].trim() : null;
+}
+// Foto só entra com crédito da Agência Brasil e sem marca de agência parceira no nome do arquivo.
+function creditoOk(cred, img) {
+  return !!cred && /ag[eê]ncia brasil/i.test(cred) && !PARCEIRA.test(cred) && !/(rtr|reuters|afp|xinhua|_efe|ansa)/i.test(img || "");
 }
 function toISO(d) { const t = new Date(d); return isNaN(t) ? "" : t.toISOString().slice(0, 10); }
