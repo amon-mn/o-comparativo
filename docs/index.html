@@ -143,6 +143,12 @@ html{scroll-padding-top:16px}
 @container (max-width:699px){.busca .chips{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.busca .chips::-webkit-scrollbar{display:none}}
 .chips button{flex:none;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600}
 .chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chips .rec{display:inline-flex;flex:none;border:1px dashed var(--mute);border-radius:999px;align-items:center}
+.chips .rec button{border:0;background:none;border-radius:999px;min-height:40px}
+.chips .rec button[aria-pressed=true]{background:var(--red);color:#fff}
+.chips .rec .x{padding:8px 12px 8px 4px;font-size:16px;line-height:1;color:var(--mute)}
+.chips .rec .x:hover{color:var(--red)}
+#fTema button:disabled{opacity:.6;cursor:progress}
 .filtro{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:14px}
 .filtro b{font-family:"Newsreader",serif;font-size:17px}
 .filtro button{margin-left:auto;border:0;background:none;color:var(--red);font-weight:700;min-height:36px}
@@ -533,7 +539,15 @@ const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u030
 function noTema(n, t) { const k = norm(t); return norm(n.tema) === k || norm(n.editoria) === k || norm(n.titulo).includes(k) }
 function chips() {
   const c = $("chips"); c.textContent = "";
+  const recentes = store.get("temasRecentes", []).filter(t => !TEMAS.some(x => norm(x) === norm(t)));
   TEMAS.forEach(t => { const b = el("button", null, t); b.setAttribute("aria-pressed", norm(t) === norm(tema)); b.onclick = () => filtrarTema(norm(t) === norm(tema) ? null : t); c.append(b) });
+  recentes.forEach(t => {
+    const w = el("span", "rec"), b = el("button", null, t), x = el("button", "x", "×");
+    b.setAttribute("aria-pressed", norm(t) === norm(tema)); b.onclick = () => filtrarTema(norm(t) === norm(tema) ? null : t);
+    x.setAttribute("aria-label", "Remover " + t); x.title = "Remover";
+    x.onclick = () => { store.set("temasRecentes", store.get("temasRecentes", []).filter(y => norm(y) !== norm(t))); if (norm(t) === norm(tema)) filtrarTema(null); else chips() };
+    w.append(b, x); c.append(w);
+  });
 }
 function filtrarTema(t) { tema = t; ed = "Todas"; $("msgBusca").textContent = ""; capa(); if (t) $("filtro").scrollIntoView({ block: "nearest", behavior: "smooth" }) }
 
@@ -647,19 +661,33 @@ $("fLink").onsubmit = async e => {
     msg(""); $("inLink").value = ""; abrirSua(n);
   } catch (err) { msg(err.message) }
 };
+// Temas buscados pelo usuário: só os 5 mais recentes, salvos no navegador.
+const MAX_RECENTES = 5, MAX_DE_BUSCA = 300;
+function lembrarTema(t) {
+  if (TEMAS.some(x => norm(x) === norm(t))) return;
+  store.set("temasRecentes", [t, ...store.get("temasRecentes", []).filter(x => norm(x) !== norm(t))].slice(0, MAX_RECENTES));
+}
+let buscando = false;
 $("fTema").onsubmit = async e => {
-  e.preventDefault(); const t = $("inTema").value.trim(); msg(""); if (t.length < 2) return;
-  if (!TEMAS.some(x => norm(x) === norm(t))) TEMAS.push(t);
-  filtrarTema(t);
-  if (!WORKER) { msg(lista.length ? "Mostrando o que já está na base. Buscar em toda a web precisa do servidor (Worker)." : "Nada sobre esse tema na base ainda. Buscar em toda a web precisa do servidor (Worker)."); return }
-  $("grid").textContent = ""; $("lead").textContent = ""; $("side").textContent = ""; $("skels").hidden = false; $("btMais").hidden = true; msg("Buscando notícias sobre \"" + t + "\"…");
+  e.preventDefault(); const t = $("inTema").value.trim(); msg(""); if (t.length < 2 || buscando) return;
+  lembrarTema(t); $("inTema").value = ""; filtrarTema(t);
+  if (!WORKER) { if (!lista.length) msg("Nada sobre esse tema na base ainda."); return }
+  buscando = true; const bt = $("fTema").querySelector("button"); bt.disabled = true; bt.textContent = "Buscando…";
+  $("grid").textContent = ""; $("lead").textContent = ""; $("side").textContent = ""; $("skels").hidden = false; $("btMais").hidden = true;
+  let falhou = false;
   try {
     const d = await worker("/busca", t, "q");
-    const k = adicionar((d.itens || []).map(x => ({ ...x, tema: t, editoria: t })), false);
-    if (d.aviso) msg(lista.length ? "" : "A busca na web não respondeu agora. Tente de novo em instantes.");
-    else msg(k ? "" : "Nenhuma manchete nova com locução verbal sobre esse tema.");
-  } catch (err) { msg(lista.length ? "" : "A busca na web não respondeu agora. Tente de novo em instantes.") }
-  finally { $("skels").hidden = true; capa() }
+    falhou = !!d.aviso;
+    adicionar((d.itens || []).map(x => ({ ...x, tema: t, editoria: t, busca: Date.now() })), false);
+    // Limita a memória: no máximo 300 manchetes vindas de buscas (saem as mais antigas).
+    const deBusca = NEWS.filter(n => n.busca).sort((a, b) => b.busca - a.busca);
+    if (deBusca.length > MAX_DE_BUSCA) { const fora = new Set(deBusca.slice(MAX_DE_BUSCA)); NEWS = NEWS.filter(n => !fora.has(n)) }
+  } catch { falhou = true }
+  finally {
+    buscando = false; bt.disabled = false; bt.textContent = "Buscar"; $("skels").hidden = true; capa();
+    // Só avisa quando não há nada para mostrar.
+    if (!lista.length) msg(falhou ? "A busca na web não respondeu agora. Tente de novo em instantes." : "Nenhuma manchete com locução verbal sobre esse tema por enquanto.");
+  }
 };
 for (const [tb, pn] of [["tbTema", "pTema"], ["tbFrase", "pFrase"], ["tbLink", "pLink"]])
   $(tb).onclick = () => { for (const [t2, p2] of [["tbTema", "pTema"], ["tbFrase", "pFrase"], ["tbLink", "pLink"]]) { $(t2).setAttribute("aria-selected", t2 === tb); $(p2).hidden = t2 !== tb } msg("") };
