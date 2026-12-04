@@ -12,7 +12,7 @@
    PICTURE: manchete principal com foto grande; demais notícias em colunas, todas com lacuna
    COLOUR+TYPE: branco, tinta #121212, vermelho de jornal #c4161c; Newsreader nos títulos, Public Sans no texto
    LAYOUT: faixa de data, logotipo, editorias, capa em grade; matéria abre por cima com jogo e análise */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111315);--ink:light-dark(#121212,#eceae6);--mute:light-dark(#5c5f66,#a3a6ad);--line:light-dark(#dcdcdc,#2b2e33);--soft:light-dark(#f3f3f1,#1b1e22);--red:light-dark(#c4161c,#ff5a5f);--ok:light-dark(#11734b,#4ad39a);--warn:light-dark(#8a5200,#f3b34c)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111315);--ink:light-dark(#121212,#eceae6);--mute:light-dark(#5c5f66,#a3a6ad);--line:light-dark(#d6d6d6,#3d4148);--soft:light-dark(#f3f3f1,#1b1e22);--red:light-dark(#c4161c,#ff5a5f);--ok:light-dark(#11734b,#4ad39a);--warn:light-dark(#8a5200,#f3b34c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
@@ -252,7 +252,7 @@ html{scroll-padding-top:16px}
 .big{display:flex;gap:28px;margin-bottom:10px}
 .tipos{margin:0 0 8px;font-size:13px;color:var(--mute)}
 .fams{display:flex;flex-wrap:wrap;gap:6px}
-.fams span{font-size:12px;font-weight:600;border:1px dashed var(--line);color:var(--mute);border-radius:999px;padding:3px 10px}
+.fams span{font-size:12px;font-weight:600;border:1px dashed var(--mute);color:var(--mute);border-radius:999px;padding:3px 10px;opacity:.85}
 .fams span.on{border:1px solid var(--red);background:var(--red);color:#fff}
 .big div{display:grid;gap:2px}.big b{font:800 30px/1 "Newsreader",serif}.big span{font-size:12px;color:var(--mute)}
 .bars{display:grid;gap:5px;font-size:13px}
