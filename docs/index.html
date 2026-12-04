@@ -36,6 +36,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,article:focus-visible{o
 .eds button,.seg button{border:0;background:none;padding:10px 10px;min-height:44px;font-size:14px;font-weight:600;color:var(--mute);border-radius:6px}
 .eds button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--red)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;margin-left:auto}
+.ctl .esc{margin-right:auto}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .esc{display:flex;align-items:center;gap:6px;font-size:14px;min-height:44px}
 .esc input{width:18px;height:18px;accent-color:var(--red)}
@@ -45,7 +46,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,article:focus-visible{o
   <div class="mast"><h1>O Comparativo</h1><p>Notícias reais com o verbo auxiliar recortado. Complete, compare e veja o que muda.</p></div>
   <div class="rule"></div>
   <div class="ctl">
-    <div class="eds" id="eds" role="group" aria-label="Editorias"></div>
     <label class="esc"><input type="checkbox" id="escola" checked> Modo escola</label>
     <div class="seg" role="group" aria-label="Nível">
       <button id="lv0" aria-pressed="true">6º/7º ano</button><button id="lv1" aria-pressed="false">Graduação</button>
@@ -75,15 +75,61 @@ button:focus-visible,a:focus-visible,input:focus-visible,article:focus-visible{o
 .gap.orig{border-color:var(--ok);color:var(--ok)}
 .gap.hot{border-color:var(--red);background:light-dark(#fde8e8,#3a1d1f)}
 .empty{padding:30px 0;color:var(--mute)}
+.mais{display:grid;justify-items:center;gap:14px;padding:6px 0 30px}
+.fim{color:var(--mute);font-size:14px;margin:0}
+.skels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:100%}
+@media(max-width:560px){.skels{grid-template-columns:minmax(0,1fr)}}
+.skel{height:220px;border-radius:6px;background:linear-gradient(90deg,var(--soft) 0%,light-dark(#e6e6e3,#252a30) 50%,var(--soft) 100%);background-size:200% 100%;animation:sk 1.1s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
 </style>
+<style>
+.busca{padding-top:16px;padding-bottom:4px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:10px 14px;min-height:44px;font-weight:700;color:var(--mute);border-radius:6px 6px 0 0}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px var(--red)}
+.pane{padding:12px 0 4px}
+.pane p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.chips button{flex:none;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.filtro{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:14px}
+.filtro b{font-family:"Newsreader",serif;font-size:17px}
+.filtro button{margin-left:auto;border:0;background:none;color:var(--red);font-weight:700;min-height:36px}
+</style>
+<section class="wrap busca" aria-label="Buscar">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tbTema" aria-selected="true" aria-controls="pTema">Tema</button>
+    <button role="tab" id="tbFrase" aria-selected="false" aria-controls="pFrase">Frase</button>
+    <button role="tab" id="tbLink" aria-selected="false" aria-controls="pLink">Link</button>
+  </div>
+  <div class="pane" id="pTema" role="tabpanel">
+    <div class="chips" id="chips"></div>
+    <form class="row" id="fTema"><input id="inTema" placeholder="Outro tema: ex. vacinação, Copa, enchente" aria-label="Tema"><button class="btn">Buscar</button></form>
+  </div>
+  <div class="pane" id="pFrase" role="tabpanel" hidden>
+    <p>Escreva ou cole uma manchete. A ferramenta encontra a locução verbal e monta a lacuna.</p>
+    <form class="row" id="fFrase"><input id="inFrase" placeholder="Ex.: Inflação volta a subir em novembro" aria-label="Manchete"><button class="btn">Analisar</button></form>
+  </div>
+  <div class="pane" id="pLink" role="tabpanel" hidden>
+    <p>Cole o link de uma matéria. A ferramenta lê o título e monta a lacuna.</p>
+    <form class="row" id="fLink"><input id="inLink" type="url" placeholder="https://..." aria-label="Link da matéria"><button class="btn">Analisar</button></form>
+  </div>
+  <div class="msg" id="msgBusca" role="status"></div>
+  <div class="filtro" id="filtro" hidden><span>Tema: <b id="fNome"></b> · <span id="fQtd"></span></span><button id="fLimpar">Limpar</button></div>
+</section>
 <main class="wrap" id="capa">
   <section class="front"><div id="lead"></div><div class="side" id="side"></div></section>
   <section class="grid" id="grid"></section>
-  <p class="empty" id="vazio" hidden>Nenhuma notícia com locução verbal nesta editoria.</p>
+  <p class="empty" id="vazio" hidden>Nenhuma notícia com locução verbal aqui ainda.</p>
+  <div class="mais" id="mais">
+    <div class="skels" id="skels" hidden><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <button class="btn sec" id="btMais">Carregar mais notícias</button>
+    <p class="fim" id="fim" hidden>Você chegou ao fim. Novas manchetes chegam três vezes ao dia.</p>
+  </div>
 </main>
 
 <style>
-.tool{border-top:3px double var(--ink);padding:26px 0 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.tool{border-top:3px double var(--ink);padding-top:26px;padding-bottom:30px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:760px}
 @media(max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}
 .tool h2{font:700 26px/1.15 "Newsreader",serif;margin:0 0 6px}
 .tool p{margin:0 0 12px;color:var(--mute);max-width:60ch}
@@ -97,12 +143,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,article:focus-visible{o
 .fontes button{border:0;background:none;color:var(--red);font-weight:700;min-height:32px}
 </style>
 <section class="wrap tool" aria-label="Ferramentas">
-  <div>
-    <h2>Analise uma manchete</h2>
-    <p>Cole o título de uma notícia ou o link da matéria. A ferramenta encontra a locução verbal e monta a lacuna.</p>
-    <form class="row" id="fAn"><input id="inAn" placeholder="Ex.: Inflação volta a subir em novembro" aria-label="Manchete ou link"><button class="btn">Analisar</button></form>
-    <div class="msg" id="msgAn" role="status"></div>
-  </div>
   <div>
     <h2>Minhas fontes</h2>
     <p>Adicione o endereço RSS de um jornal. As manchetes dele entram na capa, já analisadas.</p>
@@ -192,7 +232,7 @@ const AMOSTRA = [
  {titulo:"13º salário: primeira parcela deve ser paga até final do mês",fonte:"SBT News",url:"https://sbtnews.sbt.com.br/",data:"2026-11",editoria:"Economia"},
  {titulo:"Laser ecológico pode facilitar diagnósticos de doenças",fonte:"Correio Braziliense",url:"https://edicao.correiobraziliense.com.br/correiobraziliense/2025/12/01/all.pdf",data:"2025-12-01",editoria:"Ciência"}
 ];
-const SENS = /(mort|assassin|homic|estupr|abus|suic|tiroteio|baleado|chacina|sequestr|tráfico|violên|agress|esfaque|massacre|cadáver|corpo de)/i;
+const SENS = /(mort|assassin|homic|estupr|abus|suic|tiroteio|baleado|chacina|sequestr|tráfico|violên|agress|esfaque|massacre|cadáver|corpo de|ataque|guerra|bomba|crime|criminos|facç|presos?\b|prisão|polícia|policia|droga|\barmas?\b|\btiros?\b|\bmat(a|ou|ei|aram|ar)\b|feminic|vítima)/i;
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -200,6 +240,8 @@ const imgUrl = u => !u ? null : /^img\/[\w.-]+$/.test(u) ? u : okUrl(u);
 const okUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null } catch { return null } };
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
 
+let TEMAS = [], tema = null, mostrados = 0;
+const LOTE = 9;
 let NEWS = [], ed = "Todas", lvl = 0, cur = -1, pickI = 0, sel = null, lista = [];
 const solved = {};
 
@@ -207,7 +249,7 @@ function prep(raw) {
   const r = Locucoes.analisar(raw.titulo);
   if (!r.locucoes.length) return null;
   return { ...raw, titulo: r.texto, locs: r.locucoes, id: raw.url || raw.titulo,
-    sens: raw.sensivel ?? SENS.test(raw.titulo), imagem: imgUrl(raw.imagem) };
+    sens: !!raw.sensivel || SENS.test(raw.titulo), imagem: imgUrl(raw.imagem) };
 }
 function fmtData(d) {
   if (!d) return ""; const t = new Date(d);
@@ -226,20 +268,21 @@ function photo(n) {
   i.onerror = () => { n.imagem = null; f.remove(); if ($("art").hidden) { clearTimeout(photo.t); photo.t = setTimeout(capa, 50) } };
   f.append(i); return f;
 }
+const kick = n => !n.editoria || norm(n.editoria) === norm(n.fonte) ? "Geral" : n.editoria;
 function story(n, kind) {
   const a = el("article", "story " + kind); a.tabIndex = 0;
   if (kind !== "mini" && n.imagem) a.append(photo(n));
-  a.append(el("div", "kick", n.editoria || "Geral"), headline(n, kind === "lead" ? "h2" : "h3"), el("div", "src", [n.fonte, fmtData(n.data)].filter(Boolean).join(" · ")));
+  a.append(el("div", "kick", kick(n)), headline(n, kind === "lead" ? "h2" : "h3"), el("div", "src", [n.fonte, fmtData(n.data)].filter(Boolean).join(" · ")));
   a.onclick = () => abrir(lista.indexOf(n));
   a.onkeydown = e => { if (e.key === "Enter") abrir(lista.indexOf(n)) };
   return a;
 }
 function capa() {
   const esc = $("escola").checked;
-  lista = NEWS.filter(n => (ed === "Todas" || (n.editoria || "Geral") === ed) && !(esc && n.sens));
-  const eds = ["Todas", ...new Set(NEWS.map(n => n.editoria || "Geral"))];
-  $("eds").textContent = "";
-  eds.forEach(e => { const b = el("button", null, e); b.setAttribute("aria-pressed", e === ed); b.onclick = () => { ed = e; capa() }; $("eds").append(b) });
+  lista = NEWS.filter(n => (ed === "Todas" || (n.editoria || "Geral") === ed) && !(esc && n.sens) && (!tema || noTema(n, tema)));
+  $("filtro").hidden = !tema;
+  if (tema) { $("fNome").textContent = tema; $("fQtd").textContent = lista.length + (lista.length === 1 ? " notícia" : " notícias") }
+  chips();
   // A manchete principal é sempre uma com foto (se houver alguma).
   const iF = lista.findIndex(n => n.imagem);
   const ord = iF > 0 ? [lista[iF], ...lista.filter((_, k) => k !== iF)] : lista;
@@ -250,8 +293,34 @@ function capa() {
   $("vazio").hidden = !!L0; if (!L0) return;
   $("lead").append(story(L0, "lead"));
   rest.slice(0, 3).forEach((n, k) => $("side").append(story(n, k === 0 && n.imagem ? "" : "mini")));
-  rest.slice(3).forEach(n => $("grid").append(story(n, "")));
+  resto = rest.slice(3); mostrados = 0; lote();
+  requestAnimationFrame(() => { if ($("mais").getBoundingClientRect().top < innerHeight + 600) maisNoticias() });
 }
+let resto = [];
+// Scroll infinito: mostra a grade em lotes; ao chegar perto do fim, carrega o próximo.
+function lote() {
+  resto.slice(mostrados, mostrados + LOTE).forEach(n => $("grid").append(story(n, "")));
+  mostrados = Math.min(mostrados + LOTE, resto.length);
+  const acabou = mostrados >= resto.length;
+  $("btMais").hidden = acabou; $("fim").hidden = !acabou || !lista.length;
+}
+let carregando = false;
+function maisNoticias() {
+  if (carregando || mostrados >= resto.length) return;
+  carregando = true; $("skels").hidden = false;
+  requestAnimationFrame(() => setTimeout(() => {
+    $("skels").hidden = true; lote(); carregando = false;
+    // Se o fim da lista ainda está na tela (telas altas), continua carregando.
+    if ($("mais").getBoundingClientRect().top < innerHeight + 600) maisNoticias();
+  }, 250));
+}
+const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function noTema(n, t) { const k = norm(t); return norm(n.tema) === k || norm(n.editoria) === k || norm(n.titulo).includes(k) }
+function chips() {
+  const c = $("chips"); c.textContent = "";
+  TEMAS.forEach(t => { const b = el("button", null, t); b.setAttribute("aria-pressed", norm(t) === norm(tema)); b.onclick = () => filtrarTema(norm(t) === norm(tema) ? null : t); c.append(b) });
+}
+function filtrarTema(t) { tema = t; ed = "Todas"; $("msgBusca").textContent = ""; capa(); if (t) $("filtro").scrollIntoView({ block: "nearest", behavior: "smooth" }) }
 
 // ---------- Matéria + jogo ----------
 function abrir(i) { if (i < 0) return; cur = i; pickI = 0; sel = null; $("art").hidden = false; document.body.style.overflow = "hidden"; materia(); $("art").scrollTop = 0; try { history.replaceState(null, "", "#materia") } catch {} }
@@ -259,7 +328,7 @@ function fechar() { $("art").hidden = true; document.body.style.overflow = ""; t
 
 function materia() {
   const n = lista[cur], loc = n.locs[pickI], c = loc.carta, key = n.id + "|" + pickI, f = solved[key];
-  $("aKick").textContent = n.editoria || "Geral";
+  $("aKick").textContent = kick(n);
   const h = $("aHead"); h.textContent = "";
   const g = el("button", "gap" + (f ? " filled" + (f === c.resposta ? " orig" : "") : ""), f || ""); g.id = "gap";
   g.setAttribute("aria-label", f ? "Lacuna: " + f : "Lacuna vazia");
@@ -327,10 +396,10 @@ function drag(e, w, btn) {
 }
 
 // ---------- Ferramentas ----------
-async function worker(path, url) {
-  if (!WORKER) throw new Error("Busca por link e RSS precisam do servidor (Worker), que não está ligado nesta versão. Cole o título da manchete.");
-  const r = await fetch(WORKER + path + "?url=" + encodeURIComponent(url));
-  if (!r.ok) throw new Error("Não consegui ler esse endereço (" + r.status + ").");
+async function worker(path, url, chave = "url") {
+  if (!WORKER) throw new Error("Essa busca precisa do servidor (Worker), que ainda não está ligado.");
+  const r = await fetch(WORKER + path + "?" + chave + "=" + encodeURIComponent(url));
+  if (!r.ok) throw new Error("Não consegui buscar agora (" + r.status + "). Tente de novo.");
   return r.json();
 }
 function adicionar(items, abrirPrimeira) {
@@ -339,16 +408,39 @@ function adicionar(items, abrirPrimeira) {
   if (abrirPrimeira && novos[0]) abrir(lista.indexOf(novos[0]));
   return novos.length;
 }
-$("fAn").onsubmit = async e => {
-  e.preventDefault(); const v = $("inAn").value.trim(), m = $("msgAn"); m.textContent = ""; if (!v) return;
-  try {
-    let item = { titulo: v, fonte: "Sua manchete", editoria: "Sua análise" };
-    if (okUrl(v) && /^https?:\/\//.test(v)) { const d = await worker("/titulo", v); const h = new URL(v).hostname; item = { titulo: d.titulo, fonte: d.fonte || h, url: v, imagem: /(^|\.)agenciabrasil\.ebc\.com\.br$/.test(h) ? d.imagem : null, editoria: "Sua análise" } }
-    const n = prep(item);
-    if (!n) { m.textContent = "Não encontrei locução verbal (auxiliar + infinitivo ou gerúndio) em: " + item.titulo; return }
-    NEWS = NEWS.filter(x => x.id !== n.id); NEWS.unshift(n); n.sens = false; ed = "Todas"; capa(); abrir(lista.indexOf(n)); $("inAn").value = "";
-  } catch (err) { m.textContent = err.message }
+function abrirSua(n) { NEWS = NEWS.filter(x => x.id !== n.id); NEWS.unshift(n); n.sens = false; ed = "Todas"; tema = null; capa(); abrir(lista.indexOf(n)) }
+const msg = t => { $("msgBusca").textContent = t };
+$("fFrase").onsubmit = e => {
+  e.preventDefault(); const v = $("inFrase").value.trim(); msg(""); if (!v) return;
+  const n = prep({ titulo: v, fonte: "Sua manchete", editoria: "Sua análise" });
+  if (!n) { msg("Não encontrei locução verbal (auxiliar + infinitivo ou gerúndio) nessa frase."); return }
+  $("inFrase").value = ""; abrirSua(n);
 };
+$("fLink").onsubmit = async e => {
+  e.preventDefault(); const v = $("inLink").value.trim(); msg(""); if (!okUrl(v)) { msg("Link inválido."); return }
+  try {
+    msg("Lendo a matéria…");
+    const d = await worker("/titulo", v), h = new URL(v).hostname;
+    const n = prep({ titulo: d.titulo, fonte: d.fonte || h, url: v, editoria: "Sua análise", imagem: /(^|\.)agenciabrasil\.ebc\.com\.br$/.test(h) ? d.imagem : null });
+    if (!n) { msg("O título \"" + d.titulo + "\" não tem locução verbal."); return }
+    msg(""); $("inLink").value = ""; abrirSua(n);
+  } catch (err) { msg(err.message) }
+};
+$("fTema").onsubmit = async e => {
+  e.preventDefault(); const t = $("inTema").value.trim(); msg(""); if (t.length < 2) return;
+  if (!TEMAS.some(x => norm(x) === norm(t))) TEMAS.push(t);
+  filtrarTema(t);
+  if (!WORKER) { msg(lista.length ? "Mostrando o que já está na base. Buscar em toda a web precisa do servidor (Worker)." : "Nada sobre esse tema na base ainda. Buscar em toda a web precisa do servidor (Worker)."); return }
+  $("grid").textContent = ""; $("lead").textContent = ""; $("side").textContent = ""; $("skels").hidden = false; $("btMais").hidden = true; msg("Buscando notícias sobre \"" + t + "\"…");
+  try { const d = await worker("/busca", t, "q"); const k = adicionar((d.itens || []).map(x => ({ ...x, tema: t, editoria: t })), false); msg(k ? "" : "A busca não trouxe manchetes novas com locução verbal.") }
+  catch (err) { msg(err.message) }
+  finally { $("skels").hidden = true; capa() }
+};
+for (const [tb, pn] of [["tbTema", "pTema"], ["tbFrase", "pFrase"], ["tbLink", "pLink"]])
+  $(tb).onclick = () => { for (const [t2, p2] of [["tbTema", "pTema"], ["tbFrase", "pFrase"], ["tbLink", "pLink"]]) { $(t2).setAttribute("aria-selected", t2 === tb); $(p2).hidden = t2 !== tb } msg("") };
+$("fLimpar").onclick = () => filtrarTema(null);
+$("btMais").onclick = maisNoticias;
+try { new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) maisNoticias() }, { rootMargin: "600px" }).observe($("mais")) } catch {}
 function listarFontes() {
   const ul = $("lsFo"); ul.textContent = "";
   store.get("fontes", []).forEach(u => { const li = el("li", null, u); const b = el("button", null, "Remover"); b.onclick = () => { store.set("fontes", store.get("fontes", []).filter(x => x !== u)); listarFontes() }; li.append(b); ul.append(li) });
@@ -374,7 +466,8 @@ $("hoje").textContent = new Date().toLocaleDateString("pt-BR", { weekday: "long"
 
 (async () => {
   let raw = AMOSTRA, info = "Amostra de manchetes reais (sem feed conectado)";
-  try { const r = await fetch("cards.json", { cache: "no-store" }); if (r.ok) { const d = await r.json(); if (d.itens?.length) { raw = d.itens; info = "Atualizado em " + new Date(d.atualizado).toLocaleString("pt-BR") } } } catch {}
+  try { const r = await fetch("cards.json", { cache: "no-store" }); if (r.ok) { const d = await r.json(); if (d.temas) TEMAS = d.temas; if (d.itens?.length) { raw = d.itens; info = "Atualizado em " + new Date(d.atualizado).toLocaleString("pt-BR") } } } catch {}
+  if (!TEMAS.length) TEMAS = ["Educação", "Economia", "Saúde", "Ciência", "Política"];
   NEWS = raw.map(prep).filter(Boolean); $("status").textContent = info; capa(); listarFontes();
   for (const u of store.get("fontes", [])) { try { await lerFonte(u) } catch {} }
 })();

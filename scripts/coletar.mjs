@@ -14,7 +14,9 @@ const MAX = 400;          // manchetes guardadas
 const MAX_PAGINAS = 40;   // páginas de matéria abertas por execução (busca de foto)
 const UA = { "user-agent": "OComparativo/1.0 (projeto educacional; +https://github.com/amon-mn/o-comparativo)" };
 // Marca temas pesados; o "modo escola" do site esconde esses itens.
-const SENS = /(mort|assassin|homic|estupr|abus|suic|tiroteio|baleado|chacina|sequestr|tráfico|violên|agress|esfaque|massacre|cadáver|corpo de|ataque|guerra|bomba)/i;
+const SENS = /(mort|assassin|homic|estupr|abus|suic|tiroteio|baleado|chacina|sequestr|tráfico|violên|agress|esfaque|massacre|cadáver|corpo de|ataque|guerra|bomba|crime|criminos|facç|presos?\b|prisão|polícia|policia|droga|\barmas?\b|\btiros?\b|\bmat(a|ou|ei|aram|ar)\b|feminic|vítima)/i;
+// Busca por tema pode trazer posts de redes sociais: fora.
+const REDE = /^(instagram|facebook|youtube|tiktok|x|twitter|linkedin|threads|kwai|pinterest|reddit)$/i;
 const RUIM = /(logo|icon|avatar|sprite|placeholder|banner|selo|loading|\.svg|\.gif)/i;
 // Fotos de agências parceiras (Reuters, AFP etc.) não podem ser reproduzidas.
 const PARCEIRA = /(reuters|afp|\bap\b|associated press|\befe\b|ansa|xinhua|direitos reservados)/i;
@@ -23,6 +25,9 @@ const fontes = JSON.parse(await readFile(new URL("./fontes.json", import.meta.ur
 const temas = JSON.parse(await readFile(new URL("./temas.json", import.meta.url), "utf8"));
 let antigos = [];
 try { antigos = JSON.parse(await readFile(SAIDA, "utf8")).itens || []; } catch {}
+// Limpa itens antigos com acento quebrado ou de rede social, e reavalia o filtro de temas pesados.
+antigos = antigos.filter(x => !x.titulo.includes("\ufffd") && !REDE.test(x.fonte || ""));
+for (const x of antigos) x.sensivel = SENS.test(x.titulo);
 
 const norm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
 const conhecidos = new Set(antigos.flatMap(x => [x.url, norm(x.titulo)]));
@@ -61,7 +66,7 @@ for (const t of temas) {
     const itens = await lerFeed(u);
     let k = 0;
     for (const it of itens) {
-      if (!analisar(it.titulo).locucoes.length || conhecidos.has(norm(it.titulo))) continue;
+      if (REDE.test(it.fonte || "") || !analisar(it.titulo).locucoes.length || conhecidos.has(norm(it.titulo))) continue;
       conhecidos.add(norm(it.titulo));
       novos.push({ titulo: it.titulo, url: it.url, data: toISO(it.data), fonte: it.fonte || "Google Notícias",
         editoria: t, tema: t, imagem: null, credito: null, sensivel: SENS.test(it.titulo), via: "Google Notícias" });
@@ -90,7 +95,11 @@ console.log(`cards.json: ${itens.length} manchetes (${novos.length} novas nesta 
 async function lerFeed(u) {
   const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error("HTTP " + r.status);
-  const xml = await r.text();
+  // Respeita a codificação declarada (alguns feeds, como o da Folha, usam ISO-8859-1).
+  const buf = Buffer.from(await r.arrayBuffer());
+  const cab = buf.subarray(0, 300).toString("latin1");
+  const cs = ((r.headers.get("content-type") || "").match(/charset=([\w-]+)/i) || cab.match(/encoding=["']([\w-]+)/i) || [, "utf-8"])[1].toLowerCase();
+  const xml = new TextDecoder(/8859-1|latin1|windows-1252/.test(cs) ? "windows-1252" : "utf-8").decode(buf);
   if (!/<(rss|feed|rdf)/i.test(xml.slice(0, 2000))) throw new Error("não é RSS");
   return parseFeed(xml);
 }

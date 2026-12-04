@@ -13,6 +13,19 @@ export default {
     const u = new URL(req.url);
     const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { ...cors, "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=900" } });
 
+    // Busca por tema: monta a consulta no Google Notícias (só manchete + link + veículo).
+    if (u.pathname === "/busca") {
+      const q = (u.searchParams.get("q") || "").trim().slice(0, 80);
+      if (q.length < 2) return json({ erro: "tema muito curto" }, 400);
+      const gn = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
+      try {
+        const r = await fetch(gn, { headers: { "user-agent": "OComparativo/1.0 (projeto educacional)" }, signal: AbortSignal.timeout(8000) });
+        if (!r.ok) return json({ erro: "HTTP " + r.status }, 502);
+        const itens = parseFeed(await lerLimitado(r)).slice(0, 100).map(({ imagem, ...x }) => ({ ...x, fonte: x.fonte || "Google Notícias", tema: q }));
+        return json({ itens });
+      } catch { return json({ erro: "falha ao buscar" }, 502); }
+    }
+
     let alvo;
     try { alvo = new URL(u.searchParams.get("url") || ""); } catch { return json({ erro: "url inválida" }, 400); }
     if (!/^https?:$/.test(alvo.protocol) || PRIVADO.test(alvo.hostname) || alvo.port && !["80", "443"].includes(alvo.port))
@@ -25,7 +38,7 @@ export default {
       corpo = await lerLimitado(r);
     } catch (e) { return json({ erro: "falha ao buscar" }, 502); }
 
-    if (u.pathname === "/feed") return json({ itens: parseFeed(corpo).slice(0, 50).map(({ imagem, ...x }) => ({ ...x, fonte: alvo.hostname })) });
+    if (u.pathname === "/feed") return json({ itens: parseFeed(corpo).slice(0, 50).map(({ imagem, ...x }) => ({ ...x, fonte: x.fonte || alvo.hostname })) });
     if (u.pathname === "/titulo") {
       const meta = p => { const m = corpo.match(new RegExp(`<meta[^>]+(?:property|name)=["']${p}["'][^>]+content=["']([^"']+)`, "i")); return m ? decode(m[1]).trim() : "" };
       const titulo = meta("og:title") || decode((corpo.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "").trim();

@@ -95,38 +95,8 @@
     "licenca": "Reprodução livre de matérias e fotos, citando Agência Senado e autor"
   },
   {
-    "nome": "Agência Senado",
-    "feed": "https://www12.senado.leg.br/noticias/ultimas/feed",
-    "imagens": true,
-    "editoria": "Política",
-    "credito": "ag[eê]ncia senado",
-    "licenca": "Reprodução livre de matérias e fotos, citando Agência Senado e autor"
-  },
-  {
-    "nome": "Agência Senado",
-    "feed": "https://www12.senado.leg.br/noticias/rss",
-    "imagens": true,
-    "editoria": "Política",
-    "credito": "ag[eê]ncia senado",
-    "licenca": "Reprodução livre de matérias e fotos, citando Agência Senado e autor"
-  },
-  {
     "nome": "Agência Câmara",
     "feed": "https://www.camara.leg.br/noticias/rss/ultimas-noticias",
-    "imagens": false,
-    "editoria": "Política",
-    "licenca": "Notícias reproduzíveis citando a fonte; fotos sem regra clara (não usadas)"
-  },
-  {
-    "nome": "Agência Câmara",
-    "feed": "https://www.camara.leg.br/noticias/rss/dinamico/ultimas-noticias",
-    "imagens": false,
-    "editoria": "Política",
-    "licenca": "Notícias reproduzíveis citando a fonte; fotos sem regra clara (não usadas)"
-  },
-  {
-    "nome": "Agência Câmara",
-    "feed": "https://www2.camara.leg.br/agencia/rss/ultimas-noticias",
     "imagens": false,
     "editoria": "Política",
     "licenca": "Notícias reproduzíveis citando a fonte; fotos sem regra clara (não usadas)"
@@ -164,12 +134,6 @@
   {
     "nome": "A Crítica",
     "feed": "https://www.acritica.com/feed",
-    "imagens": false,
-    "licenca": "Só manchete e link"
-  },
-  {
-    "nome": "A Crítica",
-    "feed": "https://www.acritica.com/rss",
     "imagens": false,
     "licenca": "Só manchete e link"
   }

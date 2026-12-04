@@ -13,8 +13,16 @@ link/RSS do usuário ──> Worker (Cloudflare) ──> site
 
 - `docs/engine.js`: motor de regras. Detecta auxiliar + (preposição) + infinitivo/gerúndio, classifica, conjuga as alternativas no mesmo tempo/pessoa e gera alertas de contexto. É o mesmo arquivo no site e na coleta.
 - `docs/index.html`: capa de jornal + matéria com o jogo de lacunas + "Analise uma manchete" + "Minhas fontes".
-- `scripts/coletar.mjs` + `scripts/fontes.json`: coleta diária dos feeds.
-- `worker/`: busca o título de um link e lê RSS adicionado pelo usuário (o navegador não consegue por CORS).
+- `scripts/coletar.mjs` + `scripts/fontes.json`: coleta dos feeds dos jornais (3x/dia).
+- `scripts/temas.json`: temas pré-coletados via Google Notícias (viram os chips da busca por tema).
+- `worker/`: `/titulo` (lê o título de um link), `/feed` (lê RSS adicionado pelo usuário) e `/busca` (busca livre por tema). O navegador não consegue fazer isso sozinho por CORS.
+
+## Busca no site
+
+- **Tema**: chips com os temas pré-coletados (funcionam sem servidor). O campo "Outro tema" filtra o que já está na base; com o Worker ligado, busca na web inteira.
+- **Frase**: analisa uma manchete digitada.
+- **Link**: lê o título de uma matéria (precisa do Worker).
+- A capa carrega em lotes conforme a rolagem (scroll infinito), com botão "Carregar mais" como alternativa.
 
 ## Publicar
 
@@ -30,7 +38,15 @@ link/RSS do usuário ──> Worker (Cloudflare) ──> site
 
 ## Fontes e direitos
 
-- **Agência Brasil**: reprodução livre com crédito, **exceto** conteúdo de agências parceiras (a coleta tenta descartar a foto nesses casos; vale conferir).
+| Fonte | O que entra |
+|---|---|
+| Agência Brasil | manchete, link e **foto** (reprodução livre com crédito, exceto agências parceiras) |
+| Agência Senado | manchete, link e **foto** (reprodução livre citando Agência Senado e autor) |
+| Agência Câmara | manchete e link (fotos sem regra clara) |
+| BBC News Brasil, g1 (inclusive g1 AM), Folha, CNN Brasil, A Crítica | só manchete e link |
+| Temas (Google Notícias) | só manchete, link e nome do veículo; redes sociais são descartadas |
+
+- Foto só entra quando o crédito da foto principal é da própria agência e o arquivo não tem marca de agência parceira (Reuters, AFP…). As fotos ficam em `docs/img/`.
 - Fontes adicionadas pelo usuário entram **sem foto**, só com manchete e link, porque a licença de cada site é desconhecida.
 - NewsAPI.org **não** foi usada: o plano gratuito não permite produção.
 
