@@ -50,7 +50,7 @@ for (const f of fontes) {
         const pg = await pagina(it.url);
         const cand = it.imagem || foto(pg);
         // Algumas agências (ex.: Senado) não creditam a foto; a autorização fica no rodapé da matéria.
-        const cred = creditoDe(pg) || (f.creditoPagina && pg.includes(f.creditoPagina) ? f.nome : null);
+        const cred = creditoDe(pg) || (f.creditoPagina && plano(pg).includes(plano(f.creditoPagina)) ? f.nome : null);
         if (creditoOk(cred, cand, f.credito)) { imagem = cand; credito = cred; }
       }
       novos.push({ titulo: it.titulo, url: it.url, data: toISO(it.data), fonte: f.nome,
@@ -118,6 +118,12 @@ async function lerLista(f) {
     vistos.add(href); out.push({ titulo, url: href, data: d ? `${d[1]}-${d[2]}-${d[3]}` : "", imagem: null });
   }
   return out.slice(0, 40);
+}
+// Texto comparável: sem tags, sem entidades HTML e sem acentos.
+function plano(t) {
+  const ent = { aacute:"á", eacute:"é", iacute:"í", oacute:"ó", uacute:"ú", atilde:"ã", otilde:"õ", ccedil:"ç", ecirc:"ê", acirc:"â", ocirc:"ô", agrave:"à", nbsp:" ", amp:"&" };
+  return String(t).replace(/<[^>]+>/g, " ").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&([a-z]+);/gi, (m, n) => ent[n.toLowerCase()] ?? m)
+    .toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
 }
 async function pagina(u) {
   try { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(15000) }); return r.ok ? await r.text() : ""; }
