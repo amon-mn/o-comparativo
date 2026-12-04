@@ -143,15 +143,24 @@ html{scroll-padding-top:16px}
 @container (max-width:699px){.busca .chips{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.busca .chips::-webkit-scrollbar{display:none}}
 .chips button{flex:none;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600}
 .chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.chips .rec{display:inline-flex;flex:none;border:1px dashed var(--mute);border-radius:999px;align-items:center}
-.chips .rec button{border:0;background:none;border-radius:999px;min-height:40px}
-.chips .rec button[aria-pressed=true]{background:var(--red);color:#fff}
-.chips .rec .x{padding:8px 12px 8px 4px;font-size:16px;line-height:1;color:var(--mute)}
-.chips .rec .x:hover{color:var(--red)}
+.chips button.fixo{border-style:dashed}
 #fTema button:disabled{opacity:.6;cursor:progress}
 .filtro{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:14px}
 .filtro b{font-family:"Newsreader",serif;font-size:17px}
-.filtro button{margin-left:auto;border:0;background:none;color:var(--red);font-weight:700;min-height:36px}
+.filtro button{border:0;background:none;color:var(--red);font-weight:700;min-height:36px}
+.filtro .fx{margin-left:auto;color:var(--ink);font-weight:600}.filtro .fx:hover{color:var(--red)}
+.campo{position:relative;flex:1 1 220px;display:flex}.campo input{flex:1}
+.hist{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:3;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:6px;max-height:360px;overflow-y:auto}
+.hist h4{margin:6px 10px 4px;font:700 12px "Public Sans";color:var(--mute);display:flex;justify-content:space-between}
+.hist h4 button{border:0;background:none;color:var(--red);font-weight:700;font-size:12px;padding:0}
+.hi{display:flex;align-items:center;gap:4px;border-radius:8px}
+.hi:hover,.hi.sel{background:var(--soft)}
+.hi .go{flex:1;text-align:left;border:0;background:none;padding:10px;min-height:40px;display:flex;gap:10px;align-items:center;font-size:15px}
+.hi .go svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--mute);stroke-width:2}
+.hi .ic{border:0;background:none;width:36px;height:36px;border-radius:8px;color:var(--mute);font-size:17px}
+.hi .ic:hover{color:var(--red);background:var(--bg)}.hi .ic.on{color:var(--red)}
+.hist .vazio{padding:10px;color:var(--mute);font-size:14px}
+.front.solo{grid-template-columns:minmax(0,1fr)}.front.solo .side{display:none}
 </style>
 <section class="wrap busca" id="busca" aria-label="Buscar">
   <div class="tabs" role="tablist">
@@ -161,7 +170,10 @@ html{scroll-padding-top:16px}
   </div>
   <div class="pane" id="pTema" role="tabpanel">
     <div class="chips" id="chips"></div>
-    <form class="row" id="fTema"><input id="inTema" placeholder="Outro tema: ex. vacinação, Copa, enchente" aria-label="Tema"><button class="btn">Buscar</button></form>
+    <form class="row" id="fTema" autocomplete="off">
+      <div class="campo"><input id="inTema" placeholder="Buscar tema: ex. vacinação, Copa, enchente" aria-label="Tema" aria-controls="hist" aria-expanded="false">
+        <div class="hist" id="hist" hidden role="listbox" aria-label="Buscas recentes"></div></div>
+      <button class="btn">Buscar</button></form>
   </div>
   <div class="pane" id="pFrase" role="tabpanel" hidden>
     <p>Escreva ou cole uma manchete. A ferramenta encontra a locução verbal e monta a lacuna.</p>
@@ -172,7 +184,7 @@ html{scroll-padding-top:16px}
     <form class="row" id="fLink"><input id="inLink" type="url" placeholder="https://..." aria-label="Link da matéria"><button class="btn">Analisar</button></form>
   </div>
   <div class="msg" id="msgBusca" role="status"></div>
-  <div class="filtro" id="filtro" hidden><span>Tema: <b id="fNome"></b> · <span id="fQtd"></span></span><button id="fLimpar">Limpar</button></div>
+  <div class="filtro" id="filtro" hidden><span>Tema: <b id="fNome"></b> · <span id="fQtd"></span></span><button id="fFixar" class="fx"></button><button id="fLimpar">Limpar</button></div>
 </section>
 <main class="wrap" id="capa">
   <section class="front"><div id="lead"></div><div class="side" id="side"></div></section>
@@ -483,6 +495,7 @@ function capa() {
   $("lead").textContent = ""; $("side").textContent = ""; $("grid").textContent = "";
   $("vazio").hidden = !!L0; if (!L0) return;
   $("lead").append(story(L0, "lead"));
+  document.querySelector(".front").classList.toggle("solo", rest.length === 0);
   rest.slice(0, 3).forEach((n, k) => $("side").append(story(n, k === 0 ? "" : "mini")));
   resto = rest.slice(3); mostrados = 0; ultimoDia = null; contados = 0; lote();
   requestAnimationFrame(() => { if ($("mais").getBoundingClientRect().top < innerHeight + 600) maisNoticias() });
@@ -539,17 +552,16 @@ const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u030
 function noTema(n, t) { const k = norm(t); return norm(n.tema) === k || norm(n.editoria) === k || norm(n.titulo).includes(k) }
 function chips() {
   const c = $("chips"); c.textContent = "";
-  const recentes = store.get("temasRecentes", []).filter(t => !TEMAS.some(x => norm(x) === norm(t)));
-  TEMAS.forEach(t => { const b = el("button", null, t); b.setAttribute("aria-pressed", norm(t) === norm(tema)); b.onclick = () => filtrarTema(norm(t) === norm(tema) ? null : t); c.append(b) });
-  recentes.forEach(t => {
-    const w = el("span", "rec"), b = el("button", null, t), x = el("button", "x", "×");
-    b.setAttribute("aria-pressed", norm(t) === norm(tema)); b.onclick = () => filtrarTema(norm(t) === norm(tema) ? null : t);
-    x.setAttribute("aria-label", "Remover " + t); x.title = "Remover";
-    x.onclick = () => { store.set("temasRecentes", store.get("temasRecentes", []).filter(y => norm(y) !== norm(t))); if (norm(t) === norm(tema)) filtrarTema(null); else chips() };
-    w.append(b, x); c.append(w);
-  });
+  const add = (t, fixo) => {
+    const b = el("button", fixo ? "fixo" : null, (fixo ? "★ " : "") + t); b.setAttribute("aria-pressed", norm(t) === norm(tema));
+    b.onclick = () => filtrarTema(norm(t) === norm(tema) ? null : t);
+    if (fixo) b.title = "Tema fixado por você (desafixe pela barra do tema ou pelo histórico)";
+    c.append(b);
+  };
+  TEMAS.forEach(t => add(t, false));
+  fixados().filter(t => !TEMAS.some(x => norm(x) === norm(t))).forEach(t => add(t, true));
 }
-function filtrarTema(t) { tema = t; ed = "Todas"; $("msgBusca").textContent = ""; capa(); if (t) $("filtro").scrollIntoView({ block: "nearest", behavior: "smooth" }) }
+function filtrarTema(t) { tema = t; ed = "Todas"; $("msgBusca").textContent = ""; capa(); barraTema(); if (t) $("filtro").scrollIntoView({ block: "nearest", behavior: "smooth" }) }
 
 // ---------- Matéria + jogo ----------
 function abrir(i) { if (i < 0) return; cur = i; pickI = 0; sel = null; $("art").hidden = false; document.body.style.overflow = "hidden"; materia(); $("art").scrollTop = 0; try { history.replaceState(null, "", "#materia") } catch {} }
@@ -661,16 +673,51 @@ $("fLink").onsubmit = async e => {
     msg(""); $("inLink").value = ""; abrirSua(n);
   } catch (err) { msg(err.message) }
 };
-// Temas buscados pelo usuário: só os 5 mais recentes, salvos no navegador.
-const MAX_RECENTES = 5, MAX_DE_BUSCA = 300;
-function lembrarTema(t) {
-  if (TEMAS.some(x => norm(x) === norm(t))) return;
-  store.set("temasRecentes", [t, ...store.get("temasRecentes", []).filter(x => norm(x) !== norm(t))].slice(0, MAX_RECENTES));
+// Histórico de buscas (últimas 20) e temas fixados pelo usuário (viram chips). Tudo salvo no navegador.
+const MAX_HIST = 20, MAX_FIX = 10, MAX_DE_BUSCA = 300;
+const hist = () => store.get("historico", store.get("temasRecentes", []));
+const fixados = () => store.get("fixados", []);
+const ehFixo = t => [...TEMAS, ...fixados()].some(x => norm(x) === norm(t));
+function lembrarTema(t) { store.set("historico", [t, ...hist().filter(x => norm(x) !== norm(t))].slice(0, MAX_HIST)) }
+function alternarFixo(t) {
+  const f = fixados();
+  if (f.some(x => norm(x) === norm(t))) store.set("fixados", f.filter(x => norm(x) !== norm(t)));
+  else if (!TEMAS.some(x => norm(x) === norm(t))) store.set("fixados", [...f, t].slice(-MAX_FIX));
+  chips(); barraTema(); if (!$("hist").hidden) listaHist();
+}
+const ICO_REL = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+function listaHist() {
+  const box = $("hist"), h = hist(); box.textContent = "";
+  const cab = el("h4"); cab.append("Buscas recentes");
+  if (h.length) { const l = el("button", null, "Limpar histórico"); l.type = "button"; l.onmousedown = e => e.preventDefault(); l.onclick = () => { store.set("historico", []); listaHist() }; cab.append(l) }
+  box.append(cab);
+  if (!h.length) { box.append(el("div", "vazio", "Os temas que você buscar aparecem aqui.")); return }
+  h.forEach(t => {
+    const row = el("div", "hi"), go = el("button", "go"); go.type = "button"; go.setAttribute("role", "option");
+    go.innerHTML = ICO_REL; go.append(t);
+    go.onmousedown = e => e.preventDefault(); go.onclick = () => { $("inTema").value = t; fecharHist(); $("fTema").requestSubmit() };
+    const pin = el("button", "ic" + (ehFixo(t) ? " on" : ""), ehFixo(t) ? "★" : "☆"); pin.type = "button";
+    pin.title = ehFixo(t) ? "Desafixar dos temas" : "Fixar como tema"; pin.setAttribute("aria-label", pin.title + ": " + t);
+    pin.onmousedown = e => e.preventDefault(); pin.onclick = () => alternarFixo(t);
+    const x = el("button", "ic", "×"); x.type = "button"; x.title = "Remover do histórico"; x.setAttribute("aria-label", "Remover " + t + " do histórico");
+    x.onmousedown = e => e.preventDefault(); x.onclick = () => { store.set("historico", hist().filter(y => norm(y) !== norm(t))); listaHist() };
+    row.append(go, pin, x); box.append(row);
+  });
+}
+function abrirHist() { listaHist(); $("hist").hidden = false; $("inTema").setAttribute("aria-expanded", "true") }
+function fecharHist() { $("hist").hidden = true; $("inTema").setAttribute("aria-expanded", "false") }
+$("inTema").onfocus = abrirHist;
+$("inTema").onblur = () => setTimeout(fecharHist, 120);
+$("inTema").onkeydown = e => { if (e.key === "Escape") { fecharHist(); e.stopPropagation() } };
+function barraTema() {
+  if (!tema) return;
+  const padrao = TEMAS.some(x => norm(x) === norm(tema)), fixo = ehFixo(tema), b = $("fFixar");
+  b.hidden = padrao; b.textContent = fixo ? "★ Fixado" : "☆ Fixar tema"; b.onclick = () => alternarFixo(tema);
 }
 let buscando = false;
 $("fTema").onsubmit = async e => {
   e.preventDefault(); const t = $("inTema").value.trim(); msg(""); if (t.length < 2 || buscando) return;
-  lembrarTema(t); $("inTema").value = ""; filtrarTema(t);
+  lembrarTema(t); $("inTema").value = ""; fecharHist(); $("inTema").blur(); filtrarTema(t);
   if (!WORKER) { if (!lista.length) msg("Nada sobre esse tema na base ainda."); return }
   buscando = true; const bt = $("fTema").querySelector("button"); bt.disabled = true; bt.textContent = "Buscando…";
   $("grid").textContent = ""; $("lead").textContent = ""; $("side").textContent = ""; $("skels").hidden = false; $("btMais").hidden = true;
