@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24T17:16:48.215Z",
+ "atualizado": "2026-12-25T02:36:55.640Z",
  "temas": [
   "Educação",
   "Meio ambiente",
@@ -13,6 +13,171 @@
   "Cultura"
  ],
  "itens": [
+  {
+   "titulo": "Projeto aprovado no Congresso pode reduzir em dois terços o número de vagas para jovens aprendizes",
+   "url": "https://g1.globo.com/jornal-nacional/noticia/2026/12/24/projeto-aprovado-no-congresso-pode-reduzir-em-dois-tercos-o-numero-de-vagas-para-jovens-aprendizes.ghtml",
+   "data": "2026-12-25",
+   "fonte": "g1",
+   "editoria": "G1",
+   "imagem": null,
+   "imagemExterna": "https://s2-g1.glbimg.com/hQhQYr5kkKED50V0gjn13ulyFb8=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/2/e/L7SksqSgWTgUqQ8PKBwA/jovemaprendiz.png",
+   "credito": "g1",
+   "sensivel": false
+  },
+  {
+   "titulo": "Comissária ganha surpresa de Natal de Juliette em pleno voo: 'Ah, vou chorar!'",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://f5.folha.uol.com.br/celebridades/2026/12/comissaria-ganha-surpresa-de-natal-de-juliette-em-pleno-voo-ah-vou-chorar.shtml",
+   "data": "2026-12-25",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/12/24/17981593226b2dbbda4511f_1798159322_3x2_rt.jpg",
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "Os cientistas estão decifrando o código da comunicação entre espécies. Isso é algo bom?",
+   "url": "https://www.cnnbrasil.com.br/ciencia/os-cientistas-estao-decifrando-o-codigo-da-comunicacao-entre-especies-isso-e-algo-bom/",
+   "data": "2026-12-25",
+   "fonte": "CNN Brasil",
+   "editoria": "Ciência",
+   "imagem": null,
+   "imagemExterna": "https://admin.staging.cnnbrasil.com.br/wp-content/uploads/sites/12/2025/05/baidu-e1747062096878.jpg?w=200",
+   "credito": "CNN Brasil",
+   "sensivel": false
+  },
+  {
+   "titulo": "Santarém volta a registrar fumaça e baixa qualidade do ar",
+   "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/santarem-volta-registrar-muita-fumaca-e-baixa-qualidade-do-ar",
+   "data": "2026-12-24",
+   "fonte": "Agência Brasil",
+   "editoria": "Meio Ambiente",
+   "imagem": null,
+   "imagemExterna": null,
+   "credito": "Agência Brasil",
+   "sensivel": false
+  },
+  {
+   "titulo": "Por que as tensões entre EUA e Cuba estão crescendo agora?",
+   "url": "https://www.bbc.com/portuguese/articles/cwdrrjvp5j4xo?at_medium=RSS&at_campaign=rss",
+   "data": "2026-12-24",
+   "fonte": "BBC News Brasil",
+   "editoria": "Geral",
+   "imagem": null,
+   "imagemExterna": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/01fa/live/5b35a180-fe56-11f1-a925-bf6d27287e0d.jpg",
+   "credito": "BBC News Brasil",
+   "sensivel": false
+  },
+  {
+   "titulo": "Longe da família, brigadistas vão passar o Natal combatendo fogo no AP: 'Não é fácil estar em campo'",
+   "url": "https://g1.globo.com/ap/amapa/noticia/2026/12/24/longe-da-familia-brigadistas-vao-passar-o-natal-combatendo-fogo-no-ap-nao-e-facil-estar-em-campo.ghtml",
+   "data": "2026-12-24",
+   "fonte": "g1",
+   "editoria": "G1",
+   "imagem": null,
+   "imagemExterna": "https://s2-g1.glbimg.com/6mrWeW7Lzl13dsb7E-Hrree1WFU=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/i/N/dqBKNiTAAyaO416BQdTw/aleixo-g1-16-.jpg",
+   "credito": "g1",
+   "sensivel": false
+  },
+  {
+   "titulo": "Rede Amazônica vai transmitir shows da virada em Manaus e acompanhar Réveillon em outros três estados",
+   "url": "https://g1.globo.com/am/amazonas/noticia/2026/12/24/rede-amazonica-vai-transmitir-shows-da-virada-em-manaus-e-acompanhar-reveillon-em-outros-tres-estados.ghtml",
+   "data": "2026-12-24",
+   "fonte": "g1",
+   "editoria": "G1",
+   "imagem": null,
+   "imagemExterna": "https://s2-g1.glbimg.com/aEacEapx7w-I_8tcykiSExWR5t8=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/0/G/mxscitQMWeO02hAPXlEQ/fogos2.jpeg",
+   "credito": "g1",
+   "sensivel": false
+  },
+  {
+   "titulo": "Mais de 8 mil passageiros devem passar pelo Terminal Rodoviário de Macapá no fim de ano",
+   "url": "https://g1.globo.com/ap/amapa/noticia/2026/12/24/mais-de-8-mil-passageiros-devem-passar-pelo-terminal-rodoviario-de-macapa-no-fim-de-ano.ghtml",
+   "data": "2026-12-24",
+   "fonte": "g1",
+   "editoria": "G1",
+   "imagem": null,
+   "imagemExterna": "https://s2-g1.glbimg.com/6TmHeNrndQSqA1V0AuRqvLyRRF8=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/K/X/ovRuGyQMKyMussZbALBw/aleixo-g1-2-.jpg",
+   "credito": "g1",
+   "sensivel": false
+  },
+  {
+   "titulo": "Audiência do caso Benício será realizada em 21 de janeiro; Justiça vai decidir se rés irão a júri popular",
+   "url": "https://g1.globo.com/am/amazonas/noticia/2026/12/24/audiencia-do-caso-benicio-sera-realizada-em-21-de-janeiro-justica-vai-decidir-se-res-irao-a-juri-popular.ghtml",
+   "data": "2026-12-24",
+   "fonte": "g1",
+   "editoria": "G1",
+   "imagem": null,
+   "imagemExterna": "https://s2-g1.glbimg.com/6vZBTA7Ki2Ho8ETGBJKvmOEyFeI=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2025/y/C/vrgBtATEqPsc1wQu7gHQ/crianca-morre-adrenalina-manaus.jpg",
+   "credito": "g1",
+   "sensivel": false
+  },
+  {
+   "titulo": "Banco do Japão diz que demanda por IA pressiona inflação e pode influenciar altas de juros",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/banco-do-japao-diz-que-demanda-por-ia-pressiona-inflacao-e-pode-influenciar-altas-de-juros.shtml",
+   "data": "2026-12-24",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/11/30/17960421436b0d6d9f52eff_1796042143_3x2_rt.jpg",
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "Trump diz que vai sancionar restrições à exportação de chips para a China",
+   "url": "https://redir.folha.com.br/redir/online/emcimadahora/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/trump-diz-que-sancionara-novas-restricoes-a-exportacao-de-chips.shtml",
+   "data": "2026-12-24",
+   "fonte": "Folha de S.Paulo",
+   "editoria": "Geral",
+   "imagem": null,
+   "imagemExterna": "https://f.i.uol.com.br/fotografia/2026/12/19/17976918646b2699d8bea5a_1797691864_3x2_rt.jpg",
+   "credito": "Folha de S.Paulo",
+   "sensivel": false
+  },
+  {
+   "titulo": "A inteligência artificial ajudou a descobrir um mundo oculto em nosso Sistema Solar. E isso pode ser apenas o começo",
+   "url": "https://www.cnnbrasil.com.br/ciencia/a-inteligencia-artificial-ajudou-a-descobrir-um-mundo-oculto-em-nosso-sistema-solar-e-isso-pode-ser-apenas-o-comeco/",
+   "data": "2026-12-24",
+   "fonte": "CNN Brasil",
+   "editoria": "Ciência",
+   "imagem": null,
+   "imagemExterna": "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2026/10/second-generation-planet-artwork-credit-dr-snehala-sahu-university-of-warwick-e1791229331204.avif?w=200",
+   "credito": "CNN Brasil",
+   "sensivel": false
+  },
+  {
+   "titulo": "Olise deve deixar Bayern de Munique e assinar com Real Madrid em 2027, diz jornal",
+   "url": "https://www.cnnbrasil.com.br/esportes/futebol/futebol-internacional/olise-deve-deixar-bayern-de-munique-e-assinar-com-real-madrid-em-2027-diz-jornal/",
+   "data": "2026-12-24",
+   "fonte": "CNN Brasil",
+   "editoria": "Futebol Internacional",
+   "imagem": null,
+   "imagemExterna": "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2026/08/marta_selecao_brasileira-e1787228828541.jpg?w=200",
+   "credito": "CNN Brasil",
+   "sensivel": false
+  },
+  {
+   "titulo": "Notas de R$ 50, R$ 100 e R$ 200 podem sair de circulação; entenda a proposta",
+   "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/notas-de-r-50-r-100-e-r-200-podem-sair-de-circulacao-entenda-a-proposta/",
+   "data": "2026-12-24",
+   "fonte": "CNN Brasil",
+   "editoria": "Macroeconomia",
+   "imagem": null,
+   "imagemExterna": "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2025/01/54270500683_5d4de16bb9_o-e1737074638504.jpg?w=200",
+   "credito": "CNN Brasil",
+   "sensivel": false
+  },
+  {
+   "titulo": "Fim da escala 6×1 pode ampliar atratividade do emprego formal, aponta estudo do Ipea",
+   "url": "https://www.acritica.com/geral/fim-da-escala-6x1-pode-ampliar-atratividade-do-emprego-formal-aponta-estudo-do-ipea/",
+   "data": "2026-12-24",
+   "fonte": "A Crítica",
+   "editoria": "Geral",
+   "imagem": null,
+   "imagemExterna": "https://www.acritica.com/wp-content/uploads/2017/07/1.194547-872x630.jpg",
+   "credito": "A Crítica",
+   "sensivel": false
+  },
   {
    "titulo": "O que pode ter sido a 'estrela de Natal' e o que a ciência diz a respeito",
    "url": "https://www.bbc.com/portuguese/articles/cqy4j38w2rljo?at_medium=RSS&at_campaign=rss",
@@ -4453,182 +4618,6 @@
    "imagemExterna": "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2026/11/IMG_1075.JPG-e1794400111617.jpeg?w=200",
    "credito": "CNN Brasil",
    "sensivel": false
-  },
-  {
-   "titulo": "Taxar big techs vai ajudar a reequilibrar as contas públicas do Brasil?",
-   "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/taxar-big-techs-vai-ajudar-a-reequilibrar-as-contas-publicas-do-brasil/",
-   "data": "2026-12-20",
-   "fonte": "CNN Brasil",
-   "editoria": "Macroeconomia",
-   "imagem": null,
-   "imagemExterna": "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/Reuters_Direct_Media/BrazilOnlineReportTechnologyNews/tagreuters.com2025binary_LYNXMPEL5B159-BASEIMAGE.jpg?w=200",
-   "credito": "CNN Brasil",
-   "sensivel": false
-  },
-  {
-   "titulo": "Análise: Emendas podem criar tensão Lula-Congresso",
-   "url": "https://www.cnnbrasil.com.br/politica/analise-emendas-podem-criar-tensao-lula-congresso/",
-   "data": "2026-12-20",
-   "fonte": "CNN Brasil",
-   "editoria": "Política",
-   "imagem": null,
-   "imagemExterna": "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2026/05/ChatGPT-Image-20-de-mai.-de-2026-21_23_33.png?w=200",
-   "credito": "CNN Brasil",
-   "sensivel": false
-  },
-  {
-   "titulo": "Aliados avisam Bolsonaro que diminuição da pena pode demorar",
-   "url": "https://www.cnnbrasil.com.br/politica/aliados-avisam-bolsonaro-que-diminuicao-da-pena-pode-demorar/",
-   "data": "2026-12-20",
-   "fonte": "CNN Brasil",
-   "editoria": "Política",
-   "imagem": null,
-   "imagemExterna": "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2025/06/homem-quebrou-relogio-81-8-de-janeiro-de-2023.png?w=200",
-   "credito": "CNN Brasil",
-   "sensivel": false
-  },
-  {
-   "titulo": "Colecionar ímãs de geladeira pode funcionar como um álbum de memórias; diz estudo",
-   "url": "https://www.cnnbrasil.com.br/curiosidades/colecionar-imas-de-geladeira-pode-funcionar-como-um-album-de-memorias-diz-estudo/",
-   "data": "2026-12-20",
-   "fonte": "CNN Brasil",
-   "editoria": "Curiosidades",
-   "imagem": null,
-   "imagemExterna": "https://admin.cnnbrasil.com.br/wp-content/uploads/sites/12/2026/11/young-bored-woman-sitting-drinking-coffee-with-her-boyfriend.jpg?w=200",
-   "credito": "CNN Brasil",
-   "sensivel": false
-  },
-  {
-   "titulo": "Cooperativas de catadores poderão receber imóveis da União sem licitação",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZDllSjJ0YW1JZ1RsTXV5TW1OUGd0OG1RMmxzMTNTS0tjUks5c1ZtSFc5eU5Zd1RhOXlQRi11TnBCeXZhX0tVc2ZpWmxjM1BvLXctN3NzaU1Ra3lBOHBjX3lpTkFLWkZ3M29aN0V2Ymd0amVMYWRPSS1CdWxfM2k5UVJyQ0F4d04yNEtnZGVXMkl3SFdwRkdhcW1HdDI3NmZzemtQbUhYSmoyUlZuUkRNYVo5aGRFazBqLWJJanYtUTRmTTFTMFNEaw?oc=5",
-   "data": "2026-12-20",
-   "fonte": "Fatos de Mato Grosso",
-   "editoria": "Meio ambiente",
-   "tema": "Meio ambiente",
-   "imagem": null,
-   "credito": null,
-   "sensivel": false,
-   "via": "Google Notícias"
-  },
-  {
-   "titulo": "Governo vai declarar crise hídrica em quatro rios da amazônia até fevereiro devido ao El Niño",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE40eXhfSjh4UXJqYWtqRmI3d212eWxxQUpEbzJOaDgwVk15Y0pQdmFMMzhFbWRvZm5WanNRVHpFN0tBMlgyMFhqTGlfMXZfcVpsaGlEczhkVHExQndQRmNVTEpWaGQzTGJicUNOT1JMbFk?oc=5",
-   "data": "2026-12-20",
-   "fonte": "ICL Notícias",
-   "editoria": "Amazônia",
-   "tema": "Amazônia",
-   "imagem": null,
-   "credito": null,
-   "sensivel": false,
-   "via": "Google Notícias"
-  },
-  {
-   "titulo": "FIDC Amazônia pode mobilizar até R$ 1,3 bilhão em crédito para empresas",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONEhoN2lpZUlyWVhvdkpvU3RpQjV5NnFYeXpzbnFNdGpudzZrZmY3SFlkYnc2Zm9PeXBnTUI5Ymc0c0ZUWHpjQVdLTXQ5amd1d3pxbnlvYXhTdDBpWWhtNVhfNzhHVVdfV0d5Vl9sRFNzMDk4TGxHTS1XRVktS19ZVURLMzVFd1N5dHpzWlc4SkxGS3l4eFllMGZnTEE?oc=5",
-   "data": "2026-12-20",
-   "fonte": "Vitória News",
-   "editoria": "Amazônia",
-   "tema": "Amazônia",
-   "imagem": null,
-   "credito": null,
-   "sensivel": false,
-   "via": "Google Notícias"
-  },
-  {
-   "titulo": "A internet está mudando a vida de quem mora às margens dos rios da Amazônia",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9lSElFNU1uRFBoMHZsWWw0WEduSWx3X1hNdVZlNWpxX1RsNERtMEZSZEFXRkJwWDNMcWJmUnAzelJzbU9XT29kdFc2b0xxbW1FalNwZnBSWGNoRVVNQXRzVTQwVkgxQkh4Mkl1c1EzOWJrdw?oc=5",
-   "data": "2026-12-20",
-   "fonte": "Portal Único",
-   "editoria": "Amazônia",
-   "tema": "Amazônia",
-   "imagem": null,
-   "credito": null,
-   "sensivel": false,
-   "via": "Google Notícias"
-  },
-  {
-   "titulo": "Centro apoiado pela Fapesp vai usar IA na busca por novos medicamentos",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSUlmX1FqZ1QxbTVQdU1VSm1JVHh6SnBMZFF1MWVMZVM1ZTNhNkZNU0RsRXNWMnF6eXFyQUlwZXVIRVJiMkV0dk1OdXBNY2UzaTJEVnhBbU5hRjIxcHp5bWltaG1GRFZxdkZOb2dnZGRfZTB4eDF5bjVzaXFCd190S2xwU3ZTc0h1SE9CcUotWmZrQk9WWnU1dUdqeklLN283bDZKcTBlSldHNUQ2ZXl0WEhQcGVVcVpJOF9XSXNfbmRNUQ?oc=5",
-   "data": "2026-12-20",
-   "fonte": "agenciasp.sp.gov.br",
-   "editoria": "Ciência",
-   "tema": "Ciência",
-   "imagem": null,
-   "credito": null,
-   "sensivel": false,
-   "via": "Google Notícias"
-  },
-  {
-   "titulo": "Nova taxa sobre empresas de tecnologia pode impactar custos de serviços digitais em 2027",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUVpOMjNJaExBZm9lUlVnMG9QaGp5NlljQ1M4NkQ5cUk2eWNtNUpGbnJxRDJYTW8zdGJleWZiSXBzek83VHM5Y2wyelhLZE1HRTBUMURsU3EwRzRaNWRLWVI2YlJLMFMxemxFVXVFQndkZ0t4TklsRGFmbDU5VDMyNWtCSnJXYTZ4ODF6WVJkbTZkT3VFcHAxdlZEUmIwdDFVbzlzcjJjR3pNZ2Z1R1BFVkN0Z0p6bzFacm51QkxfVU1YVXU2TFE?oc=5",
-   "data": "2026-12-20",
-   "fonte": "Portal VV8",
-   "editoria": "Tecnologia",
-   "tema": "Tecnologia",
-   "imagem": null,
-   "credito": null,
-   "sensivel": false,
-   "via": "Google Notícias"
-  },
-  {
-   "titulo": "A pedido do SindMPU, auxílio-saúde passa a permitir acúmulo de despesas para reembolso até o ano seguinte",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUTltVkFPMjM0LU1KT0xrUW9VNUlGRXpLOFFILVlYQTFZaTViSGxJSUc3UVhJVkJXVUtBcmF5Njg2M2lUWHFIRHJ6cEpMRlc2NDhaelNnYmlienNOZ3lYVXVLejRiN3VzN3JqNTRjbzBzV2RzVVB1bEx5blVUbTU5UkJCNU5tTGR6aEExa0J4V1llYWtUMERHRS1HTTZnT295a2lLQ1Y1U29xZw?oc=5",
-   "data": "2026-12-20",
-   "fonte": "SindMPU",
-   "editoria": "Saúde",
-   "tema": "Saúde",
-   "imagem": null,
-   "credito": null,
-   "sensivel": false,
-   "via": "Google Notícias"
-  },
-  {
-   "titulo": "A economia está parando",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObkhDX0N6Y2FWSTMxU3d2VmptN05iR2JDX0E2TnJjZXpaMHFZSy1MdHhZZVYxM1pVeEd6bmxKVUxFQmJJWmZfVHhPZUJtamRNSmhxdlV2TUlWYlctTkVhVXp2TlYwRGJCRjkyWWIzeU41Y0hScy1GeW5ld1V1cEhFSUJmTGQ0ZEgyNVBmem45YXNUak3SAaIBQVVfeXFMTWJHc3FBSUdTYnFZWFhtVHNjV2VqelVNMWlrSUlLOWlJWURhRG54QkRFZHhad1g2eDZVT2JaLWhSdHdublhxRXQzSHA5cDJieDVYb0JCV1h2ajAxVXktQ2RBQ1BxM09wdVNYZjB5NTFKbkRycEVxNGZPREhySUJwQzFteEd4Wk1mRWU1X0Vtc2NwU3RsOTFhUU5yc2E1SzgzaVB3?oc=5",
-   "data": "2026-12-20",
-   "fonte": "O GLOBO",
-   "editoria": "Economia",
-   "tema": "Economia",
-   "imagem": null,
-   "credito": null,
-   "sensivel": false,
-   "via": "Google Notícias"
-  },
-  {
-   "titulo": "Compras de Natal devem movimentar R$ 82,9 bilhões na economia brasileira",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQNGdPVlRsaWN6V1hSdXlXZmgwWFliWVlxMHZsZDFiam84VzBrcDE4OHpMYXVvemdEbXpZQ0ZEZGVfR0YxUkU3dW5hYThkNzdjZS1wbEFWeXRnd3U4OVpQUk90X0ZpeHV5WlU5aktKRVhJamY3dFdUSzhCOWJOMzlpdUxxTHVWUUcwNzE2b2ZiaWxOREJMY0wyLVlRRWxOZXkxYUdveWh5SzFxTGlx?oc=5",
-   "data": "2026-12-20",
-   "fonte": "Portal IN - Pompeu Vasconcelos",
-   "editoria": "Economia",
-   "tema": "Economia",
-   "imagem": null,
-   "credito": null,
-   "sensivel": false,
-   "via": "Google Notícias"
-  },
-  {
-   "titulo": "Escala 5x2 no agronegócio pode criar 300 mil novos postos de trabalho e aumentar custos de produção, diz estudo",
-   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNRUNHbWhKa0pRTFo5MXgxTG5PRGd2amtybXMtRTZHS1NMMjIyZGt6RktlVThKLUVWc1BXcmdpUHAyOUNURjkwUEJGZHB3QXdndFUtQW93UHE0bGtVXzVWWDFDdmxRVUx0cFh4MVlYNF9wSkgxdmRuamQtUmlyX3JidnJnckRwRnZHZHNncHpaWk1jNHM1X0pNNEFMbUhINFFrakNtS1ZpWTJQYzEwZkNnYU42NjBUWUxrWTc1Q2NhZjVOcnJwSU5PSVhYUnhXVGcwVWdmNGdmcmRCdUdpUHEweXhFTjJMSWIzdHVXUUhINzlpYjdlblNqTUstdnVDYmkwOU1nVzg0QVl4d9IBmAJBVV95cUxObk9rVFYzT2JsSXFpcXlhLW1XSzFhaUhISU1paGxueFBNSVZsZnZIclVNTE1tM0FWMjQ5YWkyc0hxbzZJWlBOVGxUdW5RRlFoam5MTXJwUU1vTGU3UHo1WUtnSzhRN0lGcC1IWEcyUTNXcm45anhfa1dBWmxWb0Z6NnltLXAzcndKMFZaekptcWdGQVp3bC03SDJKTDRNclAtdnFjNEVOelpOd3JoTHVXdzRzYzlMMkttN3ZMMzhNWHMyczJ1bkRNcFY5V2pyRjZSdldYWFVkN3dBaUlvZUVGZVdMOGlYZUtCNk1iQnZGQm94Z0c0eHRHQXp0UVB4Qkctd1VkUHdxb3lEcVlGRDdodWhiZzFfa1lP?oc=5",
-   "data": "2026-12-20",
-   "fonte": "G1",
-   "editoria": "Economia",
-   "tema": "Economia",
-   "imagem": null,
-   "credito": null,
-   "sensivel": false,
-   "via": "Google Notícias"
-  },
-  {
-   "titulo": "Inflação e juros elevados devem limitar o crescimento da economia brasileira; veja cenário para 2027",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNMk40MTBlbV9sdU9DYlNCNlFhQkFNeFN6Sm9Ca0dkZ3NIY3R4dFlCeVJneTZ3VWhSSW5CQmZyZC02TzM1RUdTN1ZlcXJaaDdrcExMLWVtRk0tZnlrb0x0TVEyZEZtWW9xZGg4UHBxNk5IMWVzRkpYSE40QXZxcWdnM3RzVWZJMWlQblBZV1E3U3haNjhRaDNzd2JLc3l1QTBWcUJ0ZDlvbTRhRnpOd0pUem5tdFU5UmNsM05yem5nLVVXUWdHZ2pETzYzV2NHSFdnZUdxdklyb3RyUQ?oc=5",
-   "data": "2026-12-20",
-   "fonte": "R7",
-   "editoria": "Economia",
-   "tema": "Economia",
-   "imagem": null,
-   "credito": null,
-   "sensivel": false,
-   "via": "Google Notícias"
   }
  ]
 }
